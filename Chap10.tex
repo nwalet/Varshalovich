@@ -44,7 +44,7 @@ Using this definition, we may also obtain
 \end{multline}
 As follows from definition \eqref{eq:10:1:5} a $9 j$ symbol can be represented as a sum of products of the Clebsch-Gordan coefficients:\index{Clebsch-Gordan coefficient}\isym{C-clebsch@$\clebsch{a}{\alpha}{b}{\beta}{c}{\gamma}$, Clebsch-Gordan coefficient}
 \begin{align}
-& \sum_{\substack{m_{1} m_{2} m_{3} m_{4} \\ m_{12} m_{34} m_{13} m_{24}}} \clebsch{j_{1}}{m_{1}}{j_{2}}{m_{2}}{j_{12}}{m_{12}} \clebsch{j_{3}}{m_{3}}{j_{4}}{m_{4}}{j_{34}}{m_{34}} \clebsch{j_{12}}{m_{12}}{j_{34}}{m_{34}}{j}{m} \clebsch{j_{1}}{m_{1}}{j_{3}}{m_{3}}{j_{13}}{m_{13}} \clebsch{j_{2}}{m_{2}}{j_{4}}{m_{4}}{j_{24}}{m_{24}} \clebsch{j_{13}}{m_{13}}{j_{24}}{m_{24}}{j^{\prime}}{m^{\prime}}  \notag\\
+ \sum_{\substack{m_{1} m_{2} m_{3} m_{4} \\ m_{12} m_{34} m_{13} m_{24}}} &\clebsch{j_{1}}{m_{1}}{j_{2}}{m_{2}}{j_{12}}{m_{12}} \clebsch{j_{3}}{m_{3}}{j_{4}}{m_{4}}{j_{34}}{m_{34}} \clebsch{j_{12}}{m_{12}}{j_{34}}{m_{34}}{j}{m} \clebsch{j_{1}}{m_{1}}{j_{3}}{m_{3}}{j_{13}}{m_{13}} \clebsch{j_{2}}{m_{2}}{j_{4}}{m_{4}}{j_{24}}{m_{24}} \clebsch{j_{13}}{m_{13}}{j_{24}}{m_{24}}{j^{\prime}}{m^{\prime}}  \notag\\
 & \quad=\delta_{j j^{\prime}} \delta_{m m^{\prime}}\left[\left(2 j_{12}+1\right)\left(2 j_{13}+1\right)\left(2 j_{24}+1\right)\left(2 j_{34}+1\right)\right]^{\frac{1}{2}}\ninej{j_{1}}{j_{2}}{j_{12}}{j_{3}}{j_{4}}{j_{34}}{j_{13}}{j_{24}}{j}. \label{eq:10:1:8}
 \end{align}
 This equation unambiguously fixes the absolute value and phase of the $9 j$ symbol. The $9 j$ symbols are real.\\
@@ -127,7 +127,7 @@ In Eq.~\eqref{eq:10:2:1} the sums are over all integer values of $x, y, z, t$ fo
 \end{align}
 where
 \begin{equation}
-n=\sum_{p, q=1}^{3} \nu_{p q}+\sum_{\alpha=1}^{6} \omega_{\alpha} \label{eq:10:2:3}
+n=\sum_{p, q=1}^{3} \nu_{p q}+\sum_{\alpha=1}^{6} \omega_{\alpha}. \label{eq:10:2:3}
 \end{equation}
 In Eq.~\eqref{eq:10:2:3} the summation is over 15 integer and non-negative variables $\nu_{p q}(p, q=1,2,3), \omega_{\alpha}(\alpha=1,2, \ldots, 6)$. These variables satisfy the following conditions owing to which only six variables are independent:
 \begin{equation}
@@ -161,15 +161,15 @@ A choice of independent summation variables can be made in many ways, leading to
 \end{align}
 where
 \begin{gather}
-\left(z_{p q}\right) \equiv\left(\begin{array}{lll}
+\left(z_{p q}\right) \equiv\begin{pmatrix}
 z_{11} & z_{12} & z_{13} \\
 z_{21} & z_{22} & z_{23} \\
 z_{31} & z_{32} & z_{33}
-\end{array}\right)=\left(\begin{array}{lll}
+\end{pmatrix}=\begin{pmatrix}
 z_{1}+z_{4} & z_{3}+z_{6} & z_{2}+z_{5} \\
 z_{3}+z_{5} & z_{2}+z_{4} & z_{1}+z_{6} \\
 z_{2}+z_{6} & z_{1}+z_{5} & z_{3}+z_{4}
-\end{array}\right),  \label{eq:10:2:8}\\
+\end{pmatrix},  \label{eq:10:2:8}\\
 h_{1}=j_{11}+j_{23}+j_{32}, \quad h_{4}=j_{11}+j_{22}+j_{33},  \notag\\
 h_{2}=j_{31}+j_{22}+j_{13}, \quad h_{5}=j_{21}+j_{32}+j_{13},  \label{eq:10:2:9}\\
 h_{3}=j_{21}+j_{12}+j_{33}, \quad h_{6}=j_{31}+j_{12}+j_{23},  \notag\\
@@ -177,34 +177,34 @@ R=\sum_{p, q=1}^{3} j_{p q}. \label{eq:10:2:10}
 \end{gather}
 Summation in Eq.~\eqref{eq:10:2:7} is over all integer and half-integer $z_{\alpha} \geq 0$.\\
 (b)
-\begin{gather}
-\ninej{j_{11}}{j_{12}}{j_{13}}{j_{21}}{j_{22}}{j_{23}}{j_{31}}{j_{32}}{j_{33}}=\Delta\left(j_{11} j_{12} j_{13}\right) \Delta\left(j_{21} j_{22} j_{23}\right) \Delta\left(j_{31} j_{32} j_{33}\right) \Delta\left(j_{11} j_{21} j_{31}\right) \Delta\left(j_{12} j_{22} j_{32}\right) \Delta\left(j_{13} j_{23} j_{33}\right)  \notag\\
-\quad \times(-1)^{R} \sum_{z_{\alpha}} \frac{(-1)^{z_{4}+z_{s}+z_{6}}\left(1+\sum_{\beta=1}^{6} z_{\beta}\right)!}{\prod_{p, q=1}^{3}\left(z_{p q}-j_{p q}\right)!\prod_{p=1}^{3}\left[\left(R-\sum_{\beta=1}^{6} z_{\beta}+z_{p}-h_{p}\right)!\left(z_{p+3}-h_{p+3}\right)!\right]} \label{eq:10:2:11}
-\end{gather}
+\begin{multline}
+\ninej{j_{11}}{j_{12}}{j_{13}}{j_{21}}{j_{22}}{j_{23}}{j_{31}}{j_{32}}{j_{33}}=\Delta\left(j_{11} j_{12} j_{13}\right) \Delta\left(j_{21} j_{22} j_{23}\right) \Delta\left(j_{31} j_{32} j_{33}\right) \Delta\left(j_{11} j_{21} j_{31}\right) \Delta\left(j_{12} j_{22} j_{32}\right) \Delta\left(j_{13} j_{23} j_{33}\right) \\
+\times(-1)^{R} \sum_{z_{\alpha}} \frac{(-1)^{z_{4}+z_{s}+z_{6}}\left(1+\sum_{\beta=1}^{6} z_{\beta}\right)!}{\prod_{p, q=1}^{3}\left(z_{p q}-j_{p q}\right)!\prod_{p=1}^{3}\left[\left(R-\sum_{\beta=1}^{6} z_{\beta}+z_{p}-h_{p}\right)!\left(z_{p+3}-h_{p+3}\right)!\right]}. \label{eq:10:2:11}
+\end{multline}
 Summation in \eqref{eq:10:2:11} is over all integer and half-integer $z_{\alpha} \geq 0 ; z_{p q}$ and $h_{p}$ are determined by Eqs.~\eqref{eq:10:2:8} and \eqref{eq:10:2:9}.\\
 (c)
 \begin{align}
-& \ninej{j_{11}}{j_{12}}{j_{13}}{j_{21}}{j_{22}}{j_{23}}{j_{31}}{j_{32}}{j_{33}}=\Delta\left(j_{11} j_{12} j_{13}\right) \Delta\left(j_{21} j_{22} j_{23}\right) \Delta\left(j_{31} j_{32} j_{33}\right) \Delta\left(j_{11} j_{21} j_{31}\right) \Delta\left(j_{12} j_{22} j_{32}\right) \Delta\left(j_{13} j_{23} j_{33}\right)  \notag\\
+\MoveEqLeft{\ninej{j_{11}}{j_{12}}{j_{13}}{j_{21}}{j_{22}}{j_{23}}{j_{31}}{j_{32}}{j_{33}}=\Delta\left(j_{11} j_{12} j_{13}\right) \Delta\left(j_{21} j_{22} j_{23}\right) \Delta\left(j_{31} j_{32} j_{33}\right) \Delta\left(j_{11} j_{21} j_{31}\right) \Delta\left(j_{12} j_{22} j_{32}\right) \Delta\left(j_{13} j_{23} j_{33}\right) } \notag\\
 & \times \sum_{x_{\alpha}} \frac{(-1)^{x_{4}+x_{5}+x_{6}}\left(1+R-2 t+\sum_{\beta=1}^{6} x_{\beta}-x_{4}\right)!}{\left(\prod_{p=1}^{3} x_{p}!\right) x_{4}!\left(x_{5}+x_{4}\right)!\left(x_{6}+x_{4}\right)!\prod_{p \neq q=1}^{3}\left(x_{p q}+t_{p q}\right)!\prod_{p=1}^{3}\left(t-j_{q r}-j_{r q}+x_{p}-\sum_{\beta=1}^{6} x_{\beta}\right)!} \label{eq:10:2:12}
 \end{align}
 where
 \begin{equation}
-\left(x_{p q}\right) \equiv\left(\begin{array}{lll}
+\left(x_{p q}\right) \equiv\begin{pmatrix}
 x_{11} & x_{12} & x_{13}  \label{eq:10:2:13}\\
 x_{21} & x_{22} & x_{23} \\
 x_{31} & x_{32} & x_{33}
-\end{array}\right)=\left(\begin{array}{ccc}
+\end{pmatrix}=\begin{pmatrix}
 x_{1} & x_{3}+x_{6} & x_{2}+x_{5} \\
 x_{3}+x_{5} & x_{2} & x_{1}+x_{6} \\
 x_{2}+x_{6} & x_{1}+x_{5} & x_{3}
-\end{array}\right).
+\end{pmatrix}.
 \end{equation}
-Summation in Eq.~\eqref{eq:10:2:12} is over all integer $x_{\alpha} \geq 0$, and the variables $t_{p q}$ and $t$ are defined by
+The summation in Eq.~\eqref{eq:10:2:12} is over all integer $x_{\alpha} \geq 0$, and the variables $t_{p q}$ and $t$ are defined by
 \begin{align}
 t_{p q} & \equiv j_{q r}+j_{r p}-j_{p p}-j_{q q}, \quad(p \neq q \neq r=1,2,3),  \label{eq:10:2:14}\\
 t & =j_{11}+j_{22}+j_{33}. \notag
 \end{align}
-\subsection{9j Symbols as Sums of Products of the Clebsch-Gordan Coefficients or the 3jm Symbols \cite{ref110}}\label{sec:10.2.3}\index{9j symbol@$9j$ symbol!as sums of Clebsch-Gordan coefficients}\index{3jm symbol@$3jm$ symbol}
+\subsection{$9j$ Symbols as Sums of Products of the Clebsch-Gordan Coefficients or the 3jm Symbols \cite{ref110}}\label{sec:10.2.3}\index{9j symbol@$9j$ symbol!as sums of Clebsch-Gordan coefficients}\index{3jm symbol@$3jm$ symbol}
 \begin{align}
 \ninej{a}{b}{c}{d}{e}{f}{g}{h}{j}=&\left[(2 c+1)(2 f+1)(2 g+1)(2 h+1)\right]^{-\frac{1}{2}}(2 j+1)^{-1} \sum_{\substack{\alpha \beta \gamma \delta \varepsilon \varphi \\
 \eta \mu \nu}} \clebsch{a}{\alpha}{b}{\beta}{c}{\gamma} \clebsch{d}{\delta}{e}{\varepsilon}{f}{\varphi} \clebsch{c}{\gamma}{f}{\varphi}{j}{\nu} \clebsch{a}{\alpha}{d}{\delta}{g}{\eta} \clebsch{b}{\beta}{e}{\varepsilon}{h}{\mu} \clebsch{g}{\eta}{h}{\mu}{j}{\nu}  \label{eq:10:2:15}\\
@@ -214,7 +214,7 @@ t & =j_{11}+j_{22}+j_{33}. \notag
 \ninej{a}{b}{c}{d}{e}{f}{g}{h}{j}=&\sum_{\substack{\alpha \beta \gamma \delta \varepsilon \varphi \\
 \eta \mu \nu}}\threej{a }{ b }{ c }{\alpha }{ \beta }{ \gamma}\threej{d }{ e }{ f }{\delta }{ \varepsilon }{ \varphi}\threej{g }{ h }{ j }{\eta }{ \mu }{ \nu}\threej{a }{ d }{ g }{\alpha }{ \delta }{ \eta}\threej{b }{ e }{ h }{\beta }{ \varepsilon }{ \mu}\threej{c }{ f }{ j }{\gamma }{ \varphi }{ \nu} \label{eq:10:2:17}
 \end{align}
-The following two relations were obtained in Ref. \cite{ref045}:
+The following two relations were obtained in Ref.~\cite{ref045}:
 \begin{multline}
 \ninej{a}{b}{c}{d}{e}{f}{g}{h}{j}=\frac{\Delta(a b c) \Delta(d e f)}{\Delta(a d g) \Delta(c f j)}\left[\frac{(g+h+j+1)!(g-h+j)!}{(2 h+1)}\right]^{\frac{1}{2}}  \\
 \times \frac{(c+f-j)!(a+d-g)!}{(a+d+g+1)!(a-b+c)!(-a+b+c)!(d-e+f)!(-d+e+f)!}  \\
@@ -330,68 +330,73 @@ All these symmetry properties are independent and relate $3!\times 3!\times 2=72
 Any $r$ symbol possesses the following symmetry properties:\\
 \subsubsection{Permutations of rows introduce the phase factor $\varepsilon$ (see Eq.~\protect\eqref{eq:10:4:4})}
 \begin{equation}
-\left\|\begin{array}{llllll}
-r_{11} & r_{12} & r_{13} & r_{11}^{\prime} & r_{12}^{\prime} & r_{13}^{\prime}  \label{eq:10:4:7}\\
+ \begin{Vmatrix}
+r_{11} & r_{12} & r_{13} & r_{11}^{\prime} & r_{12}^{\prime} & r_{13}^{\prime}  \\
 r_{21} & r_{22} & r_{23} & r_{21}^{\prime} & r_{22}^{\prime} & r_{23}^{\prime} \\
 r_{31} & r_{32} & r_{33} & r_{31}^{\prime} & r_{32}^{\prime} & r_{33}^{\prime}
-\end{array}\right\|=\varepsilon\left\|\begin{array}{llllll}
+\end{Vmatrix}=\varepsilon \begin{Vmatrix}
 r_{i 1} & r_{i 2} & r_{i 3} & r_{i 1}^{\prime} & r_{i 2}^{\prime} & r_{i 3}^{\prime} \\
 r_{k 1} & r_{k 2} & r_{k 3} & r_{k 1}^{\prime} & r_{k 2}^{\prime} & r_{k 3}^{\prime} \\
 r_{l 1} & r_{l 2} & r_{l 3} & r_{l 1}^{\prime} & r_{l 2}^{\prime} & r_{l 3}^{\prime}
-\end{array}\right\|,
+\end{Vmatrix}.
+\label{eq:10:4:7}
 \end{equation}
 These permutations correspond to permutations of rows for the $9 j$ symbols.\\
 \subsubsection{Simultaneous permutations of appropriate columns in both parts of the $r$ symbol (i.e., $r_{i k}$ and $r_{i k}^{\prime}$ ) introduce the same phase factor $\varepsilon$}
 \begin{equation}
-\left\|\begin{array}{llllll}
-r_{11} & r_{12} & r_{13} & r_{11}^{\prime} & r_{12}^{\prime} & r_{13}^{\prime}  \label{eq:10:4:8}\\
+ \begin{Vmatrix}
+r_{11} & r_{12} & r_{13} & r_{11}^{\prime} & r_{12}^{\prime} & r_{13}^{\prime} \\
 r_{21} & r_{22} & r_{23} & r_{21}^{\prime} & r_{22}^{\prime} & r_{23}^{\prime} \\
 r_{31} & r_{32} & r_{33} & r_{31}^{\prime} & r_{32}^{\prime} & r_{33}^{\prime}
-\end{array}\right\|=\varepsilon\left\|\begin{array}{llllll}
+\end{Vmatrix}=\varepsilon \begin{Vmatrix}
 r_{1 i} & r_{1 k} & r_{1 l} & r_{1 i}^{\prime} & r_{1 k}^{\prime} & r_{1 l}^{\prime} \\
 r_{2 i} & r_{2 k} & r_{2 l} & r_{2 i}^{\prime} & r_{2 k}^{\prime} & r_{2 l}^{\prime} \\
 r_{3 i} & r_{3 k} & r_{3 l} & r_{3 i}^{\prime} & r_{3 k}^{\prime} & r_{3 l}^{\prime}
-\end{array}\right\| .
+\end{Vmatrix} .  \label{eq:10:4:8}
 \end{equation}
 This symmetry corresponds to the symmetry of the $9 j$ symbols with respect to column permutations.\\
 \subsubsection{Transposition of both parts of the $r$ symbol with their simultaneous permutation is equivalent to transposition of the $9 j$ symbols}
 \begin{equation}
-\left\|\begin{array}{llllll}
-r_{11} & r_{12} & r_{13} & r_{11}^{\prime} & r_{12}^{\prime} & r_{13}^{\prime}  \label{eq:10:4:9}\\
+ \begin{Vmatrix}
+r_{11} & r_{12} & r_{13} & r_{11}^{\prime} & r_{12}^{\prime} & r_{13}^{\prime} \\
 r_{21} & r_{22} & r_{23} & r_{21}^{\prime} & r_{22}^{\prime} & r_{23}^{\prime} \\
 r_{31} & r_{32} & r_{33} & r_{31}^{\prime} & r_{32}^{\prime} & r_{33}^{\prime}
-\end{array}\right\|=\left\|\begin{array}{llllll}
+\end{Vmatrix}= \begin{Vmatrix}
 r_{11}^{\prime} & r_{21}^{\prime} & r_{31}^{\prime} & r_{11} & r_{21} & r_{31} \\
 r_{12}^{\prime} & r_{22}^{\prime} & r_{32}^{\prime} & r_{12} & r_{22} & r_{32} \\
 r_{13}^{\prime} & r_{23}^{\prime} & r_{33}^{\prime} & r_{13} & r_{23} & r_{33}
-\end{array}\right\| .
+\end{Vmatrix} .  \label{eq:10:4:9}
 \end{equation}
 \subsection{"Mirror" Symmetry}\label{sec:10.4.3}\index{mirror symmetry}\index{symmetry!mirror}\index{negative momenta}
 The original relations which define the $9 j$ symbols may be extended to the domain of negative integer or half-integer arguments. Introducing the notations $a=-a-1, b=-b-1, \ldots$, etc., we obtain the following symmetry properties \cite{ref045}
-\begin{align}
-&\ninej{a }{ b }{ c }{d }{ e }{ f }{g }{ h }{ j}
-=\ninej{\bar{a} }{\bar b }{\bar c }{\bar d }{\bar e }{\bar f }{\bar g }{\bar h }{\bar j}
-=\eta_{1}\ninej{\bar a }{ b }{ c }{d }{ e }{ f }{g }{ h }{ j}
-=\eta_{1}\ninej{a }{\bar b }{\bar c }{\bar d }{\bar e }{\bar f }{\bar g }{\bar h }{\bar j}  \notag\\
-&=i \eta_{2}\ninej{bar{a}}{\bar{b}}{c}{d}{e}{f}{g}{h}{j}
-=-i \eta_{2}\ninej{a }{ b }{\bar c }{\bar d }{\bar e }{\bar f }{\bar g }{\bar h }{\bar j}
-=\eta_{3}\ninej{\bar a }{ b }{ c }{d }{\bar e }{ f }{g }{ h }{ j}
-=\eta_{3}\ninej{a }{\bar b }{\bar c }{\bar d }{ e }{\bar f }{\bar g }{\bar h }{\bar j}  \notag\\
-&=i \eta_{4}\ninej{\bar a }{\bar b }{\bar c }{d }{ e }{ f }{g }{ h }{ j}
-=-i \eta_{4}\ninej{a }{ b }{ c }{\bar d }{\bar e }{\bar f }{\bar g }{\bar h }{\bar j}
+\begin{alignat}{3}
+\ninej{a }{ b }{ c }{d }{ e }{ f }{g }{ h }{ j}
+&=\ninej{\bar{a} }{\bar b }{\bar c }{\bar d }{\bar e }{\bar f }{\bar g }{\bar h }{\bar j}
+&&=\eta_{1}\ninej{\bar a }{ b }{ c }{d }{ e }{ f }{g }{ h }{ j}
+&&=\eta_{1}\ninej{a }{\bar b }{\bar c }{\bar d }{\bar e }{\bar f }{\bar g }{\bar h }{\bar j}  \notag\\
+=i \eta_{2}\ninej{\bar{a}}{\bar{b}}{c}{d}{e}{f}{g}{h}{j}
+&=-i \eta_{2}\ninej{a }{ b }{\bar c }{\bar d }{\bar e }{\bar f }{\bar g }{\bar h }{\bar j}
+&&=\eta_{3}\ninej{\bar a }{ b }{ c }{d }{\bar e }{ f }{g }{ h }{ j}
+&&=\eta_{3}\ninej{a }{\bar b }{\bar c }{\bar d }{ e }{\bar f }{\bar g }{\bar h }{\bar j}  \notag\\
+=i \eta_{4}\ninej{\bar a }{\bar b }{\bar c }{d }{ e }{ f }{g }{ h }{ j}
+&=-i \eta_{4}\ninej{a }{ b }{ c }{\bar d }{\bar e }{\bar f }{\bar g }{\bar h }{\bar j}
+&&=\eta_{5}\ninej{\bar a }{\bar b }{ c }{\bar d }{\bar e }{ f }{g }{ h }{ j}
+&&=\eta_{5}\ninej{a }{ b }{\bar c }{d }{ e }{\bar f }{\bar g }{\bar h }{\bar j}  \notag\\
+=i \eta_{6}\ninej{\bar a }{\bar b }{ c }{\bar d }{ e }{\bar f }{g }{ h }{ j}
+&=-i \eta_{6}\ninej{a }{ b }{\bar c }{d }{\bar e }{ f }{\bar g }{\bar h }{\bar j}
+&&=\eta_{7}\ninej{\bar a }{ b }{ c }{d }{\bar e }{ f }{g }{ h }{\bar j}
+&&=\eta_{7}\ninej{a }{\bar b }{\bar c }{\bar d }{ e }{\bar f }{g }{ h }{ j}  \notag\\
 =\eta_{5}\ninej{\bar a }{\bar b }{ c }{\bar d }{\bar e }{ f }{g }{ h }{ j}
-=\eta_{5}\ninej{a }{ b }{\bar c }{d }{ e }{\bar f }{\bar g }{\bar h }{\bar j}  \notag\\
-&=i \eta_{6}\ninej{\bar a }{\bar b }{ c }{\bar d }{ e }{\bar f }{g }{ h }{ j}=-i \eta_{6}\ninej{a }{ b }{\bar c }{d }{\bar e }{ f }{\bar g }{\bar h }{\bar j}=\eta_{7}\ninej{\bar a }{ b }{ c }{d }{\bar e }{ f }{g }{ h }{\bar j}
-=\eta_{7}\ninej{a }{\bar b }{\bar c }{\bar d }{ e }{\bar f }{g }{ h }{ j}  \notag\\
-&=\eta_{5}\ninej{\bar a }{\bar b }{ c }{\bar d }{\bar e }{ f }{g }{ h }{ j}
-=\eta_{5}\ninej{a }{ b }{\bar c }{d }{ e }{\bar f }{\bar g }{\bar h }{\bar j}
-=\eta_{8}\ninej{\bar a }{\bar b }{ c }{\bar d }{ e }{\bar f }{g }{ h }{ j}
-=\eta_{8}\ninej{a }{ b }{ c }{d }{\bar e }{\bar f }{\bar g }{\bar h }{\bar j}  \notag\\
-&=-i \eta_{6}\ninej{\bar a }{\bar b }{ c }{\bar d }{ e }{\bar f }{g }{ h }{ j}=-i \eta_{6}\ninej{a }{ b }{\bar c }{d }{ \bar e }{ f }{\bar g }{\bar h }{\bar j}
-=-\ninej{\bar a }{\bar  b }{ c }{\bar d }{ e }{ f }{g }{ h }{\bar j}
-=\ninej{a }{ b }{\bar c }{d }{\bar e }{\bar f }{\bar g }{\bar h }{\bar j}  \notag\\
-&=-\ninej{\bar a }{\bar b }{ c }{d }{ e }{\bar f }{g }{ h }{\bar j}=-\ninej{a }{ b }{\bar c }{\bar d }{\bar e }{\bar f }{\bar g }{\bar h }{ j} . \label{eq:10:4:10}
-\end{align}
+&=\eta_{5}\ninej{a }{ b }{\bar c }{d }{ e }{\bar f }{\bar g }{\bar h }{\bar j}
+&&=\eta_{8}\ninej{\bar a }{\bar b }{ c }{\bar d }{ e }{\bar f }{g }{ h }{ j}
+&&=\eta_{8}\ninej{a }{ b }{ c }{d }{\bar e }{\bar f }{\bar g }{\bar h }{\bar j}  \notag\\
+=-i \eta_{6}\ninej{\bar a }{\bar b }{ c }{\bar d }{ e }{\bar f }{g }{ h }{ j}
+&=-i \eta_{6}\ninej{a }{ b }{\bar c }{d }{ \bar e }{ f }{\bar g }{\bar h }{\bar j}
+&&=-\ninej{\bar a }{\bar  b }{ c }{\bar d }{ e }{ f }{g }{ h }{\bar j}
+&&=\ninej{a }{ b }{\bar c }{d }{\bar e }{\bar f }{\bar g }{\bar h }{\bar j}  \notag\\
+=-\ninej{\bar a }{\bar b }{ c }{d }{ e }{\bar f }{g }{ h }{\bar j}
+&=-\ninej{a }{ b }{\bar c }{\bar d }{\bar e }{\bar f }{\bar g }{\bar h }{ j} . \label{eq:10:4:10}
+\end{alignat}
 In these equations
 \begin{equation}
 \begin{array}{ll}
@@ -410,150 +415,168 @@ the form \cite{ref045}
 & \ninej{d-\delta}{e-\varepsilon}{f+\varphi}{d}{e}{f}{g}{h}{j}=(-1)^{h+\varphi-\theta+1}\ninej{d+\delta}{\bar{e}+\varepsilon}{f+\varphi}{\bar{d}}{\bar{e}}{f}{g}{h}{j},  \label{eq:10:4:15}\\
 & \ninej{d-\delta}{e+\varepsilon}{f-\varphi}{d}{e}{f}{g}{h}{j}=(-1)^{g+\epsilon-j+1}\ninej{d+\delta}{e+\varepsilon}{\bar{f}+\varphi}{\bar{d}}{e}{\bar{f}}{g}{h}{j},  \label{eq:10:4:16}\\
 & \ninej{d+\delta}{e-\varepsilon}{f-\varphi}{d}{e}{f}{g}{h}{j}=(-1)^{j+\delta-h+1}\ninej{d+\delta}{\bar{e}+\varepsilon}{\bar{f}+\varphi}{d}{\bar{e}}{\bar{f}}{g}{h}{j},  \label{eq:10:4:17}\\
-& \ninej{d-\delta}{e-\varepsilon}{f-\varphi}{d}{e}{f}{g}{h}{j}=i(-1)^{g+h+j+\delta+\varepsilon+\varphi+1}\ninej{\bar{d}+\delta}{\bar{e}+\varepsilon}{\bar{f}+\varphi}{\bar{d}}{\bar{e}}{\bar{f}}{g}{h}{j}  \label{eq:10:4:18}\\
-& l \notag
+& \ninej{d-\delta}{e-\varepsilon}{f-\varphi}{d}{e}{f}{g}{h}{j}=i(-1)^{g+h+j+\delta+\varepsilon+\varphi+1}\ninej{\bar{d}+\delta}{\bar{e}+\varepsilon}{\bar{f}+\varphi}{\bar{d}}{\bar{e}}{\bar{f}}{g}{h}{j} . \label{eq:10:4:18}
 \end{align}
 \section{Recursion Relations for the $9 j$ Symbols}\label{sec:10.5}\index{9j symbol@$9j$ symbol!recursion relations}\index{recursion relations!for the $9j$ symbols}
 \subsection{General Form of the Recursion Relation}\label{sec:10.5.1}\index{recursion relations!general}
 Recursion relations for the $9 j$ symbols may be obtained for instance, using the following equation \cite{ref077}
-\begin{align}
-& (-1)^{a+f+b+j} \sum_{x}(-1)^{2 x}(2 x+1)\ninej{a}{b}{x}{d}{e}{f}{g}{h}{j}\sixj{a}{b}{x}{c}{\lambda}{a^{\prime}}\sixj{j}{f}{x}{\lambda}{c}{f^{\prime}}  \notag\\
-= & (-1)^{a^{\prime}+f^{\prime}+g+e} \sum_{y}(-1)^{2 y}(2 y+1)\ninej{a^{\prime}}{b}{c}{y}{e}{f^{\prime}}{g}{h}{j}\sixj{f^{\prime}}{e}{y}{d}{\lambda}{f}\sixj{g}{a^{\prime}}{y}{\lambda}{d}{a} . \label{eq:10:5:1}
-\end{align}
+\begin{multline}
+(-1)^{a+f+b+j} \sum_{x}(-1)^{2 x}(2 x+1)\ninej{a}{b}{x}{d}{e}{f}{g}{h}{j}\sixj{a}{b}{x}{c}{\lambda}{a^{\prime}}\sixj{j}{f}{x}{\lambda}{c}{f^{\prime}}  \\
+=  (-1)^{a^{\prime}+f^{\prime}+g+e} \sum_{y}(-1)^{2 y}(2 y+1)\ninej{a^{\prime}}{b}{c}{y}{e}{f^{\prime}}{g}{h}{j}\sixj{f^{\prime}}{e}{y}{d}{\lambda}{f}\sixj{g}{a^{\prime}}{y}{\lambda}{d}{a} . \label{eq:10:5:1}
+\end{multline}
 Specifying $\lambda=\frac{1}{2}, 1, \frac{3}{2}, 2$, etc. and using explicit forms of the $6 j$ symbols, we may obtain various recursion relations. Examples of such relations are given below (Eqs.~\eqref{eq:10:5:2}-\eqref{eq:10:5:5}).
 
 \subsection{Relations Involving Four $9 j$ Symbols}\label{sec:10.5.2}\index{recursion relations!with four $9j$ symbols}
-Equations \eqref{eq:10:5:2}-\eqref{eq:10:5:4} are derived by putting $\lambda=\frac{1}{2}$ in Eq.~\eqref{eq:10:5:1} and specifying the values of $a^{\prime}$ and $f^{\prime}$. In particular\\
-(a) for $a^{\prime}=a-\frac{1}{2}, f^{\prime}=f-\frac{1}{2}$, one has
-\begin{gather}
-\frac{1}{2 c+1}\left[\left(a-b+c+\frac{1}{2}\right)\left(a+b+c+\frac{3}{2}\right)\left(c+f-j+\frac{1}{2}\right)\left(c+f+j+\frac{3}{2}\right)\right]^{\frac{1}{2}}\ninej{a}{b}{c+\frac{1}{2}}{d}{e}{f}{g}{h}{j}  \notag\\
-+\frac{1}{2 c+1}\left[\left(-a+b+c+\frac{1}{2}\right)\left(a+b-c+\frac{1}{2}\right)\left(-c+f+j+\frac{1}{2}\right)\left(c-f+j+\frac{1}{2}\right)\right]^{\frac{1}{2}}\ninej{a}{b}{c-\frac{1}{2}}{d}{e}{f}{g}{h}{j}  \notag\\
-=\frac{1}{2 d+1}[(d+e-f+1)(-d+e+f)(-a+g+d+1)(a-d+g)]^{\frac{1}{2}}\ninej{a-\frac{1}{2}}{b}{c}{d+\frac{1}{2}}{e}{f-\frac{1}{2}}{g}{h}{j}  \notag\\
-+\frac{1}{2 d+1}[(d-e+f)(d+e+f+1)(a+d-g)(a+d+g+1)]^{\frac{1}{2}}\ninej{a-\frac{1}{2}}{b}{c}{d-\frac{1}{2}}{e}{f-\frac{1}{2}}{g}{h}{j} ; \label{eq:10:5:2}
-\end{gather}
-(b) for $a^{\prime}=a+\frac{1}{2}, f^{\prime}=f+\frac{1}{2}$, one obtains
+Equations \eqref{eq:10:5:2}-\eqref{eq:10:5:4} are derived by putting $\lambda=\frac{1}{2}$ in Eq.~\eqref{eq:10:5:1} and specifying the values of $a^{\prime}$ and $f^{\prime}$. In particular
+\subsubsection{$a^{\prime}=a-\frac{1}{2}, f^{\prime}=f-\frac{1}{2}$}
+for $a^{\prime}=a-\frac{1}{2}, f^{\prime}=f-\frac{1}{2}$, one has
+\begin{align}
+&\frac{1}{2 c+1}\left[\left(a-b+c+\frac{1}{2}\right)\left(a+b+c+\frac{3}{2}\right)\left(c+f-j+\frac{1}{2}\right)\left(c+f+j+\frac{3}{2}\right)\right]^{\frac{1}{2}}\ninej{a}{b}{c+\frac{1}{2}}{d}{e}{f}{g}{h}{j}  \notag\\
+&+\frac{1}{2 c+1}\left[\left(-a+b+c+\frac{1}{2}\right)\left(a+b-c+\frac{1}{2}\right)\left(-c+f+j+\frac{1}{2}\right)\left(c-f+j+\frac{1}{2}\right)\right]^{\frac{1}{2}}\ninej{a}{b}{c-\frac{1}{2}}{d}{e}{f}{g}{h}{j}  \notag\\
+=&\frac{1}{2 d+1}[(d+e-f+1)(-d+e+f)(-a+g+d+1)(a-d+g)]^{\frac{1}{2}}\ninej{a-\frac{1}{2}}{b}{c}{d+\frac{1}{2}}{e}{f-\frac{1}{2}}{g}{h}{j}  \notag\\
+&+\frac{1}{2 d+1}[(d-e+f)(d+e+f+1)(a+d-g)(a+d+g+1)]^{\frac{1}{2}}\ninej{a-\frac{1}{2}}{b}{c}{d-\frac{1}{2}}{e}{f-\frac{1}{2}}{g}{h}{j} . \label{eq:10:5:2}
+\end{align}
+\subsubsection{$a^{\prime}=a+\frac{1}{2}, f^{\prime}=f+\frac{1}{2}$}
+ For $a^{\prime}=a+\frac{1}{2}, f^{\prime}=f+\frac{1}{2}$, one obtains
 \begin{align}
 & \frac{1}{2 c+1}\left[\left(-a+b+c+\frac{1}{2}\right)\left(a+b-c+\frac{1}{2}\right)\left(-c+f+j+\frac{1}{2}\right)\left(c-f+j+\frac{1}{2}\right)\right]^{\frac{1}{2}}\ninej{a}{b}{c+\frac{1}{2}}{d}{e}{f}{g}{h}{j}  \notag\\
 & +\frac{1}{2 c+1}\left[\left(a-b+c+\frac{1}{2}\right)\left(a+b+c+\frac{3}{2}\right)\left(c+f-j+\frac{1}{2}\right)\left(c+f+j+\frac{3}{2}\right)\right]^{\frac{1}{2}}\ninej{a}{b}{c-\frac{1}{2}}{d}{e}{f}{g}{h}{j}  \notag\\
-& \quad=\frac{1}{2 d+1}[(d-e+f+1)(d+e+f+2)(a+d-g+1)(a+d+g+2)]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b}{c}{d+\frac{1}{2}}{e}{f+\frac{1}{2}}{g}{h}{j}  \notag\\
-& \quad+\frac{1}{2 d+1}[(-d+e+f+1)(d+e-f)(-a+d+g)(a-d+g+1)]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b}{c}{d-\frac{1}{2}}{e}{f+\frac{1}{2}}{g}{h}{j} \label{eq:10:5:3}
+=&\frac{1}{2 d+1}[(d-e+f+1)(d+e+f+2)(a+d-g+1)(a+d+g+2)]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b}{c}{d+\frac{1}{2}}{e}{f+\frac{1}{2}}{g}{h}{j}  \notag\\
+& +\frac{1}{2 d+1}[(-d+e+f+1)(d+e-f)(-a+d+g)(a-d+g+1)]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b}{c}{d-\frac{1}{2}}{e}{f+\frac{1}{2}}{g}{h}{j}. \label{eq:10:5:3}
 \end{align}
-(c) for $a^{\prime}=a-\frac{1}{2}, f^{\prime}=f+\frac{1}{2}$, one gets
-\begin{gather}
-\frac{1}{2 c+1}\left[\left(a-b+c+\frac{1}{2}\right)\left(a+b+c+\frac{3}{2}\right)\left(-c+f+j+\frac{1}{2}\right)\left(c-f+j+\frac{1}{2}\right)\right]^{\frac{1}{2}}\ninej{a}{b}{c+\frac{1}{2}}{d}{e}{f}{g}{h}{j}  \notag\\
--\frac{1}{2 c+1}\left[\left(-a+b+c+\frac{1}{2}\right)\left(a+b-c+\frac{1}{2}\right)\left(c+f-j+\frac{1}{2}\right)\left(c+f+j+\frac{3}{2}\right)\right]^{\frac{1}{2}}\ninej{a}{b}{c-\frac{1}{2}}{d}{e}{f}{g}{h}{j}  \notag\\
-=\frac{1}{2 d+1}[(d-e+f+1)(d+e+f+2)(-a+d+g+1)(a-d+g)]^{\frac{1}{2}}\ninej{a-\frac{1}{2}}{b}{c}{d+\frac{1}{2}}{e}{f+\frac{1}{2}}{g}{h}{j}  \notag\\
--\frac{1}{2 d+1}[(-d+e+f+1)(d+e-f)(a+d-g)(a+d+g+1)]^{\frac{1}{2}}\ninej{a-\frac{1}{2}}{b}{c}{d-\frac{1}{2}}{e}{f+\frac{1}{2}}{g}{h}{j} . \label{eq:10:5:4}
-\end{gather}
+\subsubsection{$a^{\prime}=a-\frac{1}{2}, f^{\prime}=f+\frac{1}{2}$} For $a^{\prime}=a-\frac{1}{2}, f^{\prime}=f+\frac{1}{2}$, one gets
+\begin{align}
+&\frac{1}{2 c+1}\left[\left(a-b+c+\frac{1}{2}\right)\left(a+b+c+\frac{3}{2}\right)\left(-c+f+j+\frac{1}{2}\right)\left(c-f+j+\frac{1}{2}\right)\right]^{\frac{1}{2}}\ninej{a}{b}{c+\frac{1}{2}}{d}{e}{f}{g}{h}{j}  \notag\\
+&-\frac{1}{2 c+1}\left[\left(-a+b+c+\frac{1}{2}\right)\left(a+b-c+\frac{1}{2}\right)\left(c+f-j+\frac{1}{2}\right)\left(c+f+j+\frac{3}{2}\right)\right]^{\frac{1}{2}}\ninej{a}{b}{c-\frac{1}{2}}{d}{e}{f}{g}{h}{j}  \notag\\
+=&\frac{1}{2 d+1}[(d-e+f+1)(d+e+f+2)(-a+d+g+1)(a-d+g)]^{\frac{1}{2}}\ninej{a-\frac{1}{2}}{b}{c}{d+\frac{1}{2}}{e}{f+\frac{1}{2}}{g}{h}{j}  \notag\\
+&-\frac{1}{2 d+1}[(-d+e+f+1)(d+e-f)(a+d-g)(a+d+g+1)]^{\frac{1}{2}}\ninej{a-\frac{1}{2}}{b}{c}{d-\frac{1}{2}}{e}{f+\frac{1}{2}}{g}{h}{j} . \label{eq:10:5:4}
+\end{align}
 The relation for $a^{\prime}=a+\frac{1}{2}$ and $f^{\prime}=f-\frac{1}{2}$ is equivalent to Eq.~\eqref{eq:10:5:4}.
 
 \subsection{Relations Involving Five $9 j$ Symbols \cite{ref045}}\label{sec:10.5.3}\index{recursion relations!with five $9j$ symbols}
 Putting $\lambda=1, a^{\prime}=a$ and $f^{\prime}=f$ in Eq.~\eqref{eq:10:5:1}, we get
-\begin{gather}
-\frac{A_{c+1}(a b, f j)}{(c+1)(2 c+1)}\ninej{a}{b}{c+1}{d}{e}{f}{g}{h}{j}+\frac{A_{c}(a b, f j)}{c(2 c+1)}\ninej{a}{b}{c-1}{d}{e}{f}{g}{h}{j}-\frac{A_{d+1}(e f, a g)}{(d+1)(2 d+1)}\ninej{a}{b}{c}{d+1}{e}{f}{g}{h}{j}  \notag\\
--\frac{A_{d}(e f, a g)}{d(2 d+1)}\ninej{a}{b}{c}{d-1}{e}{f}{g}{h}{j}  \notag\\
-=\left\{\frac{[a(a+1)+d(d+1)-g(g+1)][d(d+1)-e(e+1)+f(f+1)]}{d(d+1)}\right.  \notag\\
-\left.-\frac{[a(a+1)-b(b+1)+c(c+1)][c(c+1)+f(f+1)-j(j+1)]}{c(c+1)}\right\}\ninej{a}{b}{c}{d}{e}{f}{g}{h}{j}, \label{eq:10:5:5}
-\end{gather}
-where
+\begin{align}
+&\frac{A_{c+1}(a b, f j)}{(c+1)(2 c+1)}\ninej{a}{b}{c+1}{d}{e}{f}{g}{h}{j}+\frac{A_{c}(a b, f j)}{c(2 c+1)}\ninej{a}{b}{c-1}{d}{e}{f}{g}{h}{j}\notag\\
+&-\frac{A_{d+1}(e f, a g)}{(d+1)(2 d+1)}\ninej{a}{b}{c}{d+1}{e}{f}{g}{h}{j}  -\frac{A_{d}(e f, a g)}{d(2 d+1)}\ninej{a}{b}{c}{d-1}{e}{f}{g}{h}{j}  \notag\\
+=&\left\{\frac{[a(a+1)+d(d+1)-g(g+1)][d(d+1)-e(e+1)+f(f+1)]}{d(d+1)}\right.  \notag\\
+&\quad\left.-\frac{[a(a+1)-b(b+1)+c(c+1)][c(c+1)+f(f+1)-j(j+1)]}{c(c+1)}\right\}\ninej{a}{b}{c}{d}{e}{f}{g}{h}{j}. \label{eq:10:5:5}
+\end{align}
+Here
 \begin{align}
 A_{q}(p r, s t)= & {[(-p+r+q)(p-r+q)(p+r-q+1)(p+r+q+1)}  \notag\\
 & \times(-s+t+q)(s-t+q)(s+t-q+1)(s+t+q+1)]^{\frac{1}{2}} \label{eq:10:5:6}
 \end{align}
 We also present the relations of another type between five $9 j$ symbols \cite{ref075}:
-\begin{gather}
-{\left[\frac{(g+h+j+1)(g+h-j)(-b+e+h)(b+e-h+1)}{(a+d+g+2)(a-d+g+1)}\right]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b+\frac{1}{2}}{c}{d}{e}{f}{g-\frac{1}{2}}{h-\frac{1}{2}}{j}}  \notag\\
-+\left[\frac{(g-h+j)(-g+h+j+1)(b+e+h+2)(b-e+h+1)}{(a+d+g+2)(a-d+g+1)}\right]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b+\frac{1}{2}}{c}{d}{e}{f}{g-\frac{1}{2}}{h+\frac{1}{2}}{j}  \notag\\
-+\left[\frac{(g+h+j+2)(g+h-j+1)(b+e+h+2)(b-e+h+1)}{(a+d-g+1)(-a+d+g)}\right]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b+\frac{1}{2}}{c}{d}{e}{f}{g+\frac{1}{2}}{h+\frac{1}{2}}{j}  \notag\\
--\left[\frac{(g-h+j+1)(-g+h+j)(b+e-h+1)(-b+e+h)}{(a+d-g+1)(-a+d+g)}\right]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b+\frac{1}{2}}{c}{d}{e}{f}{g+\frac{1}{2}}{h-\frac{1}{2}}{j}  \notag\\
-=(2 g+1)(2 h+1)\left[\frac{(a+b+c+2)(a+b-c+1)}{(a+d+g+2)(a-d+g+1)(a+d-g+1)(-a+d+g)}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f}{g}{h}{j} . \label{eq:10:5:7}
-\end{gather}
+\begin{align}
+&{\left[\frac{(g+h+j+1)(g+h-j)(-b+e+h)(b+e-h+1)}{(a+d+g+2)(a-d+g+1)}\right]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b+\frac{1}{2}}{c}{d}{e}{f}{g-\frac{1}{2}}{h-\frac{1}{2}}{j}}  \notag\\
+&+\left[\frac{(g-h+j)(-g+h+j+1)(b+e+h+2)(b-e+h+1)}{(a+d+g+2)(a-d+g+1)}\right]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b+\frac{1}{2}}{c}{d}{e}{f}{g-\frac{1}{2}}{h+\frac{1}{2}}{j}  \notag\\
+&+\left[\frac{(g+h+j+2)(g+h-j+1)(b+e+h+2)(b-e+h+1)}{(a+d-g+1)(-a+d+g)}\right]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b+\frac{1}{2}}{c}{d}{e}{f}{g+\frac{1}{2}}{h+\frac{1}{2}}{j}  \notag\\
+&-\left[\frac{(g-h+j+1)(-g+h+j)(b+e-h+1)(-b+e+h)}{(a+d-g+1)(-a+d+g)}\right]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b+\frac{1}{2}}{c}{d}{e}{f}{g+\frac{1}{2}}{h-\frac{1}{2}}{j}  \notag\\
+=&(2 g+1)(2 h+1)\left[\frac{(a+b+c+2)(a+b-c+1)}{(a+d+g+2)(a-d+g+1)(a+d-g+1)(-a+d+g)}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f}{g}{h}{j} . \label{eq:10:5:7}
+\end{align}
 \begin{align}
 & {\left[\frac{(g+h+j+1)(g+h-j)(b+e+h+1)(b+h-e)}{(a+d-g)(-a+d+g+1)}\right]^{\frac{1}{2}}\ninej{a-\frac{1}{2}}{b-\frac{1}{2}}{c}{d}{e}{f}{g-\frac{1}{2}}{h-\frac{1}{2}}{j}}  \notag\\
 & -\left[\frac{(-g+h+j+1)(g-h+j)(-b+e+h+1)(b+e-h)}{(a+d-g)(-a+d+g+1)}\right]^{\frac{1}{2}}\ninej{a-\frac{1}{2}}{b-\frac{1}{2}}{c}{d}{e}{f}{g-\frac{1}{2}}{h+\frac{1}{2}}{j}  \notag\\
 & +\left[\frac{(g-h+j+1)(-g+h+j)(b+e+h+1)(b-e+h)}{(a+d+g+1)(a-d+g)}\right]^{\frac{1}{2}}\ninej{a-\frac{1}{2}}{b-\frac{1}{2}}{c}{d}{e}{f}{g+\frac{1}{2}}{h-\frac{1}{2}}{j}  \notag\\
 & +\left[\frac{(g+h+j+2)(g+h-j+1)(-b+e+h+1)(b+e-h)}{(a+d+g+1)(a-d+g)}\right]^{\frac{1}{2}}\ninej{a-\frac{1}{2}}{b-\frac{1}{2}}{c}{d}{e}{f}{g+\frac{1}{2}}{h+\frac{1}{2}}{j}  \notag\\
-& =(2 g+1)(2 h+1)\left[\frac{(a+b+c+1)(a+b-c)}{(a+d+g+1)(a-d+g)(a+d-g)(-a+d+g+1)}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f}{g}{h}{j} . \label{eq:10:5:8}
+ =&(2 g+1)(2 h+1)\left[\frac{(a+b+c+1)(a+b-c)}{(a+d+g+1)(a-d+g)(a+d-g)(-a+d+g+1)}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f}{g}{h}{j} . \label{eq:10:5:8}
 \end{align}
 \begin{align}
 & {\left[\frac{(-g+h+j+1)(g-h+j)(-b+e+h+1)(b+e-h)}{(a+d+g+2)(a-d+g+1)}\right]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b-\frac{1}{2}}{c}{d}{e}{f}{g-\frac{1}{2}}{h+\frac{1}{2}}{j}}  \notag\\
 & -\left[\frac{(g+h+j+1)(g+h-j)(b+e+h+1)(b-e+h)}{(a+d+g+2)(-a+d+g+1)}\right]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b-\frac{1}{2}}{c}{d}{e}{f}{g-\frac{1}{2}}{h-\frac{1}{2}}{j}  \notag\\
 & +\left[\frac{(g-h+j+1)(-g+h+j)(b+e+h+1)(b-e+h)}{(a+d-g+1)(-a+d+g)}\right]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b-\frac{1}{2}}{c}{d}{e}{f}{g+\frac{1}{2}}{h-\frac{1}{2}}{j}  \notag\\
 & +\left[\frac{(g+h+j+2)(g+h-j+1)(-b+e+h+1)(b+e-h)}{(a+d-g+1)(-a+d+g)}\right]^{\frac{1}{2}}\ninej{a+\frac{1}{2}}{b-\frac{1}{2}}{c}{d}{e}{f}{g+\frac{1}{2}}{h+\frac{1}{2}}{j}  \notag\\
-& =(2 g+1)(2 h+1)\left[\frac{(a-b+c+1)(-a+b+c)}{(a+d+g+2)(a-d+g+1)(a+d-g+1)(-a+d+g)}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f}{g}{h}{j} . \label{eq:10:5:9}
+ =&(2 g+1)(2 h+1)\left[\frac{(a-b+c+1)(-a+b+c)}{(a+d+g+2)(a-d+g+1)(a+d-g+1)(-a+d+g)}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f}{g}{h}{j} . \label{eq:10:5:9}
 \end{align}
 
 \subsection{Relation Involving Six $9 j$ Symbols}\label{sec:10.5.4}\index{recursion relations!with six $9j$ symbols}
-\begin{gather}
-\frac{\left[(a+b+1)^{2}-(c+1)^{2}\right]^{\frac{1}{2}}\left[(c+1)^{2}-(a-b)^{2}\right]^{\frac{1}{2}}}{(2 c+1)}\left[\frac{f+j-c+1}{f+j-c}\right]^{\frac{1}{2}}\ninej{a}{b}{c+1}{d}{e}{f}{g}{h}{j}  \notag\\
-+\frac{\left[(d+e+1)^{2}-(f+1)^{2}\right]^{\frac{1}{2}}\left[(f+1)^{2}-(d-e)^{2}\right]^{\frac{1}{2}}}{(2 f+1)}\left[\frac{c-f+j+1}{c-f+j}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f+1}{g}{h}{j}  \notag\\
-+\frac{\left[(g+h+1)^{2}-(j+1)^{2}\right]^{\frac{1}{2}}\left[(j+1)^{2}-(g-h)^{2}\right]^{\frac{1}{2}}}{(2 j+1)}\left[\frac{c+f-j+1}{c+f-j}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f}{g}{h}{j+1}  \notag\\
-=\left[\frac{(-c+f+j+1)(c-f+j+1)(c+f-j+1)(c+f+j+2)}{(-c+f+j)(c-f+j)(c+f-j)(c+f+j+1)}\right]^{\frac{1}{2}}  \notag\\
-\times\left\{\frac{\left[(a+b+1)^{2}-c^{2}\right]^{\frac{1}{2}}\left[c^{2}-(a-b)^{2}\right]^{\frac{1}{2}}}{2 c+1}\left[\frac{-c+f+j}{-c+f+j+1}\right]^{\frac{1}{2}}\ninej{a}{b}{c-1}{d}{e}{f}{g}{h}{j}\right.  \notag\\
-+\frac{\left[(d+e+1)^{2}-f^{2}\right]^{\frac{1}{2}}\left[f^{2}-(d-e)^{2}\right]^{\frac{1}{2}}}{2 f+1}\left[\frac{c-f+j}{c-f+j+1}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f-1}{g}{h}{j}  \notag\\
-\left.+\frac{\left[(g+h+1)^{2}-j^{2}\right]^{\frac{1}{2}}\left[j^{2}-(g-h)^{2}\right]^{\frac{1}{2}}}{2 j+1}\left[\frac{c+f-j}{c+f-j+1}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f}{g}{h}{j-1}\right\} \label{eq:10:5:10}
-\end{gather}
+\begin{align}
+&\frac{\left[(a+b+1)^{2}-(c+1)^{2}\right]^{\frac{1}{2}}\left[(c+1)^{2}-(a-b)^{2}\right]^{\frac{1}{2}}}{(2 c+1)}\left[\frac{f+j-c+1}{f+j-c}\right]^{\frac{1}{2}}\ninej{a}{b}{c+1}{d}{e}{f}{g}{h}{j}  \notag\\
+&+\frac{\left[(d+e+1)^{2}-(f+1)^{2}\right]^{\frac{1}{2}}\left[(f+1)^{2}-(d-e)^{2}\right]^{\frac{1}{2}}}{(2 f+1)}\left[\frac{c-f+j+1}{c-f+j}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f+1}{g}{h}{j}  \notag\\
+&+\frac{\left[(g+h+1)^{2}-(j+1)^{2}\right]^{\frac{1}{2}}\left[(j+1)^{2}-(g-h)^{2}\right]^{\frac{1}{2}}}{(2 j+1)}\left[\frac{c+f-j+1}{c+f-j}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f}{g}{h}{j+1}  \notag\\
+=&\left[\frac{(-c+f+j+1)(c-f+j+1)(c+f-j+1)(c+f+j+2)}{(-c+f+j)(c-f+j)(c+f-j)(c+f+j+1)}\right]^{\frac{1}{2}}  \notag\\
+&\times\left[\frac{\left[(a+b+1)^{2}-c^{2}\right]^{\frac{1}{2}}\left[c^{2}-(a-b)^{2}\right]^{\frac{1}{2}}}{2 c+1}\left[\frac{-c+f+j}{-c+f+j+1}\right]^{\frac{1}{2}}\ninej{a}{b}{c-1}{d}{e}{f}{g}{h}{j}\right.  \notag\\
+&\qquad +\frac{\left[(d+e+1)^{2}-f^{2}\right]^{\frac{1}{2}}\left[f^{2}-(d-e)^{2}\right]^{\frac{1}{2}}}{2 f+1}\left[\frac{c-f+j}{c-f+j+1}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f-1}{g}{h}{j}  \notag\\
+&\qquad\left.+\frac{\left[(g+h+1)^{2}-j^{2}\right]^{\frac{1}{2}}\left[j^{2}-(g-h)^{2}\right]^{\frac{1}{2}}}{2 j+1}\left[\frac{c+f-j}{c+f-j+1}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f}{g}{h}{j-1}\right]. \label{eq:10:5:10}
+\end{align}
 \subsection{Recursion Relations for Some Special Cases}\label{sec:10.5.5}\index{recursion relations!for special cases}
-Somewhat simpler recursion relations may be obtained, if arguments of the $9 j$ symbols satisfy some special requirements.\\
-(a) If two columns (or two rows) are the same, then
+Somewhat simpler recursion relations may be obtained, if arguments of the $9 j$ symbols satisfy some special requirements.
+\subsubsection{equal rows or columns} If two columns (or two rows) are the same, then
 \begin{align}
 & \frac{1}{2 c+1}[(2 a+c+2)(2 a-c)(-c+f+j)(c-f+j+1)(c+f-j+1)(c+f+j+2)]^{\frac{1}{2}}\ninej{a}{a}{c+1}{d}{d}{f}{g}{g}{j}  \notag\\
-+ & \frac{1}{2 c+1}[(2 a+c+1)(2 a-c+1)(-c+f+j+1)(c-f+j)(c+f-j)(c+f+j+1)]^{\frac{1}{2}}\ninej{a}{a}{c-1}{d}{d}{f}{g}{g}{j}  \notag\\
+&+  \frac{1}{2 c+1}[(2 a+c+1)(2 a-c+1)(-c+f+j+1)(c-f+j)(c+f-j)(c+f+j+1)]^{\frac{1}{2}}\ninej{a}{a}{c-1}{d}{d}{f}{g}{g}{j}  \notag\\
 = & \frac{1}{2 f+1}[(2 d+f+2)(2 d-f)(-c+f+j+1)(c-f+j)(c+f-j+1)(c+f+j+2)]^{\frac{1}{2}}\ninej{a}{a}{c}{d}{d}{f+1}{g}{g}{j}  \notag\\
-+ & \frac{1}{2 f+1}[(2 d+f+1)(2 d-f+1)(-c+f+j)(c-f+j+1)(c+f-j)(c+f+j+1)]^{\frac{1}{2}}\ninej{a}{a}{c}{d}{d}{f-1}{g}{g}{j} \label{eq:10:5:11}
+&+  \frac{1}{2 f+1}[(2 d+f+1)(2 d-f+1)(-c+f+j)(c-f+j+1)(c+f-j)(c+f+j+1)]^{\frac{1}{2}}\ninej{a}{a}{c}{d}{d}{f-1}{g}{g}{j}. \label{eq:10:5:11}
 \end{align}
-(b) If one of arguments in any triad is equal to the sum of two other arguments, one has \cite{ref045}
+\subsubsection{"stetched" triad} If one of arguments in any triad is equal to the sum of two other arguments, one has \cite{ref045}
 \begin{align}
 & {\left[\frac{(-c+g+h-f)(c-g+h+f+1)(c+g-h+f+1)(c+g+h+f+2)}{(2 c+2 f+2)(2 c+2 f+3)}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f}{g}{h}{c+f}}  \notag\\
 & \quad=\left[\frac{(-a+b+c+1)(a-b+c+1)(a+b-c)(a+b+c+2)}{(2 c+1)(2 c+2)}\right]^{\frac{1}{2}}\ninej{a}{b}{c+1}{d}{e}{f}{g}{h}{c+f+1}  \notag\\
-& \quad+\left[\frac{(-d+e+f+1)(d-e+f+1)(d+e-f)(d+e+f+2)}{(2 f+1)(2 f+2)}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f+1}{g}{h}{c+f+1} \label{eq:10:5:12}
+& \quad+\left[\frac{(-d+e+f+1)(d-e+f+1)(d+e-f)(d+e+f+2)}{(2 f+1)(2 f+2)}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{f+1}{g}{h}{c+f+1}. \label{eq:10:5:12}
 \end{align}
-(c) If one of arguments in any triad is equal to 0 or 1 , one gets [32, 75]:
-\begin{gather}
-\ninej{a}{b}{c}{d}{e}{c}{g}{g}{1}=\frac{a(a+1)+e(e+1)-d(d+1)-b(b+1)}{2[c(c+1) g(g+1)]^{\frac{1}{2}}}\ninej{a}{b}{c}{d}{e}{c}{g}{g}{0},  \label{eq:10:5:13}\\
-{[g(g+1)(c+1)(2 c+3)(2 d+c+2)(2 d-c)]^{\frac{1}{2}}\ninej{a}{a}{c}{d}{d}{c+1}{g}{g}{1}}  \notag\\
-=[g(g+1) c(2 c-1)(2 d+c+1)(2 d-c+1)]^{\frac{1}{2}}\ninej{a}{a}{c}{d}{d}{c}{g}{g}{1}  \notag\\
-+(2 c+1)[d(d+1)+g(g+1)-a(a+1)]\ninej{a}{a}{c}{d}{d}{c}{g}{g}{0},  \label{eq:10:5:14}\\
-{[c(2 c+3)(d+e+c+2)(-d+e+c+1)(d-e+c+1)(d+e-c)]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{c+1}{g}{g}{1}}  \notag\\
--[(c+1)(2 c-1)(d+e+c+1)(-d+e+c)(d-e+c)(d+e-c+1)]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{c-1}{g}{g}{1}  \notag\\
-=(2 c+1)\left\{d(d+1)-e(e+1)-c(c+1)+\frac{2 c(c+1)[e(e+1)+g(g+1)-b(b+1)]}{a(a+1)+e(e+1)-d(d+1)-b(b+1)}\right\}\ninej{a}{b}{c}{d}{e}{c}{g}{g}{1}, \label{eq:10:5:15}
-\end{gather}
+\subsubsection{0 or 1 in any triad} If one of arguments in any triad is equal to 0 or 1 , one gets \cite{ref032, ref075}:
+\begin{align}
+\ninej{a}{b}{c}{d}{e}{c}{g}{g}{1}=&\frac{a(a+1)+e(e+1)-d(d+1)-b(b+1)}{2[c(c+1) g(g+1)]^{\frac{1}{2}}}\ninej{a}{b}{c}{d}{e}{c}{g}{g}{0},  \label{eq:10:5:13}
+\end{align}
+\begin{align}
+&{[g(g+1)(c+1)(2 c+3)(2 d+c+2)(2 d-c)]^{\frac{1}{2}}\ninej{a}{a}{c}{d}{d}{c+1}{g}{g}{1}}  \notag\\
+=&[g(g+1) c(2 c-1)(2 d+c+1)(2 d-c+1)]^{\frac{1}{2}}\ninej{a}{a}{c}{d}{d}{c}{g}{g}{1}  \notag\\
+&+(2 c+1)[d(d+1)+g(g+1)-a(a+1)]\ninej{a}{a}{c}{d}{d}{c}{g}{g}{0},  \label{eq:10:5:14}
+\end{align}
+\begin{align}
+&{[c(2 c+3)(d+e+c+2)(-d+e+c+1)(d-e+c+1)(d+e-c)]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{c+1}{g}{g}{1}}  \notag\\
+&-[(c+1)(2 c-1)(d+e+c+1)(-d+e+c)(d-e+c)(d+e-c+1)]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{c-1}{g}{g}{1}  \notag\\
+=&(2 c+1)\left\{d(d+1)-e(e+1)-c(c+1)+\frac{2 c(c+1)[e(e+1)+g(g+1)-b(b+1)]}{a(a+1)+e(e+1)-d(d+1)-b(b+1)}\right\}\ninej{a}{b}{c}{d}{e}{c}{g}{g}{1}, \label{eq:10:5:15}
+\end{align}
 where either $a \neq b$ and $d \neq e$, or $a \neq d$ and $b \neq e$. In particular,
-\begin{gather}
-\ninej{a}{b}{c}{d}{e}{c+1}{\frac{1}{2}}{\frac{1}{2}}{1}=\left[\frac{2 c+1}{c+(a-d)(2 a+1)+(b-e)(2 b+1)}-1\right]  \notag\\
-\times\left[\frac{c(2 c-1)(d+e-c)(-d+e+c+1)(d-e+c+1)(d+e+c+2)}{(c+1)(2 c+3)(d+e-c+1)(-d+e+c)(d-e+c)(d+e+c+1)}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{c-1}{\frac{1}{2}}{\frac{1}{2}}{1} . \label{eq:10:5:16}
-\end{gather}
+\begin{align}
+\ninej{a}{b}{c}{d}{e}{c+1}{\frac{1}{2}}{\frac{1}{2}}{1}=&\left[\frac{2 c+1}{c+(a-d)(2 a+1)+(b-e)(2 b+1)}-1\right]  \notag\\
+&\times\left[\frac{c(2 c-1)(d+e-c)(-d+e+c+1)(d-e+c+1)(d+e+c+2)}{(c+1)(2 c+3)(d+e-c+1)(-d+e+c)(d-e+c)(d+e+c+1)}\right]^{\frac{1}{2}}\ninej{a}{b}{c}{d}{e}{c-1}{\frac{1}{2}}{\frac{1}{2}}{1} . \label{eq:10:5:16}
+\end{align}
 \section{Generating Function of the $9 j$ Symbols}\label{sec:10.6}\index{9j symbol@$9j$ symbol!generating function}\index{generating functions!for the $9j$ symbols}
 The following function of eighteen variables $\tau_{i k}, \tau_{i k}^{\prime}(i, k=1,2,3)$ \cite{ref111}
 \begin{equation}
 \left[1-\sum_{p, q=1}^{3} a_{p q}-\sum_{\alpha=1}^{6} b_{\alpha}\right]^{-1} \label{eq:10:6:1}
 \end{equation}
 may be regarded as a generating function for the $9 j$ symbols. Here $a_{p q}$ and $b_{\alpha}$ are given by the arrays
+
 \begin{align}
-& \left(a_{p q}\right)=\left(\begin{array}{lll}
+ \left(a_{p q}\right)=
+ \begin{pmatrix}
 a_{11} & a_{12} & a_{13} \\
 a_{21} & a_{22} & a_{23} \\
 a_{31} & a_{32} & a_{33}
-\end{array}\right) \equiv\left(\begin{array}{llllllllllll}
-\tau_{21} & \tau_{31} & \tau_{12}^{\prime} & \tau_{13}^{\prime} & \tau_{22} & \tau_{32} & \tau_{11}^{\prime} & \tau_{13}^{\prime} & \tau_{23} & \tau_{33} & \tau_{11}^{\prime} & \tau_{12}^{\prime} \\
-\tau_{11} & \tau_{31} & \tau_{22}^{\prime} & \tau_{23}^{\prime} & \tau_{12} & \tau_{32} & \tau_{21}^{\prime} & \tau_{23}^{\prime} & \tau_{13} & \tau_{33} & \tau_{21}^{\prime} & \tau_{22}^{\prime} \\
-\tau_{11} & \tau_{21} & \tau_{32}^{\prime} & \tau_{33}^{\prime} & \tau_{12} & \tau_{22} & \tau_{31}^{\prime} & \tau_{33}^{\prime} & \tau_{13} & \tau_{23} & \tau_{31}^{\prime} & \tau_{32}^{\prime}
-\end{array}\right),  \label{eq:10:6:2}\\
-& \left(b_{\alpha}\right)=\left(\begin{array}{l}
+\end{pmatrix}
+\equiv
+\begin{pmatrix}
+\tau_{21} \, \tau_{31} \, \tau_{12}^{\prime} \, \tau_{13}^{\prime} & 
+\tau_{22} \, \tau_{32} \, \tau_{11}^{\prime} \, \tau_{13}^{\prime} & 
+\tau_{23} \, \tau_{33} \, \tau_{11}^{\prime} \, \tau_{12}^{\prime} \\
+\tau_{11} \, \tau_{31} \, \tau_{22}^{\prime} \, \tau_{23}^{\prime} & 
+\tau_{12} \, \tau_{32} \, \tau_{21}^{\prime} \, \tau_{23}^{\prime} & 
+\tau_{13} \, \tau_{33} \, \tau_{21}^{\prime} \, \tau_{22}^{\prime} \\
+\tau_{11} \, \tau_{21} \, \tau_{32}^{\prime} \, \tau_{33}^{\prime} & 
+\tau_{12} \, \tau_{22} \, \tau_{31}^{\prime} \, \tau_{33}^{\prime} & 
+\tau_{13} \, \tau_{23} \, \tau_{31}^{\prime} \, \tau_{32}^{\prime}
+\end{pmatrix},  \label{eq:10:6:2}\\
+\end{align}
+
+\begin{align}
+& \left(b_{\alpha}\right)=\begin{pmatrix}
 b_{1} \\
 b_{2} \\
 b_{3} \\
 b_{4} \\
 b_{5} \\
 b_{6}
-\end{array}\right)=\left(\begin{array}{rrrrrr}
+\end{pmatrix}=\begin{pmatrix}
 \tau_{11} & \tau_{11}^{\prime} & \tau_{32} & \tau_{32}^{\prime} & \tau_{23} & \tau_{23}^{\prime} \\
 \tau_{31} & \tau_{31}^{\prime} & \tau_{22} & \tau_{22}^{\prime} & \tau_{13} & \tau_{13}^{\prime} \\
 \tau_{21} & \tau_{21}^{\prime} & \tau_{12} & \tau_{12}^{\prime} & \tau_{33} & \tau_{33}^{\prime} \\
 -\tau_{11} & \tau_{11}^{\prime} & \tau_{22} & \tau_{22}^{\prime} & \tau_{33} & \tau_{33}^{\prime} \\
 -\tau_{21} & \tau_{21}^{\prime} & \tau_{32} & \tau_{32}^{\prime} & \tau_{13} & \tau_{13}^{\prime} \\
 -\tau_{31} & \tau_{31}^{\prime} & \tau_{12} & \tau_{12}^{\prime} & \tau_{23} & \tau_{23}^{\prime}
-\end{array}\right) . \label{eq:10:6:3}
+\end{pmatrix}. \label{eq:10:6:3}
 \end{align}
 The elements $b_{\alpha}$ satisfy the equation
 \begin{equation}
@@ -582,26 +605,23 @@ B=\left|\begin{array}{ccc}
 \cos \vartheta_{1} & \cos \vartheta_{2} & 1
 \end{array}\right|,  \label{eq:10:7:2}\\
 \Theta(B)=\left\{\begin{array}{cc}
-1 & \text { if } B>0 \\
-0 & \text { if } B<0
+1 & \text { if } B>0, \\
+0 & \text { if } B<0.
 \end{array}\right. \label{eq:10:7:3}
 \end{gather}
 The angles $\delta_{1}, \delta_{2}$ and $\delta_{3}$ are determined by the relations
-\begin{equation}
-\begin{array}{ll}
-\cos \delta_{1}=\frac{\cos \vartheta_{1} \cos \vartheta_{3}-\cos \vartheta_{2}}{\sin \vartheta_{1} \sin \vartheta_{3}}, & \frac{\sin \delta_{2}}{\sin \delta_{3}}=\frac{\sin \vartheta_{1}}{\sin \vartheta_{3}} \\
-\cos \delta_{2}=\frac{\cos \vartheta_{2} \cos \vartheta_{3}-\cos \vartheta_{1}}{\sin \vartheta_{2} \sin \vartheta_{3}}, & \frac{\sin \delta_{1}}{\sin \delta_{2}}=\frac{\sin \vartheta_{2}}{\sin \vartheta_{1}}  \label{eq:10:7:4}\\
-\cos \delta_{3}=\frac{\cos \vartheta_{1} \cos \vartheta_{2}-\cos \vartheta_{3}}{\sin \vartheta_{1} \sin \vartheta_{2}}, & \frac{\sin \delta_{3}}{\sin \delta_{1}}=\frac{\sin \vartheta_{3}}{\sin \vartheta_{2}}
-\end{array}
-\end{equation}
+\begin{alignat}{2}
+\cos \delta_{1}&=\frac{\cos \vartheta_{1} \cos \vartheta_{3}-\cos \vartheta_{2}}{\sin \vartheta_{1} \sin \vartheta_{3}}, \qquad& \frac{\sin \delta_{2}}{\sin \delta_{3}}&=\frac{\sin \vartheta_{1}}{\sin \vartheta_{3}} ,\notag \\
+\cos \delta_{2}&=\frac{\cos \vartheta_{2} \cos \vartheta_{3}-\cos \vartheta_{1}}{\sin \vartheta_{2} \sin \vartheta_{3}}, & \frac{\sin \delta_{1}}{\sin \delta_{2}}&=\frac{\sin \vartheta_{2}}{\sin \vartheta_{1}},  \label{eq:10:7:4}\\
+\cos \delta_{3}&=\frac{\cos \vartheta_{1} \cos \vartheta_{2}-\cos \vartheta_{3}}{\sin \vartheta_{1} \sin \vartheta_{2}}, & \frac{\sin \delta_{3}}{\sin \delta_{1}}&=\frac{\sin \vartheta_{3}}{\sin \vartheta_{2}}. \notag
+\end{alignat}
 The angles $\vartheta_{1}, \vartheta_{2}$ and $\vartheta_{3}$ may in turn be evaluated using the equations
-\begin{equation}
-\begin{array}{ll}
-\cos \vartheta_{1}=\frac{a(a+1)+b(b+1)-c(c+1)}{2 \sqrt{a(a+1) b(b+1)}}, & 0 \leq \vartheta_{1} \leq \pi, \\
-\cos \vartheta_{2}=-\frac{d(d+1)-e(e+1)+f(f+1)}{2 \sqrt{d(d+1) f(f+1)}}, & 0 \leq \vartheta_{2} \leq \pi,  \label{eq:10:7:5}\\
-\cos \vartheta_{3}=\frac{-g(g+1)+h(h+1)+j(j+1)}{2 \sqrt{h(h+1) j(j+1)}}, & 0 \leq \vartheta_{3} \leq \pi .
-\end{array}
-\end{equation}
+\begin{alignat}{2}
+\cos \vartheta_{1}&=\frac{a(a+1)+b(b+1)-c(c+1)}{2 \sqrt{a(a+1) b(b+1)}}, \qquad& 0 \leq \vartheta_{1} \leq \pi, \notag \\
+\cos \vartheta_{2}&=-\frac{d(d+1)-e(e+1)+f(f+1)}{2 \sqrt{d(d+1) f(f+1)}}, & 0 \leq \vartheta_{2} \leq \pi,  \label{eq:10:7:5}
+\\
+\cos \vartheta_{3}&=\frac{-g(g+1)+h(h+1)+j(j+1)}{2 \sqrt{h(h+1) j(j+1)}}, & 0 \leq \vartheta_{3} \leq \pi . \notag
+\end{alignat}
 \section{Explicit Forms of the 9j Symbols at Some Relations Between Arguments}\label{sec:10.8}\index{9j symbol@$9j$ symbol!for special relations between arguments}
 \subsection{Two Rows (or Columns) are Identical}\label{sec:10.8.1}\index{9j symbol@$9j$ symbol!with two identical rows}
 In this case a $9 j$ symbol vanishes unless the sum of all arguments is even \cite{ref049}, or
@@ -612,11 +632,11 @@ k=0,1, \ldots \notag
 \end{gather}
 \subsection{One Degenerate Triad}\label{sec:10.8.2}\index{degenerate triad}\index{9j symbol@$9j$ symbol!with one degenerate triad}
 Let one argument of a triad be equal to the sum of the other two. For brevity, we shall refer to such a triad as a "degenerate" triad.\index{triad!degenerate} If some $9 j$ symbol has one degenerate triad, it may be expressed as
-\begin{gather}
-\ninej{a}{b}{c}{d}{e}{f}{a+d}{h}{j}=\frac{\Delta(h, j, a+d)}{\Delta(a b c) \Delta(b e h) \Delta(d e f) \Delta(c f j)}\left[\frac{(2 a)!(2 d)!}{(2 a+2 d+1)!}\right]^{\frac{1}{2}}  \notag\\
-\times \frac{(b+c-a)!(b+e-h)!(e+f-d)!(c+f-j)!(a+d+h+j+1)!}{(a+b+c+1)!(b+e+h+1)!(d+e+f+1)!(c+f+j+1)!}  \notag\\
-\times \sum_{x y} \frac{(-1)^{x+y}(2 c-x)!(2 e-y)!(j+f-c+x)!(h+b-e+y)!}{x!y!(c+f-j-x)!(b+e-h-y)!(c-e-a+h-x+y)!(e-c-d+j+x-y)!} \label{eq:10:8:2}
-\end{gather}
+\begin{multline}
+\ninej{a}{b}{c}{d}{e}{f}{a+d}{h}{j}=\frac{\Delta(h, j, a+d)}{\Delta(a b c) \Delta(b e h) \Delta(d e f) \Delta(c f j)}\left[\frac{(2 a)!(2 d)!}{(2 a+2 d+1)!}\right]^{\frac{1}{2}}  \\
+\times \frac{(b+c-a)!(b+e-h)!(e+f-d)!(c+f-j)!(a+d+h+j+1)!}{(a+b+c+1)!(b+e+h+1)!(d+e+f+1)!(c+f+j+1)!}  \\
+\times \sum_{x y} \frac{(-1)^{x+y}(2 c-x)!(2 e-y)!(j+f-c+x)!(h+b-e+y)!}{x!y!(c+f-j-x)!(b+e-h-y)!(c-e-a+h-x+y)!(e-c-d+j+x-y)!}. \label{eq:10:8:2}
+\end{multline}
 This equation may be rewritten in the form of a sum involving the Clebsch-Gordan coefficients \cite{ref104}
 \begin{align}
 &\ninej{a}{b}{c}{d}{e}{f}{a+d}{h}{j}= \frac{[(a+d+j-h)!(h+j+a+d+1)!]^{\frac{1}{2}}}{\Delta(a b c) \Delta(d e f) \Delta(c f j)}\left[\frac{(2 a)!(2 d)!}{(2 a+2 d+1)!(2 h+1)}\right]^{\frac{1}{2}}  \notag\\
@@ -647,64 +667,91 @@ The equations of Sections 10.8.3-10.8.6 may be derived from Eqs.~\eqref{eq:10:8:
 
 \subsection{Two Degenerate Triads}\label{sec:10.8.3}\index{9j symbol@$9j$ symbol!with two degenerate triads}
 In this case there exist five types of relations which cannot be transformed to one another by renaming and permuting the arguments [45, 104]. All these relations are given below
-\begin{gather}
-\ninej{a}{b}{c}{d}{e}{f}{a+d}{b+e}{j}=\frac{\Delta(a+d b+e j)}{\Delta(a b c) \Delta(d e f) \Delta(c f j)}\left[\frac{(2 a)!(2 b)!(2 d)!(2 e)!}{(2 a+2 b+1)!(2 d+2 e+1)!}\right]^{\frac{1}{2}}  \notag\\
-\times \frac{(a+b+d+e+j+1)!(a-b+c)!(d-e+f)!(c+f-j)!}{(a+b+c+1)!(d+e+f+1)!(c+f+j+1)!}  \notag\\
-\times \sum_{z} \frac{(-1)^{z}(2 f-z)!(j+c-f+z)!}{z!(c+f-j-z)!(d+f-e-z)!(a-b-f+j+z)!} . \label{eq:10:8:8}
-\end{gather}
-Equation \eqref{eq:10:8:8} may be rewritten in terms of the Clebsch-Gordan coefficients:
 \begin{align}
-& \ninej{a}{b}{c}{d}{e}{f}{a+d}{b+e}{j}  \notag\\
-& =\left[\frac{(2 a)!(2 b)!(2 d)!(2 e)!(a+b+d+e+j+1)!(a+d+e+b-j)!}{(2 a+2 d+1)!(2 b+2 e+1)!(a+b+c+1)!(a+b-c)!(d+e+f+1)!(d+e-f)!(2 j+1)}\right]^{\frac{1}{2}}  \notag\\
-& \times \clebsch{c}{a-b}{f}{d-e}{j}{a-b+d-e},  \label{eq:10:8:9}\\
-& \ninej{d+g}{b}{c}{d}{e}{f}{g}{h}{c+f}=(-1)^{d+h-b-f}\left[\frac{(2 c)!(2 f)!(2 d)!(2 g)!}{(2 c+2 f+1)!(2 d+2 g+1)!}\right]^{\frac{1}{2}} \frac{(d+e-f)!}{\Delta(d+g b c) \Delta(c+f g h)}  \notag\\
-& \times \frac{(b+e-h)!(d+g+b-c)!(c+f+h-g)!}{\Delta(b e h) \Delta(d e f)(d+e+f+1)!(b+e+h+1)!(d+g+b+c+1)!}  \notag\\
-& \times \sum_{x} \frac{(2 e-x)!(h+b-e+x)!(d+g+e+c-h-x)!}{x!(b+e-h-x)!(d+e-f-x)!} .  \label{eq:10:8:10}\\
-& \ninej{a}{b}{a+b}{d}{e}{f}{a+d}{h}{j}=\frac{\Delta(a+b f j) \Delta(a+d h j)}{\Delta(b e h) \Delta(d e f)}\left[\frac{(2 b)!(2 d)!}{(2 a+2 b+1)!(2 a+2 d+1)!}\right]^{\frac{1}{2}}  \notag\\
-& \times \frac{(a+b+f+j+1)!(a+d+h+j+1)!(h-b+e)!(e-d+f)!}{(f+j-a-b)!(h+j-a-d)!(b+e+h+1)!(d+e+f+1)!}  \notag\\
-& \times \sum_{x} \frac{(-1)^{x}(a+b+e+d-j-x)!(j+f-a-b+x)!(j+h-a-d+x)!}{x!(a+b+f-j-x)!(a+d+h-j-x)!(j+e-a-b-d+x)!(2 j+1+x)!},  \label{eq:10:8:11}\\
-& \ninej{a}{b}{a-b}{d}{e}{f}{a-d}{h}{j}=(-1)^{b+f-d-h} \frac{[(2 a-2 b)!(2 a-2 d)!(2 b)!(2 d)!]^{\frac{1}{2}}}{\Delta(a-b f j) \Delta(a-d h j) \Delta(b e h) \Delta(d e f)}  \notag\\
-& \times \frac{(b+f+j-a)!(d+h+j-a)!(h-b+e)!(e-d+f)!}{(a-b+f+j+1)!(a-d+h+j+1)!(b+e+h+1)!(d+e+f+1)!}  \notag\\
-& \times \sum_{x} \frac{(x-1)!(b+e+d-a-j+x-1)!(a-d+h+j-x+1)!(a-b+f+j-x+1)!}{(2 j+1-x)!(b+f-a-j+x-1)!(d+h-a-j+x-1)!(a+e+j-b-d-x+1)!},  \label{eq:10:8:12}\\
-& \ninej{a}{b}{a+b}{d}{e}{f}{g}{h}{a+b+f}=(-1)^{a+d-g} \frac{\Delta(a+b+f g h)}{\Delta(a d g) \Delta(b e h) \Delta(d e f)}\left[\frac{(2 a)!(2 b)!(2 f)!}{(2 a+2 b+1)(2 a+2 b+2 f+1)!}\right]^{\frac{1}{2}}  \notag\\
-& \times \frac{(a+b+g+h+f+1)!(g-a+d)!(e-b+h)!(d+e-f)!}{(g+h-a-b-f)!(a+g+d+1)!(b+e+h+1)!(d+e+f+1)!} . \label{eq:10:8:13}
+\ninej{a}{b}{c}{d}{e}{f}{a+d}{b+e}{j}=&\frac{\Delta(a+d b+e j)}{\Delta(a b c) \Delta(d e f) \Delta(c f j)}\left[\frac{(2 a)!(2 b)!(2 d)!(2 e)!}{(2 a+2 b+1)!(2 d+2 e+1)!}\right]^{\frac{1}{2}}  \notag\\
+&\times \frac{(a+b+d+e+j+1)!(a-b+c)!(d-e+f)!(c+f-j)!}{(a+b+c+1)!(d+e+f+1)!(c+f+j+1)!}  \notag\\
+&\times \sum_{z} \frac{(-1)^{z}(2 f-z)!(j+c-f+z)!}{z!(c+f-j-z)!(d+f-e-z)!(a-b-f+j+z)!} . \label{eq:10:8:8}
 \end{align}
+Equation \eqref{eq:10:8:8} may be rewritten in terms of the Clebsch-Gordan coefficients:
+\begin{multline}
+\ninej{a}{b}{c}{d}{e}{f}{a+d}{b+e}{j}  \\
+ =\left[\frac{(2 a)!(2 b)!(2 d)!(2 e)!(a+b+d+e+j+1)!(a+d+e+b-j)!}{(2 a+2 d+1)!(2 b+2 e+1)!(a+b+c+1)!(a+b-c)!(d+e+f+1)!(d+e-f)!(2 j+1)}\right]^{\frac{1}{2}}  \\
+ \times \clebsch{c}{a-b}{f}{d-e}{j}{a-b+d-e},  \label{eq:10:8:9}
+\end{multline}
+\begin{multline}
+ \ninej{d+g}{b}{c}{d}{e}{f}{g}{h}{c+f}=(-1)^{d+h-b-f}\left[\frac{(2 c)!(2 f)!(2 d)!(2 g)!}{(2 c+2 f+1)!(2 d+2 g+1)!}\right]^{\frac{1}{2}} \frac{(d+e-f)!}{\Delta(d+g b c) \Delta(c+f g h)}  \\
+ \times \frac{(b+e-h)!(d+g+b-c)!(c+f+h-g)!}{\Delta(b e h) \Delta(d e f)(d+e+f+1)!(b+e+h+1)!(d+g+b+c+1)!}  \\
+ \times \sum_{x} \frac{(2 e-x)!(h+b-e+x)!(d+g+e+c-h-x)!}{x!(b+e-h-x)!(d+e-f-x)!} .  \label{eq:10:8:10}
+\end{multline}
+\begin{multline}
+ \ninej{a}{b}{a+b}{d}{e}{f}{a+d}{h}{j}=\frac{\Delta(a+b f j) \Delta(a+d h j)}{\Delta(b e h) \Delta(d e f)}\left[\frac{(2 b)!(2 d)!}{(2 a+2 b+1)!(2 a+2 d+1)!}\right]^{\frac{1}{2}}  \\
+ \times \frac{(a+b+f+j+1)!(a+d+h+j+1)!(h-b+e)!(e-d+f)!}{(f+j-a-b)!(h+j-a-d)!(b+e+h+1)!(d+e+f+1)!}  \\
+ \times \sum_{x} \frac{(-1)^{x}(a+b+e+d-j-x)!(j+f-a-b+x)!(j+h-a-d+x)!}{x!(a+b+f-j-x)!(a+d+h-j-x)!(j+e-a-b-d+x)!(2 j+1+x)!},  \label{eq:10:8:11}
+\end{multline}
+\begin{multline}
+ \ninej{a}{b}{a-b}{d}{e}{f}{a-d}{h}{j}=(-1)^{b+f-d-h} \frac{[(2 a-2 b)!(2 a-2 d)!(2 b)!(2 d)!]^{\frac{1}{2}}}{\Delta(a-b f j) \Delta(a-d h j) \Delta(b e h) \Delta(d e f)}  \\
+ \times \frac{(b+f+j-a)!(d+h+j-a)!(h-b+e)!(e-d+f)!}{(a-b+f+j+1)!(a-d+h+j+1)!(b+e+h+1)!(d+e+f+1)!}  \\
+ \times \sum_{x} \frac{(x-1)!(b+e+d-a-j+x-1)!(a-d+h+j-x+1)!(a-b+f+j-x+1)!}{(2 j+1-x)!(b+f-a-j+x-1)!(d+h-a-j+x-1)!(a+e+j-b-d-x+1)!},  \label{eq:10:8:12}
+\end{multline}
+\begin{multline}
+ \ninej{a}{b}{a+b}{d}{e}{f}{g}{h}{a+b+f}=(-1)^{a+d-g} \frac{\Delta(a+b+f g h)}{\Delta(a d g) \Delta(b e h) \Delta(d e f)}\left[\frac{(2 a)!(2 b)!(2 f)!}{(2 a+2 b+1)(2 a+2 b+2 f+1)!}\right]^{\frac{1}{2}}  \\
+ \times \frac{(a+b+g+h+f+1)!(g-a+d)!(e-b+h)!(d+e-f)!}{(g+h-a-b-f)!(a+g+d+1)!(b+e+h+1)!(d+e+f+1)!} . \label{eq:10:8:13}
+\end{multline}
 \subsection{Three Degenerate Triads}\label{sec:10.8.4}\index{9j symbol@$9j$ symbol!with three degenerate triads}
 Below we present the simplest expressions of $9 j$ symbols
 \begin{align}
-& \ninej{a}{b}{a+b}{d}{e}{d+e}{g}{h}{g+h}=\frac{\Delta(a+b d+e g+h)}{\Delta(a d g) \Delta(b e h)} \cdot \frac{(a+b+e+d+g+h+1)!}{(a+d+g+1)!(b+e+h+1)!}  \notag\\
-& \times\left[\frac{(2 a)!(2 b)!(2 d)!(2 e)!(2 g)!(2 h)!}{(2 a+2 b+1)!(2 d+2 e+1)!(2 g+2 h+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:14}\\
-& \ninej{c+b}{b}{c}{d}{e}{d+e}{g}{h}{g+h}=(-1)^{b+e-h} \frac{\Delta(c+b d g)}{\Delta(c d+e g+h) \Delta(b e h)} \cdot \frac{(d+e-c+g+h)!}{(b+e+h+1)!(d-b-c+g)!}  \notag\\
-& \times\left[\frac{(2 b)!(2 c)!(2 d)!(2 e)!(2 g)!(2 h)!}{(2 b+2 c+1)!(2 d+2 e+1)!(2 g+2 h+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:15}\\
-& \ninej{a}{b}{a+b}{e+f}{e}{f}{g}{h}{a+b+f}=(-1)^{a+e+f-g} \frac{\Delta(a+b+f g h)}{\Delta(a g e+f) \Delta(b e h)} \cdot \frac{(a+b+g+h+f+1)!(e-b+h)!}{(g+h-a-b-f)!(b+e+h+1)!}  \notag\\
-& \times \frac{(e+g+f-a)!}{(a+e+f+g+1)!}\left[\frac{(2 a)!(2 b)!(2 e)!}{(2 a+2 b+1)(2 e+2 f+1)!(2 a+2 b+2 f+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:16}\\
-& \ninej{a}{b}{c}{d}{d+f}{f}{a+d}{b+d+f}{j}=\frac{\Delta(a+d b+d+f j)}{\Delta(a b c) \Delta(c f j)} \cdot \frac{(a+b+2 d+f+j+1)!(a-b+c)!(j+c-f)!}{(a+b+c+1)!(c+f+j+1)!(a-b-f+j)!}  \notag\\
+ \ninej{a}{b}{a+b}{d}{e}{d+e}{g}{h}{g+h}=&\frac{\Delta(a+b d+e g+h)}{\Delta(a d g) \Delta(b e h)} \cdot \frac{(a+b+e+d+g+h+1)!}{(a+d+g+1)!(b+e+h+1)!}  \notag\\
+& \times\left[\frac{(2 a)!(2 b)!(2 d)!(2 e)!(2 g)!(2 h)!}{(2 a+2 b+1)!(2 d+2 e+1)!(2 g+2 h+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:14}
+\end{align}
+\begin{align}
+ \ninej{c+b}{b}{c}{d}{e}{d+e}{g}{h}{g+h}=&(-1)^{b+e-h} \frac{\Delta(c+b d g)}{\Delta(c d+e g+h) \Delta(b e h)} \cdot \frac{(d+e-c+g+h)!}{(b+e+h+1)!(d-b-c+g)!}  \notag\\
+& \times\left[\frac{(2 b)!(2 c)!(2 d)!(2 e)!(2 g)!(2 h)!}{(2 b+2 c+1)!(2 d+2 e+1)!(2 g+2 h+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:15}
+\end{align}
+\begin{align}
+ \ninej{a}{b}{a+b}{e+f}{e}{f}{g}{h}{a+b+f}=&(-1)^{a+e+f-g} \frac{\Delta(a+b+f g h)}{\Delta(a g e+f) \Delta(b e h)} \cdot \frac{(a+b+g+h+f+1)!(e-b+h)!}{(g+h-a-b-f)!(b+e+h+1)!}  \notag\\
+& \times \frac{(e+g+f-a)!}{(a+e+f+g+1)!}\left[\frac{(2 a)!(2 b)!(2 e)!}{(2 a+2 b+1)(2 e+2 f+1)!(2 a+2 b+2 f+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:16}
+\end{align}
+\begin{align}
+ \ninej{a}{b}{c}{d}{d+f}{f}{a+d}{b+d+f}{j}=&\frac{\Delta(a+d b+d+f j)}{\Delta(a b c) \Delta(c f j)} \cdot \frac{(a+b+2 d+f+j+1)!(a-b+c)!(j+c-f)!}{(a+b+c+1)!(c+f+j+1)!(a-b-f+j)!}  \notag\\
 & \times\left[\frac{(2 a)!(2 b)!(2 f)!}{(2 a+2 d+1)!(2 f+2 d+1)(2 b+2 d+2 f+1)!}\right]^{\frac{1}{2}} . \label{eq:10:8:17}
 \end{align}
 \subsection{Four Degenerate Triads}\label{sec:10.8.5}\index{9j symbol@$9j$ symbol!with four degenerate triads}
 \begin{align}
-\ninej{a}{b}{a+b}{d}{e}{f}{a+d}{b+e}{a+b+f}&=\frac{\Delta(a+b+f a+d b+e)}{\Delta(d e f)} \cdot \frac{(2 a+2 b+d+e+f+1)!}{(d+e+f+1)!}  \notag\\
-&\times\left[\frac{(2 e)!(2 d)!(2 f)!}{(2 a+2 b+1)(2 a+2 d+1)!(2 e+2 b+1)!(2 a+2 b+2 f+1)!}\right]^{\frac{1}{2}}  \label{eq:10:8:18}
+\ninej{a}{b}{a+b}{d}{e}{f}{a+d}{b+e}{a+b+f}=&\frac{\Delta(a+b+f a+d b+e)}{\Delta(d e f)} \cdot \frac{(2 a+2 b+d+e+f+1)!}{(d+e+f+1)!}  \notag\\
+&\times\left[\frac{(2 e)!(2 d)!(2 f)!}{(2 a+2 b+1)(2 a+2 d+1)!(2 e+2 b+1)!(2 a+2 b+2 f+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:18}
 \end{align}
 \begin{align}
 \ninej{c+b}{b}{c}{d}{b+h}{d+b+h}{g}{h}{g+h}
-&=(-1)^{2 b} \frac{\Delta(c+b d g)}{\Delta(c d+b+h g+h)} \cdot \frac{(2 h+b+d+g-c)!}{(d+g-b-c)!}  \notag\\
-&\times\left[\frac{(2 c)!(2 d)!(2 g)!}{(2 b+2 h+1)(2 b+2 c+1)!(2 b+2 d+2 h+1)!(2 g+2 h+1)!}\right]^{\frac{1}{2}} \label{eq:10:8:19}
+=&(-1)^{2 b} \frac{\Delta(c+b d g)}{\Delta(c d+b+h g+h)} \cdot \frac{(2 h+b+d+g-c)!}{(d+g-b-c)!}  \notag\\
+&\times\left[\frac{(2 c)!(2 d)!(2 g)!}{(2 b+2 h+1)(2 b+2 c+1)!(2 b+2 d+2 h+1)!(2 g+2 h+1)!}\right]^{\frac{1}{2}}, \label{eq:10:8:19}
 \end{align}
 \begin{align}
-& \ninej{a}{b}{a+b}{a+g}{b+h}{f}{g}{h}{a+b+f}=(-1)^{2 a} \frac{\Delta(a+b+f g h)}{\Delta(a+g b+h f)} \cdot \frac{(a+b+g+h-f)!}{(-a-b+g+h-f)!}  \notag\\
-& \times\left[\frac{(2 f)!(2 g)!(2 h)!}{(2 a+2 b+1)(2 a+2 b+2 f+1)!(2 a+2 g+1)!(2 b+2 h+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:20}\\
-& \ninej{a}{b}{a+b}{d}{b+h}{f}{a+d}{h}{a+b+f}=\frac{\Delta(h a+d a+b+f)}{\Delta(d f b+h)} \cdot \frac{(2 a+b+d+h+f+1)!(d+b+h-f)!}{(h+d+b+f+1)!(d+h-f-b)!}  \notag\\
-& \times\left[\frac{(2 d)!(2 f)!(2 h)!}{(2 a+2 b+1)(2 a+2 d+1)!(2 b+2 h+1)!(2 a+2 b+2 f+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:21}\\
-& \ninej{a}{b}{a+b}{a+g}{a+g+f}{f}{g}{h}{a+b+f}=(-1)^{2 a} \frac{\Delta(a+b+f g h)}{\Delta(b h a+g+f)} \cdot \frac{(a-b+f+g+h)!}{(g+h-a-b-f)!}  \notag\\
-& \times\left[\frac{(2 b)!(2 g)!}{(2 a+2 g+1)(2 a+2 b+1)(2 a+2 f+2 g+1)!(2 a+2 b+2 f+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:22}\\
-& \ninej{a}{b}{a+b}{d}{d+f}{f}{a+d}{h}{a+b+f}=\frac{\Delta(a+b+f, a+d, h)}{\Delta(b, d+f, h)} \cdot \frac{(2 a+b+d+h+f+1)!(h-b+d+f)!}{(b+d+f+h+1)!(h+d-f-b)!}  \notag\\
-& \times\left[\frac{(2 b)!(2 d)!(2 d)!}{(2 a+2 b+1)(2 a+2 d+1)!(2 d+2 f+1)!(2 a+2 b+2 f+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:23}\\
-& \ninej{a}{b}{a+b}{d}{d+f}{f}{g}{b+d+f}{a+b+f}=(-1)^{a+d-g} \frac{\Delta(a+b+f, g, d+f+b)}{\Delta(a d g)} \cdot \frac{(2 b+2 f+a+d+g+1)!}{(a+d+g+1)!}  \notag\\
-& \times\left[\frac{(2 a)!(2 d)!}{(2 a+2 b+1)(2 d+2 f+1)(2 a+2 b+2 f+1)!(2 d+2 b+2 f+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:24}\\
-& \ninej{a}{b}{a+b}{d}{b+h}{f}{a+b+f+h}{h}{a+b+f}=(-1)^{d-b-f-h} \frac{1}{\Delta(d, f, b+h) \Delta(a, d, a+b+f+h)}  \notag\\
-& \times \frac{(b+d+h-f)!}{(2 a+d+b+f+h+1)!(d+b+h+f+1)}\left[\frac{(2 a)!(2 f)!(2 a+2 b+2 h+2 f+1)!}{(2 a+2 b+1)(2 a+2 b+2 f+1)(2 b+2 h+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:25}\\
-& \ninej{a}{b}{a+b}{e+f}{e}{f}{a+e+f}{b+e}{j}=(-1)^{f+a+b-j} \frac{\Delta(j, b+e, a+e+f)}{\Delta(f, a+b, j)} \frac{(f+j+b+a+2 e+1)!}{(f+a+b+j+1)!}  \notag\\
+ \ninej{a}{b}{a+b}{a+g}{b+h}{f}{g}{h}{a+b+f}=&(-1)^{2 a} \frac{\Delta(a+b+f g h)}{\Delta(a+g b+h f)} \cdot \frac{(a+b+g+h-f)!}{(-a-b+g+h-f)!}  \notag\\
+& \times\left[\frac{(2 f)!(2 g)!(2 h)!}{(2 a+2 b+1)(2 a+2 b+2 f+1)!(2 a+2 g+1)!(2 b+2 h+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:20}
+\end{align}
+\begin{align}
+ \ninej{a}{b}{a+b}{d}{b+h}{f}{a+d}{h}{a+b+f}=&\frac{\Delta(h a+d a+b+f)}{\Delta(d f b+h)} \cdot \frac{(2 a+b+d+h+f+1)!(d+b+h-f)!}{(h+d+b+f+1)!(d+h-f-b)!}  \notag\\
+& \times\left[\frac{(2 d)!(2 f)!(2 h)!}{(2 a+2 b+1)(2 a+2 d+1)!(2 b+2 h+1)!(2 a+2 b+2 f+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:21}
+\end{align}
+\begin{align}
+ \ninej{a}{b}{a+b}{a+g}{a+g+f}{f}{g}{h}{a+b+f}=&(-1)^{2 a} \frac{\Delta(a+b+f g h)}{\Delta(b h a+g+f)} \cdot \frac{(a-b+f+g+h)!}{(g+h-a-b-f)!}  \notag\\
+& \times\left[\frac{(2 b)!(2 g)!}{(2 a+2 g+1)(2 a+2 b+1)(2 a+2 f+2 g+1)!(2 a+2 b+2 f+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:22}
+\end{align}
+\begin{align}
+ \ninej{a}{b}{a+b}{d}{d+f}{f}{a+d}{h}{a+b+f}=&\frac{\Delta(a+b+f, a+d, h)}{\Delta(b, d+f, h)} \cdot \frac{(2 a+b+d+h+f+1)!(h-b+d+f)!}{(b+d+f+h+1)!(h+d-f-b)!}  \notag\\
+& \times\left[\frac{(2 b)!(2 d)!(2 d)!}{(2 a+2 b+1)(2 a+2 d+1)!(2 d+2 f+1)!(2 a+2 b+2 f+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:23}
+\end{align}
+\begin{align}
+ \ninej{a}{b}{a+b}{d}{d+f}{f}{g}{b+d+f}{a+b+f}=&(-1)^{a+d-g} \frac{\Delta(a+b+f, g, d+f+b)}{\Delta(a d g)} \cdot \frac{(2 b+2 f+a+d+g+1)!}{(a+d+g+1)!}  \notag\\
+& \times\left[\frac{(2 a)!(2 d)!}{(2 a+2 b+1)(2 d+2 f+1)(2 a+2 b+2 f+1)!(2 d+2 b+2 f+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:24}
+\end{align}
+\begin{align}
+\ninej{a}{b}{a+b}{d}{b+h}{f}{a+b+f+h}{h}{a+b+f}=&(-1)^{d-b-f-h} \frac{1}{\Delta(d, f, b+h) \Delta(a, d, a+b+f+h)}  \notag\\
+& \times \frac{(b+d+h-f)!}{(2 a+d+b+f+h+1)!(d+b+h+f+1)} \notag\\
+&\times \left[\frac{(2 a)!(2 f)!(2 a+2 b+2 h+2 f+1)!}{(2 a+2 b+1)(2 a+2 b+2 f+1)(2 b+2 h+1)!}\right]^{\frac{1}{2}},  \label{eq:10:8:25}
+\end{align}
+\begin{align}
+ \ninej{a}{b}{a+b}{e+f}{e}{f}{a+e+f}{b+e}{j}=&(-1)^{f+a+b-j} \frac{\Delta(j, b+e, a+e+f)}{\Delta(f, a+b, j)} \frac{(f+j+b+a+2 e+1)!}{(f+a+b+j+1)!}  \notag\\
 & \times\left[\frac{(2 f)!(2 b)!(2 b)!}{(2 f+2 e+1)(2 e+2 b+1)!(2 a+2 b+1)!(2 f+2 e+2 a+1)!}\right]^{\frac{1}{2}} . \label{eq:10:8:26}
 \end{align}
 \emph{Note.} Equation~\eqref{eq:10:8:26}, as given in the source, does not reproduce the $9j$ symbol: direct numerical evaluation shows that its two sides differ for physical arguments. Solving for the square-root factor shows that it must contain a $j$-dependent factorial (cf.\ the analogous term in \eqref{eq:10:8:9}), which is absent from the printed expression; a factor appears to have been dropped in the original. All the other explicit forms of this section have been verified numerically.
@@ -713,12 +760,12 @@ Below we present the simplest expressions of $9 j$ symbols
 \ninej{a}{b}{a+b  \label{eq:10:8:27}}{d}{e}{d+e}{a+d}{b+e}{a+b+d+e}=\frac{1}{[(2 a+2 b+1)(2 d+2 e+1)(2 a+2 d+1)(2 b+2 e+1)]^{\frac{1}{2}}} .
 \end{equation}
 In particular, from Eq.~\eqref{eq:10:8:27} it follows that
-\begin{gather}
-\ninej{a}{b}{a+b}{a}{b}{a+b}{2 a}{2 b}{2 a+2 b}=\frac{1}{(2 a+2 b+1)[(4 a+1)(4 b+1)]^{\frac{1}{2}}}  \label{eq:10:8:28}\\
-\ninej{a}{a}{2 a}{a}{a}{2 a}{2 a}{2 a}{4 a}=\frac{1}{(4 a+1)^{2}}  \label{eq:10:8:29}\\
-\ninej{a}{b}{a+b}{a+g}{a+g+f}{f}{g}{a+b+f+g}{a+b+f}  \notag\\
-=\frac{(-1)^{2 a}}{[(2 a+2 g+1)(2 a+2 b+1)(2 a+2 b+2 f+1)(2 a+2 g+2 f+1)]^{\frac{1}{2}}} \cdot \label{eq:10:8:30}
-\end{gather}
+\begin{align}
+\ninej{a}{b}{a+b}{a}{b}{a+b}{2 a}{2 b}{2 a+2 b}=&\frac{1}{(2 a+2 b+1)[(4 a+1)(4 b+1)]^{\frac{1}{2}}},  \label{eq:10:8:28}\\
+\ninej{a}{a}{2 a}{a}{a}{2 a}{2 a}{2 a}{4 a}=&\frac{1}{(4 a+1)^{2}},  \label{eq:10:8:29}\\
+\ninej{a}{b}{a+b}{a+g}{a+g+f}{f}{g}{a+b+f+g}{a+b+f}  %\notag\\
+&=\frac{(-1)^{2 a}}{[(2 a+2 g+1)(2 a+2 b+1)(2 a+2 b+2 f+1)(2 a+2 g+2 f+1)]^{\frac{1}{2}}} . \label{eq:10:8:30}
+\end{align}
 In particular,
 \begin{equation}
 \ninej{a}{b}{a+b  \label{eq:10:8:31}}{a+b}{a+b+f}{f}{b}{a+2 b+f}{a+b+f}=\frac{(-1)^{2 a}}{(2 a+2 b+1)(2 a+2 b+2 f+1)} .
@@ -732,69 +779,76 @@ In this case a $9 j$ symbol is reduced to a $6 j$ symbol \cite{ref110}:\index{6j
 Using the symmetry properties, we get
 \begin{gather}
 \ninej{0}{c}{c}{g}{e}{b}{g}{d}{a}=\ninej{c}{0}{c}{d}{g}{a}{e}{g}{b}=\ninej{g}{g}{0}{e}{d}{c}{b}{a}{c}=\ninej{g}{b}{e}{0}{c}{c}{g}{a}{d}=\ninej{a}{g}{d}{c}{0}{c}{b}{g}{e}=\ninej{b}{a}{c}{g}{g}{0}{e}{d}{c}=\ninej{c}{e}{d}{c}{b}{a}{0}{g}{g}=\ninej{d}{c}{e}{a}{c}{b}{g}{0}{g}  \notag\\
-=\sixj{a}{b}{c}{g}{g}{0}=\frac{(-1)^{b+d+c+g}}{[(2 c+1)(2 g+1)]^{\frac{1}{2}}}\sixj{a}{b}{c}{e}{d}{g}=\frac{W(b c g d ; a e)}{[(2 c+1)(2 g+1)]^{\frac{1}{2}}}  \label{eq:10:9:2}
+=\ninej{a}{b}{c}{d}{e}{c}{g}{g}{0}=\frac{(-1)^{b+d+c+g}}{[(2 c+1)(2 g+1)]^{\frac{1}{2}}}\sixj{a}{b}{c}{e}{d}{g}=\frac{W(b c g d ; a e)}{[(2 c+1)(2 g+1)]^{\frac{1}{2}}}.  \label{eq:10:9:2}
 \end{gather}
 In particular, if two arguments are equal to zero, one has
 \begin{equation}
-\ninej{a}{b}{c}{d}{0}{f}{g}{h}{0} \label{eq:10:9:3}=\delta_{d f} \delta_{b h} \delta_{c f} \delta_{g h} \frac{(-1)^{a-b-c}}{(2 b+1)(2 c+1)}
+\ninej{a}{b}{c}{d}{0}{f}{g}{h}{0} \label{eq:10:9:3}=\delta_{d f} \delta_{b h} \delta_{c f} \delta_{g h} \frac{(-1)^{a-b-c}}{(2 b+1)(2 c+1)}.
 \end{equation}
 If three arguments are equal to zero, one obtains
 \begin{align}
-& \ninej{a}{b}{c}{d}{e}{f}{0}{0}{0}=\frac{\delta_{a d} \delta_{b e} \delta_{c f}}{[(2 a+1)(2 b+1)(2 c+1)]^{\frac{1}{2}}}  \label{eq:10:9:4}\\
-& \ninej{0}{b}{c}{d}{0}{f}{g}{h}{0}=\delta_{b c} \delta_{b d} \delta_{b f} \delta_{b g} \delta_{b h} \frac{(-1)^{2 b}}{(2 b+1)^{2}} \label{eq:10:9:5}
+& \ninej{a}{b}{c}{d}{e}{f}{0}{0}{0}=\frac{\delta_{a d} \delta_{b e} \delta_{c f}}{[(2 a+1)(2 b+1)(2 c+1)]^{\frac{1}{2}}},  \label{eq:10:9:4}\\
+& \ninej{0}{b}{c}{d}{0}{f}{g}{h}{0}=\delta_{b c} \delta_{b d} \delta_{b f} \delta_{b g} \delta_{b h} \frac{(-1)^{2 b}}{(2 b+1)^{2}}. \label{eq:10:9:5}
 \end{align}
 \subsection{One of Arguments Equals Unity \cite{ref032}}\label{sec:10.9.2}\index{9j symbol@$9j$ symbol!with an argument equal to unity}
-\begin{gather}
-\ninej{a}{b}{c}{d}{e}{c}{g}{g}{1}=(-1)^{b+d+g+c} 2 \frac{(a-d)(a+d+1)-(b-e)(b+e+1)}{[(2 g+2)(2 g+1) 2 g(2 c+2)(2 c+1) 2 c]^{\frac{1}{2}}}\sixj{a}{b}{c}{e}{d}{g},  \label{eq:10:9:6}\\
-\ninej{a}{b}{c}{d}{e}{c}{g+1}{g}{1}(-1)^{b+d+g+c}\left[\frac{(2 g+3)(2 g+2)(2 g+1)(2 c+2)(2 c+1) 2 c}{2}\right]^{\frac{1}{2}}  \notag\\
-=[(b-e+g+1)(-b+e+g+1)(b+e+g+2)(b+e-g)]^{\frac{1}{2}}\sixj{a}{d}{g+1}{e}{b}{c}  \notag\\
-+[(a-d+g+1)(-a+d+g+1)(a+d+g+2)(a+d-g)]^{\frac{1}{2}}\sixj{a}{d}{g}{e}{b}{c},  \label{eq:10:9:7}\\
-\ninej{a}{b}{c+1}{d}{e}{c}{g+1}{g}{1}[(c+1)(a-d)(a+d+1)-(g+1)(a-b)(a+b+1)+(g+1)(c+1)(g-c)]  \notag\\
-\times [(2g+3)(2g+2)(2g+1)(2c+3)(2c+2)(2c+1)]^{\frac12}(-1)^{b+c+d+g} \notag\\
-=(c-g) A_{a+\frac{1}{2}}\left(d, g+\frac{1}{2} ; b, c+\frac{1}{2}\right)\sixj{a}{d}{g}{e}{b}{c}+(c+1) A_{d+\frac{1}{2}}\left(a, g+\frac{1}{2} ; e, c+\frac{1}{2}\right)\sixj{a}{b}{c+1}{e}{d}{g}  \notag\\
+\begin{equation}
+\ninej{a}{b}{c}{d}{e}{c}{g}{g}{1}=(-1)^{b+d+g+c} 2 \frac{(a-d)(a+d+1)-(b-e)(b+e+1)}{[(2 g+2)(2 g+1) 2 g(2 c+2)(2 c+1) 2 c]^{\frac{1}{2}}}\sixj{a}{b}{c}{e}{d}{g},  \label{eq:10:9:6}
+\end{equation}
+\begin{multline}
+\ninej{a}{b}{c}{d}{e}{c}{g+1}{g}{1}(-1)^{b+d+g+c}\left[\frac{(2 g+3)(2 g+2)(2 g+1)(2 c+2)(2 c+1) 2 c}{2}\right]^{\frac{1}{2}} \\
+=[(b-e+g+1)(-b+e+g+1)(b+e+g+2)(b+e-g)]^{\frac{1}{2}}\sixj{a}{d}{g+1}{e}{b}{c}  \\
++[(a-d+g+1)(-a+d+g+1)(a+d+g+2)(a+d-g)]^{\frac{1}{2}}\sixj{a}{d}{g}{e}{b}{c},  \label{eq:10:9:7}
+\end{multline}
+\begin{multline}
+\ninej{a}{b}{c+1}{d}{e}{c}{g+1}{g}{1}[(c+1)(a-d)(a+d+1)-(g+1)(a-b)(a+b+1)+(g+1)(c+1)(g-c)]  \\
+\times [(2g+3)(2g+2)(2g+1)(2c+3)(2c+2)(2c+1)]^{\frac12}(-1)^{b+c+d+g} \\
+=(c-g) A_{a+\frac{1}{2}}\left(d, g+\frac{1}{2} ; b, c+\frac{1}{2}\right)\sixj{a}{d}{g}{e}{b}{c}+(c+1) A_{d+\frac{1}{2}}\left(a, g+\frac{1}{2} ; e, c+\frac{1}{2}\right)\sixj{a}{b}{c+1}{e}{d}{g} \\
 -(g+1) A_{b+\frac{1}{2}}\left(a, c+\frac{1}{2} ; e, g+\frac{1}{2}\right)\sixj{a}{b}{c}{e}{d}{g+1} . \label{eq:10:9:8}
-\end{gather}
+\end{multline}
 The quantity $A_{q}(\lambda, \mu ; \sigma, \nu)$ is defined by Eq.~\eqref{eq:10:5:6}.
 
-\subsection{One of Triads Equals ( $1 / 2,1 / 2,1$ )}\label{sec:10.9.3}\index{9j symbol@$9j$ symbol!with a half-integer triad}
+\subsection{One of Triads Equals ($1 / 2$, $1 / 2$, $1$)}\label{sec:10.9.3}\index{9j symbol@$9j$ symbol!with a half-integer triad}
 In this case a $9 j$ symbol may be expressed in terms of the $6 j$ symbols \cite{ref016}:
 \begin{equation}
-\ninej{a}{b}{c  \label{eq:10:9:9}}{d}{e}{f}{\frac{1}{2}}{\frac{1}{2}}{1}\sixj{c}{f}{1}{\frac{1}{2}}{\frac{1}{2}}{g}=\frac{(-1)^{2 g}}{3}\sixj{a}{b}{c}{\frac{1}{2}}{g}{e}\sixj{e}{d}{f}{\frac{1}{2}}{g}{a}-\frac{(-1)^{b+d-g}}{6(2 c+1)}\sixj{a}{b}{c}{e}{d}{\frac{1}{2}} \delta_{f c}
+\ninej{a}{b}{c  \label{eq:10:9:9}}{d}{e}{f}{\frac{1}{2}}{\frac{1}{2}}{1}\sixj{c}{f}{1}{\frac{1}{2}}{\frac{1}{2}}{g}=\frac{(-1)^{2 g}}{3}\sixj{a}{b}{c}{\frac{1}{2}}{g}{e}\sixj{e}{d}{f}{\frac{1}{2}}{g}{a}-\frac{(-1)^{b+d-g}}{6(2 c+1)}\sixj{a}{b}{c}{e}{d}{\frac{1}{2}} \delta_{f c}.
 \end{equation}
 In addition, the $9 j$ symbols in question may be reduced to the $3 j m$ symbols \cite{ref009}. If $d, e, c$ are integer and $d+e+c$ is even, one has
 \begin{equation}
-[6(2 c+1)(2 d+1)(2 e+1)]^{\frac{1}{2}}\threej{c }{ d }{ e  \label{eq:10:9:10}}{0 }{ 0 }{ 0}\ninej{a}{b}{c}{d}{e}{c}{\frac{1}{2}}{\frac{1}{2}}{1}=\threej{a }{ b }{ c }{\frac{1}{2} }{ \frac{1}{2} }{ -1}
+[6(2 c+1)(2 d+1)(2 e+1)]^{\frac{1}{2}}\threej{c }{ d }{ e  \label{eq:10:9:10}}{0 }{ 0 }{ 0}\ninej{a}{b}{c}{d}{e}{c}{\frac{1}{2}}{\frac{1}{2}}{1}=\threej{a }{ b }{ c }{\frac{1}{2} }{ \frac{1}{2} }{ -1}.
 \end{equation}
 If $d+e+c$ is odd, one gets
-\begin{gather}
-\threej{c+1 }{ d }{ e }{0 }{ 0 }{ 0}\ninej{a}{b}{c}{d}{e}{c+1}{\frac{1}{2}}{\frac{1}{2}}{1}  \notag\\
-=(-1)^{b+e+\frac{1}{2}} \frac{[(d-a)(2 a+1)+(e-b)(2 b+1)+c+1]}{[6(c+1)(2 c+1)(2 c+3)(2 d+1)(2 e+1)]^{\frac{1}{2}}}\threej{a }{ b }{ c }{\frac{1}{2} }{ -\frac{1}{2} }{ 0}  \label{eq:10:9:11}\\
-\threej{c-1 }{ d }{ e }{0 }{ 0 }{ 0}\ninej{a}{b}{c}{d}{e}{c-1}{\frac{1}{2}}{\frac{1}{2}}{1}  \notag\\
-=(-1)^{b+e+\frac{1}{2}} \frac{[(d-a)(2 a+1)+(e-b)(2 b+1)-c]}{[6 c(2 c+1)(2 c-1)(2 d+1)(2 e+1)]^{\frac{1}{2}}}\threej{a }{ b }{ c }{\frac{1}{2} }{ -\frac{1}{2} }{ 0} \label{eq:10:9:12}
-\end{gather}
+\begin{align}
+\threej{c+1 }{ d }{ e }{0 }{ 0 }{ 0}\ninej{a}{b}{c}{d}{e}{c+1}{\frac{1}{2}}{\frac{1}{2}}{1}  &
+=(-1)^{b+e+\frac{1}{2}} \frac{[(d-a)(2 a+1)+(e-b)(2 b+1)+c+1]}{[6(c+1)(2 c+1)(2 c+3)(2 d+1)(2 e+1)]^{\frac{1}{2}}}\threej{a }{ b }{ c }{\frac{1}{2} }{ -\frac{1}{2} }{ 0},  \label{eq:10:9:11}
+\\
+\threej{c-1 }{ d }{ e }{0 }{ 0 }{ 0}\ninej{a}{b}{c}{d}{e}{c-1}{\frac{1}{2}}{\frac{1}{2}}{1}  &
+=(-1)^{b+e+\frac{1}{2}} \frac{[(d-a)(2 a+1)+(e-b)(2 b+1)-c]}{[6 c(2 c+1)(2 c-1)(2 d+1)(2 e+1)]^{\frac{1}{2}}}\threej{a }{ b }{ c }{\frac{1}{2} }{ -\frac{1}{2} }{ 0}. \label{eq:10:9:12}
+\end{align}
 \section{Relations Between the Wigner $9 j$ Symbols and Analogous Functions of Other Authors}\label{sec:10.10}\index{9j symbol@$9j$ symbol!notations of other authors}\index{notation!of other authors}
 \[
 \begin{aligned}
-\ninej{a}{b}{c}{d}{e}{f}{g}{h}{j} & =X\left(\begin{array}{lll}
+\ninej{a}{b}{c}{d}{e}{f}{g}{h}{j} & =X\!\begin{pmatrix}
 a & b & c \\
 d & e & f \\
 g & h & j
-\end{array}\right), & & \text { (Fano \cite{ref066}, } \\
-& =U\left(\begin{array}{lll}
+\end{pmatrix}, & & \text { (Fano \cite{ref066}, } \\
+& =U\!\begin{pmatrix}
 a & b & c \\
 d & e & f \\
 g & h & j
-\end{array}\right), & & \text { Fano and Racah \cite{ref018}) } \\
+\end{pmatrix}, & & \text { Fano and Racah \cite{ref018}) } \\
 & =(-1)^{a+e-c-h} S(a b d e ; c f g h ; j), & & \text { (Arima et al. \cite{ref049} } \\
 & =\frac{\chi(a b d e ; c f ; g h ; j)}{[(2 c+1)(2 f+1)(2 g+1)(2 h+1)]^{\frac{1}{2}}}, & & \text { (Schwinger \cite{ref101}) } \\
-& =[(2 c+1)(2 f+1)(2 g+1)(2 h+1)]^{-\frac{1}{2}} A\left(\begin{array}{lll}
+& =[(2 c+1)(2 f+1)(2 g+1)(2 h+1)]^{-\frac{1}{2}} A\!\begin{pmatrix}
 a & b & c \\
 d & e & f \\
 g & h & j
-\end{array}\right) & & \text { (Kennedy and Cliff \cite{ref079}) }
+\end{pmatrix} & & \text { (Kennedy and Cliff \cite{ref079}) }
 \end{aligned}
 \]
 \section{Tables of Algebraic Formulas of the $9 j$ Symbols}\label{sec:10.11}\index{9j symbol@$9j$ symbol!algebraic tables}\index{tables!of the $9j$ symbols}
+Not provided here; see code.
+\begin{comment}
 Tables 10.1-10.12 contain algebraic formulas for the $9 j$ symbols represented in the form
 \[
 \ninej{a+\lambda}{b+\mu}{c+\nu}{a}{b}{c}{\alpha}{\beta}{\gamma}
@@ -808,7 +862,7 @@ with
 \]
 The formulas are given only for the $9 j$ symbols with $\alpha \geq \beta$. The $9 j$ symbols with $\alpha<\beta$ may be obtained using the symmetry properties.
 
-Algebraic tables of the $9 j$ symbols are also available in Ref. \cite{ref120} for $\alpha, \beta=\frac{1}{2} ; \gamma=0,1 ; \nu=0, \pm 1 ; \lambda, \mu= \pm \frac{1}{2}$ and in Ref. \cite{ref045} for $0<\alpha \leq 3,0<\beta \leq 2 ; \gamma=0,1 ; 0 \leq \lambda \leq \alpha ; 0 \leq \mu \leq \beta, \nu=0, \pm 1$.
+Algebraic tables of the $9 j$ symbols are also available in Ref.~\cite{ref120} for $\alpha, \beta=\frac{1}{2} ; \gamma=0,1 ; \nu=0, \pm 1 ; \lambda, \mu= \pm \frac{1}{2}$ and in Ref.~\cite{ref045} for $0<\alpha \leq 3,0<\beta \leq 2 ; \gamma=0,1 ; 0 \leq \lambda \leq \alpha ; 0 \leq \mu \leq \beta, \nu=0, \pm 1$.
 
 In the tables given below we use the following notations
 \[
@@ -817,7 +871,11 @@ S=a+b+c, \\
 Z=-c(c+1)+a(a+1)+b(b+1) .
 \end{gathered}
 \]
+\end{comment}
 \section{Tables of Numerical Values of the 9j Symbols}\label{sec:10.12}\index{9j symbol@$9j$ symbol!numerical tables}\index{tables!numerical}
+Not provided here; see code.
+
+\begin{comment}
 In Tables 10.13-10.14 we present numerical values of the $9 j$ symbols
 \[
 \ninej{a}{b}{c}{d}{e}{f}{g}{h}{j}
@@ -855,8 +913,8 @@ $c$ & $f$ & $j$ & c & $f$ & $j$ & $c$ & $f$ & $j$ & $c$ & $f$ & 1 \\
 \hline
 \end{tabular}
 \end{center}
-
-Tables of numerical values of the $9 j$ symbols are also available in Refs. [120,113] for $g, h=\frac{1}{2} ; j=0,1 ; a, b= 0,1,2,3,4 ; d, e=\frac{1}{2}, \frac{3}{2}, \frac{5}{2}, \frac{7}{2} ; c, f=0,1,2,3,4,5$ and in Ref. \cite{ref128} for integer arguments $j=1 ; a, b, c, f \leq 6$; $d, e \leq 11$. In Ref. \cite{ref120} numerical values of the $9 j$ symbols are given in the form of rational fractions; in Ref. \cite{ref113} they are given in the form of rational fractions and decimals; and in Ref. \cite{ref128} in the form of decimals.
+\end{comment}
+Tables of numerical values of the $9 j$ symbols are available in Refs.~\cite{ref120,ref113} for $g, h=\frac{1}{2} ; j=0,1 ; a, b= 0,1,2,3,4 ; d, e=\frac{1}{2}, \frac{3}{2}, \frac{5}{2}, \frac{7}{2} ; c, f=0,1,2,3,4,5$ and in Ref.~\cite{ref128} for integer arguments $j=1 ; a, b, c, f \leq 6$; $d, e \leq 11$. In Ref.~\cite{ref120} numerical values of the $9 j$ symbols are given in the form of rational fractions; in Ref.~\cite{ref113} they are given in the form of rational fractions and decimals; and in Ref.~\cite{ref128} in the form of decimals.
 
 \section{12j Symbols}\label{sec:10.13}\index{12j symbol@$12j$ symbol!definition}
 \subsection{Some Remarks on the $3 n j$ Symbols}\label{sec:10.13.1}\index{3nj symbols@$3nj$ symbols}\index{15j symbol@$15j$ symbol}\index{18j symbol@$18j$ symbol}
@@ -879,7 +937,7 @@ k_{1} & k_{2} & \ldots & l_{n}
 In these equations $R_{n}=\sum_{i=1}^{n}\left(j_{i}+l_{i}+k_{i}\right)$.\\
 If $n \geq 5$, there appear the $3 n j$ symbols of other kinds (third, fourth, etc.). They may be represented by single sums of more complex products of the $6 j$ and $9 j$ symbols. The amount of different $3 n j$ symbols rapidly increases with $n$. For example, there exist five different $15 j$ symbols, eighteen different $18 j$ symbols, etc.
 
-Here we restrict ourselves to the consideration of the $12j$ symbols because the $15 j$ symbols and symbols of higher orders are rarely used in applications. So far, the properties of the $12j$ symbols have been examined $[17,44,45,74,137-139,141]$ less thoroughly than the properties of the $6 j$ and $9 j$ symbols. That is why our consideration is rather brief.
+Here we restrict ourselves to the consideration of the $12j$ symbols because the $15 j$ symbols and symbols of higher orders are rarely used in applications. So far, the properties of the $12j$ symbols have been examined \cite{ref017,ref044,ref045,ref074,ref137,ref138,ref139,ref141} less thoroughly than the properties of the $6 j$ and $9 j$ symbols. That is why our consideration is rather brief.
 
 \subsection{$12j$ Symbols of the First Kind ($12j$(I)-Symbols)}\label{sec:10.13.2}\index{12j symbol@$12j$ symbol!of the first kind}
 \subsubsection{$12j$(I)-symbol}A $12j$(I)-symbol may be represented by the following invariant sum of products of eight $3 j m$ symbols
@@ -901,11 +959,11 @@ Equation \eqref{eq:10:13:3} unambiguously fixes the absolute value and phase of 
 The $12j$(I) symbols satisfy the orthogonality and normalisation relations
 \begin{gather}
 \sum_{a_{2} a_{3} a_{4}}\left(2 a_{2}+1\right)\left(2 a_{3}+1\right)\left(2 a_{4}+1\right)\twelvejI{a_{1},a_{2},a_{3},a_{4},b_{12},b_{23},b_{34},b_{41},c_{1},c_{2},c_{3},c_{4}}\twelvejI{a_{1},a_{2},a_{3},a_{4},b_{12},b_{23},b_{34},b_{41},c_{1},c_{2}^{\prime},c_{3}^{\prime},c_{4}^{\prime}}  \notag\\
-=\frac{\delta_{c_{2}^{\prime} c_{2}} \delta_{c_{3}^{\prime} c_{3}} \delta_{c_{4}^{\prime} c_{4}}}{\left(2 c_{2}+1\right)\left(2 c_{3}+1\right)\left(2 c_{4}+1\right)}\left\{c_{1} b_{12} c_{2}\right\}\left\{c_{2} b_{23} c_{3}\right\}\left\{c_{3} b_{34} c_{4}\right\}\left\{c_{4} b_{41} a_{1}\right\} \label{eq:10:13:4}
+=\frac{\delta_{c_{2}^{\prime} c_{2}} \delta_{c_{3}^{\prime} c_{3}} \delta_{c_{4}^{\prime} c_{4}}}{\left(2 c_{2}+1\right)\left(2 c_{3}+1\right)\left(2 c_{4}+1\right)}\left\{c_{1} b_{12} c_{2}\right\}\left\{c_{2} b_{23} c_{3}\right\}\left\{c_{3} b_{34} c_{4}\right\}\left\{c_{4} b_{41} a_{1}\right\}. \label{eq:10:13:4}
 \end{gather}
 \begin{gather}
 \sum_{c_{3} b_{41} c_{4}}\left(2 c_{3}+1\right)\left(2 b_{41}+1\right)\left(2 c_{4}+1\right)\twelvejI{a_{1},a_{2},a_{3},a_{4},b_{12},b_{23},b_{34},b_{41},c_{1},c_{2},c_{3},c_{4}}\twelvejI{a_{1},a_{22}^{\prime},a_{3}^{\prime},a_{4},b_{12}^{\prime},b_{23},b_{34},b_{41},c_{1},c_{2},c_{3},c_{4}}  \notag\\
-=\frac{\delta_{a_{2}^{\prime} a_{2}} \delta_{a_{3}^{\prime} a_{3}} \delta_{b_{12}^{\prime} b_{12}}}{\left(2 a_{2}+1\right)\left(2 a_{3}+1\right)\left(2 b_{12}+1\right)}\left\{a_{1} b_{12} a_{2}\right\}\left\{a_{2} b_{23} a_{3}\right\}\left\{a_{3} b_{34} a_{4}\right\}\left\{c_{1} b_{12} c_{2}\right\} \label{eq:10:13:5}
+=\frac{\delta_{a_{2}^{\prime} a_{2}} \delta_{a_{3}^{\prime} a_{3}} \delta_{b_{12}^{\prime} b_{12}}}{\left(2 a_{2}+1\right)\left(2 a_{3}+1\right)\left(2 b_{12}+1\right)}\left\{a_{1} b_{12} a_{2}\right\}\left\{a_{2} b_{23} a_{3}\right\}\left\{a_{3} b_{34} a_{4}\right\}\left\{c_{1} b_{12} c_{2}\right\}. \label{eq:10:13:5}
 \end{gather}
 
 \subsubsection{Sum representations}
@@ -917,13 +975,12 @@ The $12j$(I) symbols may be represented by
 where $S=\sum_{i=1}^{4}\left(a_{i}+c_{i}\right)+b_{12}+b_{23}+b_{34}+b_{41}$,
 \begin{multline}
 \twelvejI{a_{1},a_{2},a_{3},a_{4},b_{12},b_{23},b_{34},b_{41},c_{1},c_{2},c_{3},c_{4}}=(-1)^{a_{1}-a_{3}-c_{1}+c_{3}} \sum_{x}(2 x+1)  \\
-\times\ninej{b_{23}}{a_{2}}{a_{3}}{c_{2}}{b_{12}}{c_{1}}{c_{3}}{a_{1}}{x}\sixj{b_{34}}{a_{3}}{a_{4}}{c_{1}}{b_{41}}{x}\sixj{b_{34}}{c_{3}}{c_{4}}{a_{1}}{b_{41}}{x} \label{eq:10:13:7}
+\times\ninej{b_{23}}{a_{2}}{a_{3}}{c_{2}}{b_{12}}{c_{1}}{c_{3}}{a_{1}}{x}\sixj{b_{34}}{a_{3}}{a_{4}}{c_{1}}{b_{41}}{x}\sixj{b_{34}}{c_{3}}{c_{4}}{a_{1}}{b_{41}}{x}. \label{eq:10:13:7}
 \end{multline}
 
 \subsubsection{Symmetry properties}
 To discuss the symmetry properties it is convenient to separate all arguments of a $12j$(I) symbol into two groups: $\left(b_{12} b_{23} b_{34} b_{41}\right)$ and $\left(a_{1} a_{2} a_{3} a_{4} c_{1} c_{2} c_{3} c_{4}\right)$. Cyclic permutations of the arguments or inversion of argument order simultaneously in both groups leave the $12j$(I) symbol unchanged. These
-symmetry properties relate 16 formally different $12j$(I) symbols
-\addtocounter{equation}{1}
+symmetry properties relate 16 formally different $12j$(I) symbols:
 \begin{align}
 & \twelvejI{a_{1},a_{2},a_{3},a_{4},b_{12},b_{23},b_{34},b_{41},c_{1},c_{2},c_{3},c_{4}}=\twelvejI{a_{2},a_{3},a_{4},c_{1},b_{23},b_{34},b_{41},b_{12},c_{2},c_{3},c_{4},a_{1}}  \notag\\
 = & \twelvejI{a_{3},a_{4},c_{1},c_{2},b_{34},b_{41},b_{12},b_{23},c_{3},c_{4},a_{1},a_{2}}=\twelvejI{a_{4},c_{1},c_{2},c_{3},b_{41},b_{12},b_{23},b_{34},c_{4},a_{1},a_{2},a_{3}}  \notag\\
@@ -969,19 +1026,19 @@ If some argument in any tetrad is equal to the sum of three other arguments from
 \end{align}
 The quantity $D(a b c)$ is defined by
 \begin{equation}
-D(a b c)=\left[\frac{(-a+b+c)!}{(a+b+c+1)!(a-b+c)!(a+b-c)!}\right]^{\frac{1}{2}} \label{eq:10:13:14}
+D(a b c)=\left[\frac{(-a+b+c)!}{(a+b+c+1)!(a-b+c)!(a+b-c)!}\right]^{\frac{1}{2}}. \label{eq:10:13:14}
 \end{equation}
 Equation \eqref{eq:10:13:7} for the $12j$(I) symbol may also be reduced to one term. For example,
 \begin{gather}
 \twelvejI{a_{1},a_{2},a_{3},a_{4},b_{12},b_{23},b_{34},b_{41},c_{1},c_{2},a_{1}+b_{34}+b_{41},c_{4}}=\left[\frac{\left(2 b_{34}\right)!\left(2 b_{41}\right)!}{\left(2 b_{34}+2 b_{41}\right)!\left(2 a_{1}+2 b_{41}+1\right)}\right]^{\frac{1}{2}}  \notag\\
-\times \frac{D\left(b_{34} a_{3} a_{4}\right) D\left(b_{41} c_{1} a_{4}\right)}{D\left(b_{34}+b_{41} c_{1} a_{3}\right)}\ninej{b_{23}}{a_{2}}{a_{3}}{c_{2}}{b_{12}}{c_{1}}{a_{1}+b_{34}+b_{41}}{a_{1}}{b_{34}+b_{41}} \delta_{c_{4} a_{1}+b_{41}} \label{eq:10:13:15}
+\times \frac{D\left(b_{34} a_{3} a_{4}\right) D\left(b_{41} c_{1} a_{4}\right)}{D\left(b_{34}+b_{41} c_{1} a_{3}\right)}\ninej{b_{23}}{a_{2}}{a_{3}}{c_{2}}{b_{12}}{c_{1}}{a_{1}+b_{34}+b_{41}}{a_{1}}{b_{34}+b_{41}} \delta_{c_{4} a_{1}+b_{41}}. \label{eq:10:13:15}
 \end{gather}
 Similar expressions may be obtained from Eq.~\eqref{eq:10:13:15} using the symmetries of the $12j$(I) symbols (see Eqs.~\eqref{eq:10:13:9}).\\
 If arguments $a_{i}$ and $c_{i}$ satisfy the equalities $a_{i}=b_{i k} \pm a_{k}, c_{i}=b_{i k} \pm c_{k},(k=i \pm 1)$ one obtains
-\begin{gather}
-\twelvejI{b_{12}+a_{2},a_{2},a_{3},a_{4},b_{12},b_{23},b_{34},b_{41},b_{12}-c_{2},c_{2},c_{3},c_{4}}=\frac{(-1)^{2 c_{3}+b_{23}-b_{34}-a_{2}-a_{4}}}{2 a_{2}+2 c_{2}+1}\sixj{a_{3}}{c_{3}}{a_{2}+c_{2}}{c_{4}}{a_{4}}{b_{34}}  \notag\\
-\times\left[\frac{\left(2 a_{2}\right)!\left(2 c_{2}\right)!\left(2 b_{12}-2 c_{2}\right)!}{\left(2 b_{12}+1\right)\left(2 b_{12}+2 a_{2}+1\right)!}\right]^{\frac{1}{2}} \frac{D\left(a_{2} a_{3} b_{23}\right) D\left(c_{2} c_{3} b_{23}\right) D\left(b_{12}-c_{2} b_{41} a_{4}\right) D\left(a_{2}+c_{2} c_{4} a_{4}\right)}{D\left(a_{2}+c_{2} c_{3} a_{3}\right) D\left(b_{12}+a_{2} c_{4} b_{41}\right)} \label{eq:10:13:16}
-\end{gather}
+\begin{multline}
+\twelvejI{b_{12}+a_{2},a_{2},a_{3},a_{4},b_{12},b_{23},b_{34},b_{41},b_{12}-c_{2},c_{2},c_{3},c_{4}}=\frac{(-1)^{2 c_{3}+b_{23}-b_{34}-a_{2}-a_{4}}}{2 a_{2}+2 c_{2}+1}\sixj{a_{3}}{c_{3}}{a_{2}+c_{2}}{c_{4}}{a_{4}}{b_{34}}  \\
+\times\left[\frac{\left(2 a_{2}\right)!\left(2 c_{2}\right)!\left(2 b_{12}-2 c_{2}\right)!}{\left(2 b_{12}+1\right)\left(2 b_{12}+2 a_{2}+1\right)!}\right]^{\frac{1}{2}} \frac{D\left(a_{2} a_{3} b_{23}\right) D\left(c_{2} c_{3} b_{23}\right) D\left(b_{12}-c_{2} b_{41} a_{4}\right) D\left(a_{2}+c_{2} c_{4} a_{4}\right)}{D\left(a_{2}+c_{2} c_{3} a_{3}\right) D\left(b_{12}+a_{2} c_{4} b_{41}\right)}. \label{eq:10:13:16}
+\end{multline}
 
 \subsubsection{Explicit forms of the $12j$(I) symbols for special values of arguments}
 If one argument is equal to zero, the $12j$(I) symbol is reduced to a $9 j$ symbol or to a product of two $6 j$ symbols:
@@ -993,28 +1050,28 @@ If one argument is equal to zero, the $12j$(I) symbol is reduced to a $9 j$ symb
 \times\sixj{b_{41}}{a_{2}}{b_{12}}{c_{2}}{c_{1}}{a_{4}}\sixj{a_{2}}{a_{3}}{b_{23}}{b_{34}}{c_{2}}{a_{4}} . \label{eq:10:13:18}
 \end{gather}
 Simple expressions for the $12j$(I) symbols may also be obtained, if two of four arguments from one tetrad are equal to $\frac{1}{2}$, i.e., in the cases: (1) $a_{i}=c_{i}=\frac{1}{2}(i=1,2,3,4)$; (2) $a_{i}=a_{i \pm 2}=\frac{1}{2}$; (3) $c_{i}=c_{i \pm 2}=\frac{1}{2}$; (4) $c_{i}=a_{i \pm 2}=\frac{1}{2}(i \pm 2 \leq 4, i-2 \geq 1)$. For example, when $a_{4}=c_{4}=\frac{1}{2}$, one has
-\begin{gather}
-\twelvejI{a_{1},a_{2},a_{3},\frac{1}{2},b_{12},b_{23},b_{34},b_{41},c_{1},c_{2},c_{3},\frac{1}{2}}=\frac{\delta_{a_{1} c_{1}} \delta_{a_{2} c_{2}} \delta_{a_{3} c_{3}}}{2\left(2 a_{1}+1\right)\left(2 a_{2}+1\right)\left(2 a_{3}+1\right)}  \notag\\
+\begin{multline}
+\twelvejI{a_{1},a_{2},a_{3},\frac{1}{2},b_{12},b_{23},b_{34},b_{41},c_{1},c_{2},c_{3},\frac{1}{2}}=\frac{\delta_{a_{1} c_{1}} \delta_{a_{2} c_{2}} \delta_{a_{3} c_{3}}}{2\left(2 a_{1}+1\right)\left(2 a_{2}+1\right)\left(2 a_{3}+1\right)}  \\
 +(-1)^{c} \frac{D\left(\frac{1}{2} a_{1} b_{41}\right) D\left(\frac{1}{2} c_{1} b_{41}\right) D\left(\frac{1}{2} a_{3} b_{34}\right) D\left(\frac{1}{2} c_{3} b_{34}\right)}{2 D\left(1 a_{1} c_{1}\right) D\left(1 a_{3} c_{3}\right)}\sixj{a_{1}}{a_{2}}{b_{12}}{c_{2}}{c_{1}}{1}\sixj{a_{2}}{a_{3}}{b_{23}}{c_{3}}{c_{2}}{1}, \label{eq:10:13:19}
-\end{gather}
+\end{multline}
 where $\varepsilon=a_{2}+c_{2}+b_{12}+b_{23}+b_{34}+b_{41}$. If $a_{1}=c_{3}=\frac{1}{2}$, then
-\begin{gather}
-\twelvejI{\frac{1}{2},a_{2},a_{3},a_{4},b_{12},b_{23},b_{34},b_{41},c_{1},c_{2},\frac{1}{2},c_{4}}=(-1)^{a_{2}+c_{2}+1} \frac{\delta_{a_{3} c_{1}}}{2\left(2 a_{3}+1\right)}\sixj{a_{2}}{a_{3}}{b_{23}}{c_{2}}{\frac{1}{2}}{b_{12}}  \notag\\
-\times\left\{\frac{(-1)^{a_{4}-c_{4}}}{2 b_{34}+1} \delta_{b_{34} b_{41}}+\frac{(-1)^{b_{34}+b_{41}-g+1}}{2 D^{2}\left(\frac{1}{2} a_{3} g\right)}\left[\frac{\left(2 a_{3}-1\right)!}{\left(2 a_{3}+2\right)!}\right]^{\frac{1}{2}} \frac{D\left(\frac{1}{2} b_{41} c_{4}\right) D\left(\frac{1}{2} b_{34} c_{4}\right)}{D\left(1 b_{34} b_{41}\right)}\sixj{b_{34}}{b_{41}}{1}{a_{3}}{a_{3}}{a_{4}}\right\}  \notag\\
-+(-1)^{b_{34}+b_{41}+2 g+1} \frac{D\left(\frac{1}{2} b_{41} c_{4}\right) D\left(\frac{1}{2} b_{34} c_{4}\right) D\left(1 a_{3} c_{1}\right)}{D\left(\frac{1}{2} c_{1} g\right) D\left(\frac{1}{2} a_{3} g\right) D\left(1 b_{34} b_{41}\right)}  \notag\\
+\begin{multline}
+\twelvejI{\frac{1}{2},a_{2},a_{3},a_{4},b_{12},b_{23},b_{34},b_{41},c_{1},c_{2},\frac{1}{2},c_{4}}=(-1)^{a_{2}+c_{2}+1} \frac{\delta_{a_{3} c_{1}}}{2\left(2 a_{3}+1\right)}\sixj{a_{2}}{a_{3}}{b_{23}}{c_{2}}{\frac{1}{2}}{b_{12}}  \\
+\times\left\{\frac{(-1)^{a_{4}-c_{4}}}{2 b_{34}+1} \delta_{b_{34} b_{41}}+\frac{(-1)^{b_{34}+b_{41}-g+1}}{2 D^{2}\left(\frac{1}{2} a_{3} g\right)}\left[\frac{\left(2 a_{3}-1\right)!}{\left(2 a_{3}+2\right)!}\right]^{\frac{1}{2}} \frac{D\left(\frac{1}{2} b_{41} c_{4}\right) D\left(\frac{1}{2} b_{34} c_{4}\right)}{D\left(1 b_{34} b_{41}\right)}\sixj{b_{34}}{b_{41}}{1}{a_{3}}{a_{3}}{a_{4}}\right\}  \\
++(-1)^{b_{34}+b_{41}+2 g+1} \frac{D\left(\frac{1}{2} b_{41} c_{4}\right) D\left(\frac{1}{2} b_{34} c_{4}\right) D\left(1 a_{3} c_{1}\right)}{D\left(\frac{1}{2} c_{1} g\right) D\left(\frac{1}{2} a_{3} g\right) D\left(1 b_{34} b_{41}\right)}  \\
 \times\sixj{b_{23}}{a_{2}}{a_{3}}{\frac{1}{2}}{g}{b_{12}}\sixj{b_{12}}{c_{2}}{c_{1}}{\frac{1}{2}}{g}{b_{23}}\sixj{b_{34}}{b_{41}}{1}{c_{1}}{a_{3}}{a_{4}}, \label{eq:10:13:20}
-\end{gather}
+\end{multline}
 where $g$ is an arbitrary parameter which satisfies the triangular conditions for appropriate triads of the $6 j$ symbols in Eq.~\eqref{eq:10:13:20}. The expressions for the $12j$(I) symbols are more simplified in the cases: (i) $a_{i}=a_{i \pm 2}=\frac{1}{2}$ and $c_{i}=c_{i \pm 2}$; (ii) $c_{i}=c_{i \pm 2}=\frac{1}{2}$ and $a_{i}=a_{i \pm 2}$; (iii) $a_{i}=c_{i \pm 2}=\frac{1}{2}$ and $c_{i}=a_{i \pm 2}$. In addition, if $a_{3}+b_{12}+c_{2}$ is even, then
 \begin{align}
 & \twelvejI{\frac{1}{2},a_{2},a_{3},a_{4},b_{12},b_{23},b_{34},b_{41},a_{3},c_{2},\frac{1}{2},c_{4}}=(-1)^{c_{4}-a_{4}+a_{2}+c_{2}+1} \frac{\delta_{b_{34} b_{41}}}{2\left(2 a_{3}+1\right)\left(2 b_{34}+1\right)}\sixj{b_{23}}{a_{2}}{a_{3}}{b_{12}}{c_{2}}{\frac{1}{2}}  \notag\\
-& +\frac{(-1)^{b_{34}+b_{41}+2 a_{3}}}{2 \sqrt{\left(2 a_{3}+1\right)\left(2 c_{2}+1\right)\left(2 b_{12}+1\right)}} \frac{D\left(\frac{1}{2} b_{34} c_{4}\right) D\left(\frac{1}{2} b_{41} c_{4}\right)}{D\left(1 b_{34} b_{41}\right)}\sixj{b_{34}}{b_{41}}{1}{a_{3}}{a_{3}}{a_{4}} \frac{\threej{a_{2} }{ a_{3} }{ b_{23} }{\frac{1}{2} }{ -1 }{ \frac{1}{2}}}{\threej{a_{3} }{ c_{2} }{ b_{12} }{0 }{ 0 }{ 0}} \label{eq:10:13:21}
+& +\frac{(-1)^{b_{34}+b_{41}+2 a_{3}}}{2 \sqrt{\left(2 a_{3}+1\right)\left(2 c_{2}+1\right)\left(2 b_{12}+1\right)}} \frac{D\left(\frac{1}{2} b_{34} c_{4}\right) D\left(\frac{1}{2} b_{41} c_{4}\right)}{D\left(1 b_{34} b_{41}\right)}\sixj{b_{34}}{b_{41}}{1}{a_{3}}{a_{3}}{a_{4}} \frac{\threej{a_{2} }{ a_{3} }{ b_{23} }{\frac{1}{2} }{ -1 }{ \frac{1}{2}}}{\threej{a_{3} }{ c_{2} }{ b_{12} }{0 }{ 0 }{ 0}}, \label{eq:10:13:21}
 \end{align}
 and if $a_{3}+b_{12}+c_{2}$ is odd, one has
 \begin{gather}
 \twelvejI{\frac{1}{2},a_{2},a_{3},a_{4},b_{12},b_{23},b_{34},b_{41},a_{3}+1,c_{2},\frac{1}{2},c_{4}}=(-1)^{a_{2}+a_{3}-a_{4}+b_{12}+b_{41}+\frac{2}{2}} \frac{D\left(\frac{1}{2} b_{34} c_{4}\right) D\left(\frac{1}{2} b_{41} c_{4}\right) D\left(a_{3} a_{4} b_{34}\right)}{D\left(a_{3}+1 a_{4} b_{41}\right)}  \notag\\
-\times \frac{\left(c_{2}-b_{23}\right)\left(2 b_{23}+1\right)+\left(b_{12}-a_{2}\right)\left(2 a_{2}+1\right)+a_{3}+1}{\left(2 a_{3}+1\right)\left(2 a_{3}+2\right)\left(2 a_{3}+3\right) \sqrt{2\left(2 c_{2}+1\right)\left(2 b_{12}+1\right)}} \frac{\threej{a_{2} }{ a_{3} }{ b_{23} }{-\frac{1}{2} }{ 0 }{ \frac{1}{2}}}{\threej{a_{3}+1 }{ c_{2} }{ b_{12} }{0 }{ 0 }{ 0}}  \label{eq:10:13:22}\\
+\times \frac{\left(c_{2}-b_{23}\right)\left(2 b_{23}+1\right)+\left(b_{12}-a_{2}\right)\left(2 a_{2}+1\right)+a_{3}+1}{\left(2 a_{3}+1\right)\left(2 a_{3}+2\right)\left(2 a_{3}+3\right) \sqrt{2\left(2 c_{2}+1\right)\left(2 b_{12}+1\right)}} \frac{\threej{a_{2} }{ a_{3} }{ b_{23} }{-\frac{1}{2} }{ 0 }{ \frac{1}{2}}}{\threej{a_{3}+1 }{ c_{2} }{ b_{12} }{0 }{ 0 }{ 0}},  \label{eq:10:13:22}\\
 \twelvejI{\frac{1}{2},a_{2},a_{3},a_{4},b_{12},b_{23},b_{34},b_{41},a_{3}-1,c_{2},\frac{1}{2},c_{4}}=(-1)^{a_{2}+a_{3}-a_{4}+b_{12}+b_{41}+\frac{3}{2}} \frac{D\left(\frac{1}{2} b_{34} c_{4}\right) D\left(\frac{1}{2} b_{41} c_{4}\right) D\left(a_{3}-1 a_{4} b_{34}\right)}{D\left(a_{3} a_{4} b_{34}\right)}  \notag\\
-\times \frac{\left(c_{2}-b_{23}\right)\left(2 b_{23}+1\right)+\left(b_{12}-a_{2}\right)\left(2 a_{2}+1\right)-a_{3}}{\left(2 a_{3}-1\right)\left(2 a_{3}\right)\left(2 a_{3}+1\right) \sqrt{2\left(2 c_{2}+1\right)\left(2 b_{12}+1\right)}} \frac{\threej{a_{2} }{ a_{3} }{ b_{23} }{-\frac{1}{2} }{ 0 }{ \frac{1}{2}}}{\threej{a_{3}-1 }{ b_{12} }{ c_{2} }{0 }{ 0 }{ 0}} \label{eq:10:13:23}
+\times \frac{\left(c_{2}-b_{23}\right)\left(2 b_{23}+1\right)+\left(b_{12}-a_{2}\right)\left(2 a_{2}+1\right)-a_{3}}{\left(2 a_{3}-1\right)\left(2 a_{3}\right)\left(2 a_{3}+1\right) \sqrt{2\left(2 c_{2}+1\right)\left(2 b_{12}+1\right)}} \frac{\threej{a_{2} }{ a_{3} }{ b_{23} }{-\frac{1}{2} }{ 0 }{ \frac{1}{2}}}{\threej{a_{3}-1 }{ b_{12} }{ c_{2} }{0 }{ 0 }{ 0}}. \label{eq:10:13:23}
 \end{gather}
 \subsubsection{Relations between the $12j$(I) symbols introduced in this book and analogous functions of other authors}
 are given by
@@ -1033,7 +1090,7 @@ Some tables are presented in Ref.~\cite{ref139}. These tables contain the $12j$(
 \subsection{$12j$ Symbols of the Second Kind ($12j$(II) Symbols)}\label{sec:10.13.3}\index{12j symbol@$12j$ symbol!of the second kind}
 
 \subsubsection{Alternative form considered here}
-Instead of the $12j$(II) symbols determined by Eq.~\eqref{eq:10:13:2}, we shall consider the somewhat more symmetric $12j$(II) symbols introduced in Ref. \cite{ref141}.
+Instead of the $12j$(II) symbols determined by Eq.~\eqref{eq:10:13:2}, we shall consider the somewhat more symmetric $12j$(II) symbols introduced in Ref.~\cite{ref141}.
 The latter $12j$(II)-symbols may be represented by invariant sums of products of eight $3 j m$ symbols:
 \begin{equation}
 \begin{aligned}
@@ -1045,7 +1102,7 @@ The latter $12j$(II)-symbols may be represented by invariant sums of products of
 \label{eq:10:13:24}
 \end{equation}
 Equation \eqref{eq:10:13:24} unambiguously fixes the absolute values and phases of the $12j$(II) symbols. These symbols are real.\\
-\subsubsection{COnditions on the arguments} 
+\subsubsection{Conditions on the arguments} 
 Arguments of the $12j$(II) symbols satisfy the following conditions:
 \begin{enumerate}[label=(\roman*)]
 \item All arguments are non-negative integers or half-integers.
@@ -1062,14 +1119,15 @@ The $12j$(II) symbols satisfy the orthogonality and normalization condition
 
 \subsubsection{Sum representation}
 The $12j$(II)-symbols may be represented as the following sums
-\begin{gather}
-\twelvejII{a_{2},a_{3},a_{4},b_{1},b_{3},b_{4},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}=(-1)^{b_{3}-a_{4}-d_{1}+c_{2}} \sum_{x}(2 x+1)  \notag\\
-\times\sixj{a_{3}}{b_{4}}{x}{b_{1}}{d_{3}}{b_{3}}\sixj{a_{3}}{b_{4}}{x}{c_{4}}{a_{2}}{a_{4}}\sixj{b_{1}}{d_{3}}{x}{d_{2}}{c_{1}}{d_{1}}\sixj{c_{4}}{a_{2}}{x}{d_{2}}{c_{1}}{c_{2}}  \label{eq:10:13:26}\\
-\twelvejII{a_{2},a_{3},a_{4},b_{1},b_{3},b_{4},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}=(-1)^{b_{3}-a_{4}-d_{1}+c_{2}} \sum_{x}(2 x+1)\ninej{a_{3}}{b_{3}}{d_{3}}{a_{4}}{b_{4}}{c_{4}}{a_{2}}{b_{1}}{x}\ninej{d_{2}}{d_{1}}{d_{3}}{c_{2}}{c_{1}}{c_{4}}{a_{2}}{b_{1}}{x} . \notag
-\end{gather}
+\begin{align}
+\twelvejII{a_{2},a_{3},a_{4},b_{1},b_{3},b_{4},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}=&(-1)^{b_{3}-a_{4}-d_{1}+c_{2}} \sum_{x}(2 x+1)  \notag\\
+&\times\sixj{a_{3}}{b_{4}}{x}{b_{1}}{d_{3}}{b_{3}}\sixj{a_{3}}{b_{4}}{x}{c_{4}}{a_{2}}{a_{4}}\sixj{b_{1}}{d_{3}}{x}{d_{2}}{c_{1}}{d_{1}}\sixj{c_{4}}{a_{2}}{x}{d_{2}}{c_{1}}{c_{2}}  \label{eq:10:13:26}\\
+\twelvejII{a_{2},a_{3},a_{4},b_{1},b_{3},b_{4},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}=&(-1)^{b_{3}-a_{4}-d_{1}+c_{2}} \sum_{x}(2 x+1)\ninej{a_{3}}{b_{3}}{d_{3}}{a_{4}}{b_{4}}{c_{4}}{a_{2}}{b_{1}}{x}\ninej{d_{2}}{d_{1}}{d_{3}}{c_{2}}{c_{1}}{c_{4}}{a_{2}}{b_{1}}{x} . \notag
+\end{align}
 
 \subsubsection{Symmetry properties}
 Any $12j$(II) symbol is symmetric with respect to a permutation of any two columns and simultaneous permutation of the rows whose numbers coincide with the numbers of permuted columns. In addition, the $12j$(II) symbol does not change under transposition. These symmetry properties relate 48 formally different $12j$(II) symbols:
+\addtocounter{equation}{1}
 \begin{align}
 & \twelvejII{a_{2},a_{3},a_{4},b_{1},b_{3},b_{4},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}=\twelvejII{b_{1},b_{3},b_{4},a_{2},a_{3},a_{4},c_{2},c_{1},c_{4},d_{2},d_{1},d_{3}}=\twelvejII{c_{1},c_{2},c_{4},a_{3},a_{2},a_{4},b_{3},b_{1},b_{4},d_{3},d_{1},d_{2}}=\twelvejII{d_{1},d_{2},d_{3},a_{4},a_{2},a_{3},b_{4},b_{1},b_{3},c_{4},c_{1},c_{2}}  \notag\\
 & =\twelvejII{a_{4},a_{2},a_{3},d_{1},d_{2},d_{3},b_{1},b_{4},b_{3},c_{1},c_{4},c_{2}}=\twelvejII{b_{4},b_{1},b_{3},d_{2},d_{1},d_{3},a_{2},a_{4},a_{3},c_{2},c_{4},c_{1}}=\twelvejII{c_{4},c_{1},c_{2},d_{3},d_{1},d_{2},a_{3},a_{4},a_{2},b_{3},b_{4},b_{1}}=\twelvejII{d_{3},d_{1},d_{2},c_{4},c_{1},c_{2},a_{4},a_{3},a_{2},b_{4},b_{3},b_{1}}  \notag\\
@@ -1091,28 +1149,28 @@ These relations are useful for evaluation of the $12j$(II) symbols. We present o
 =(-1)^{b_{1}+a_{2}-d_{3}-c_{4}} \sum_{b_{4}^{\prime}}\left(2 b_{4}^{\prime}+1\right)\sixj{\lambda}{b_{4}}{b_{4}^{\prime}}{c_{4}}{a_{4}^{\prime}}{a_{4}}\sixj{\lambda}{b_{4}}{b_{4}^{\prime}}{b_{1}}{b_{3}}{b_{3}^{\prime}}\twelvejII{a_{2},a_{3},a_{4}^{\prime},b_{1},b_{3},b_{4}^{\prime},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}} . \label{eq:10:13:28}
 \end{gather}
 In particular, putting $\lambda=\frac{1}{2}, a_{4}^{\prime}=a_{4}-\frac{1}{2}$ and $b_{3}^{\prime}=b_{3}+\frac{1}{2}$ in Eq.~\eqref{eq:10:13:28} we obtain
-\begin{align}
+{\small \begin{align}
 & \left(2 b_{4}+1\right)\left\{\left[\left(a_{3}+b_{3}-d_{3}+1\right)\left(a_{3}+b_{3}+d_{3}+2\right)\left(-a_{2}+a_{3}+a_{4}+\frac{1}{2}\right)\left(a_{2}+a_{3}+a_{4}+\frac{3}{2}\right)\right]^{\frac{1}{2}}\twelvejII{a_{2},a_{3}+\frac{1}{2},a_{4},b_{1},b_{3}+\frac{1}{2},b_{4},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}\right. \notag \\
 & \left.+\left[\left(-a_{3}+b_{3}+d_{3}+1\right)\left(a_{3}-b_{3}+d_{3}\right)\left(a_{2}-a_{3}+a_{4}+\frac{1}{2}\right)\left(a_{2}+a_{3}-a_{4}+\frac{1}{2}\right)\right]^{\frac{1}{2}}\twelvejII{a_{2},a_{3}-\frac{1}{2},a_{4},b_{1},b_{3}+\frac{1}{2},b_{4},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}\right\} \notag \\
 & =\left(2 a_{3}+1\right)\left\{\left[\left(-a_{4}+b_{4}+c_{4}+1\right)\left(a_{4}-b_{4}+c_{4}\right)\left(b_{1}-b_{3}+b_{4}+\frac{1}{2}\right)\left(b_{1}+b_{3}-b_{4}+\frac{1}{2}\right)\right]{ }^{\frac{1}{2}}\twelvejII{a_{2},a_{3},a_{4},b_{1},b_{3},b_{4}-\frac{1}{2},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}\right\} \notag \\
 & \left.+\left[\left(a_{4}+b_{4}-c_{4}\right)\left(a_{4}+b_{4}+c_{4}+1\right)\left(-b_{1}+b_{3}+b_{4}+\frac{1}{2}\right)\left(b_{1}+b_{3}+b_{4}+\frac{3}{2}\right)\right]^{\frac{1}{2}}\twelvejII{a_{2},a_{3},a_{4}-\frac{1}{2},b_{1},b_{3},b_{4}-\frac{1}{2},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}\right\} .
-\end{align}
+\end{align}}
 
 \subsubsection{Explicit forms of the $12j$(II)-symbols for some relations between arguments}
-may be obtained, using Eqs.~\eqref{eq:10:13:26} and \eqref{eq:10:13:27}.
+These may be obtained, using Eqs.~\eqref{eq:10:13:26} and \eqref{eq:10:13:27}.
 
 If one argument in any tetrad is equal to the sum of three other arguments from the same tetrad, one obtains
 \begin{align}
-& \twelvejII{b_{1}+c_{4}+d_{3},a_{3},a_{4},b_{1},b_{3},b_{4},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}=(-1)^{b_{3}-b_{4}+c_{1}-d_{1}} \frac{\left(2 b_{1}\right)!\left(2 c_{4}\right)!\left(2 d_{3}\right)!}{\left(2 b_{1}+2 c_{4}+2 d_{3}+1\right)!}  \notag\\
-& \quad \times \frac{D\left(b_{1} b_{3} b_{4}\right) D\left(c_{4} c_{1} c_{2}\right) D\left(d_{3} d_{1} d_{2}\right) D\left(b_{1} d_{1} c_{1}\right) D\left(c_{4} b_{4} a_{4}\right) D\left(d_{3} b_{3} a_{3}\right)}{D\left(b_{1}+d_{3}+c_{4} a_{4} a_{3}\right) D\left(b_{1}+d_{3}+c_{4} c_{2} d_{2}\right)} \label{eq:10:13:30}
+ \twelvejII{b_{1}+c_{4}+d_{3},a_{3},a_{4},b_{1},b_{3},b_{4},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}=&(-1)^{b_{3}-b_{4}+c_{1}-d_{1}} \frac{\left(2 b_{1}\right)!\left(2 c_{4}\right)!\left(2 d_{3}\right)!}{\left(2 b_{1}+2 c_{4}+2 d_{3}+1\right)!}  \notag\\
+& \times \frac{D\left(b_{1} b_{3} b_{4}\right) D\left(c_{4} c_{1} c_{2}\right) D\left(d_{3} d_{1} d_{2}\right) D\left(b_{1} d_{1} c_{1}\right) D\left(c_{4} b_{4} a_{4}\right) D\left(d_{3} b_{3} a_{3}\right)}{D\left(b_{1}+d_{3}+c_{4} a_{4} a_{3}\right) D\left(b_{1}+d_{3}+c_{4} c_{2} d_{2}\right)}. \label{eq:10:13:30}
 \end{align}
 Let each argument in any tetrad be equal to the sum of two arguments which form a triad with this argument. Then, the $12j$(II) symbol may be expressed as a sum involving products of two Clebsch-Gordan\\
 coefficients.
-\begin{gather}
-\twelvejII{a_{3}+a_{4},a_{3},a_{4},b_{3}+b_{4},b_{3},b_{4},c_{1},c_{2},c_{1}+c_{2},d_{1},d_{2},d_{1}+d_{2}}=(-1)^{b_{3}-a_{4}-d_{1}+c_{2}} f\left(a_{3} b_{3} d_{1}+d_{2}\right) f\left(a_{4} b_{4} c_{1}+c_{2}\right)  \notag\\
-\times f\left(d_{1} c_{1} b_{3}+b_{4}\right) f\left(d_{2} c_{2} a_{3}+a_{4}\right)\left[\frac{\left(2 a_{3}\right)!\left(2 a_{4}\right)!\left(2 b_{3}\right)!\left(2 b_{4}\right)!\left(2 c_{1}\right)!\left(2 c_{2}\right)!\left(2 d_{1}\right)!\left(2 d_{2}\right)!}{\left(2 a_{3}+2 a_{4}+1\right)!\left(2 b_{3}+2 b_{4}+1\right)!\left(2 c_{1}+2 c_{2}+1\right)!\left(2 d_{1}+2 d_{2}+1\right)!}\right]^{\frac{1}{2}}  \notag\\
-\times \sum_{x}\left[f\left(a_{3}+a_{4} b_{3}+b_{4} x\right) f\left(d_{1}+d_{2} c_{1}+c_{2} x\right)\right]^{-1} \clebsch{d_{1}+d_{2}}{a_{3}-b_{3}}{c_{1}+c_{2}}{a_{4}-b_{4}}{x}{a_{3}+a_{4}-b_{3}-b_{4}} \clebsch{a_{3}+a_{4}}{d_{2}-c_{2}}{b_{3}+b_{4}}{d_{1}-c_{1}}{x}{d_{1}+d_{2}-c_{1}-c_{2}} \label{eq:10:13:31}
-\end{gather}
+\begin{multline}
+\twelvejII{a_{3}+a_{4},a_{3},a_{4},b_{3}+b_{4},b_{3},b_{4},c_{1},c_{2},c_{1}+c_{2},d_{1},d_{2},d_{1}+d_{2}}=(-1)^{b_{3}-a_{4}-d_{1}+c_{2}} f\left(a_{3} b_{3} d_{1}+d_{2}\right) f\left(a_{4} b_{4} c_{1}+c_{2}\right)  \\
+\times f\left(d_{1} c_{1} b_{3}+b_{4}\right) f\left(d_{2} c_{2} a_{3}+a_{4}\right)\left[\frac{\left(2 a_{3}\right)!\left(2 a_{4}\right)!\left(2 b_{3}\right)!\left(2 b_{4}\right)!\left(2 c_{1}\right)!\left(2 c_{2}\right)!\left(2 d_{1}\right)!\left(2 d_{2}\right)!}{\left(2 a_{3}+2 a_{4}+1\right)!\left(2 b_{3}+2 b_{4}+1\right)!\left(2 c_{1}+2 c_{2}+1\right)!\left(2 d_{1}+2 d_{2}+1\right)!}\right]^{\frac{1}{2}}  \\
+\times \sum_{x}\left[f\left(a_{3}+a_{4} b_{3}+b_{4} x\right) f\left(d_{1}+d_{2} c_{1}+c_{2} x\right)\right]^{-1} \clebsch{d_{1}+d_{2}}{a_{3}-b_{3}}{c_{1}+c_{2}}{a_{4}-b_{4}}{x}{a_{3}+a_{4}-b_{3}-b_{4}} \clebsch{a_{3}+a_{4}}{d_{2}-c_{2}}{b_{3}+b_{4}}{d_{1}-c_{1}}{x}{d_{1}+d_{2}-c_{1}-c_{2}}, \label{eq:10:13:31}
+\end{multline}
 where
 \begin{equation}
 f(a b c)=[(a+b+c+1)!(a+b-c)!]^{-\frac{1}{2}} \label{eq:10:13:32}
@@ -1125,52 +1183,54 @@ If one argument is equal to zero, a $12j$(II) symbol is reduced to product of tw
 & \times\sixj{b_{1}}{b_{3}}{b_{4}}{a_{3}}{c_{4}}{d_{3}}\sixj{c_{1}}{c_{2}}{c_{4}}{d_{3}}{b_{1}}{d_{1}} \label{eq:10:13:33}
 \end{align}
 If two arguments from any tetrad are equal to $\frac{1}{2}$ we obtain
-\begin{gather}
+\begin{multline}
 % Source misprints corrected for numerical consistency (verified 2445/2445,
 % scripts/check_10_13.py): third Kronecker delta was \delta_{c_1 d_3} -> \delta_{c_1 d_2};
 % denominator D-symbols were D(1 b_1 b_3) D(1 a_2 c_4) -> D(1 b_1 d_3) D(1 c_4 a_2)
 % (D is the asymmetric symbol of Eq.~(10.13.14), so argument order matters).
-\twelvejII{a_{2},\frac{1}{2},a_{4},b_{1},b_{3},\frac{1}{2},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}=\frac{\delta_{b_{1} d_{3}} \delta_{c_{4} a_{2}} \delta_{c_{1} d_{2}}}{2\left(2 b_{1}+1\right)\left(2 c_{1}+1\right)\left(2 c_{4}+1\right)}  \notag\\
-+(-1)^{\varepsilon}\sixj{b_{1}}{d_{3}}{1}{d_{2}}{c_{1}}{d_{1}}\sixj{c_{4}}{a_{2}}{1}{d_{2}}{c_{1}}{c_{2}} \frac{D\left(\frac{1}{2} a_{2} a_{4}\right) D\left(\frac{1}{2} b_{1} b_{3}\right) D\left(\frac{1}{2} c_{4} a_{4}\right) D\left(\frac{1}{2} b_{3} d_{3}\right)}{2 D\left(1 b_{1} d_{3}\right) D\left(1 c_{4} a_{2}\right)}  \label{eq:10:13:34}\\
-\varepsilon=b_{1}+b_{3}+c_{2}+c_{4}+a_{2}-a_{4}-d_{1}+d_{3}  \notag\\
-\twelvejII{\frac{1}{2},a_{3},a_{4},\frac{1}{2},b_{3},b_{4},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}=(-1)^{2 b_{3}+2 d_{1}} \frac{\delta_{d_{3} c_{4}}}{2\left(2 d_{3}+1\right)}\sixj{a_{3}}{a_{4}}{\frac{1}{2}}{b_{4}}{b_{3}}{d_{3}}\sixj{d_{2}}{c_{2}}{\frac{1}{2}}{c_{1}}{d_{1}}{d_{3}}  \notag\\
+\twelvejII{a_{2},\frac{1}{2},a_{4},b_{1},b_{3},\frac{1}{2},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}=\frac{\delta_{b_{1} d_{3}} \delta_{c_{4} a_{2}} \delta_{c_{1} d_{2}}}{2\left(2 b_{1}+1\right)\left(2 c_{1}+1\right)\left(2 c_{4}+1\right)}  \\
++(-1)^{\varepsilon}\sixj{b_{1}}{d_{3}}{1}{d_{2}}{c_{1}}{d_{1}}\sixj{c_{4}}{a_{2}}{1}{d_{2}}{c_{1}}{c_{2}} \frac{D\left(\frac{1}{2} a_{2} a_{4}\right) D\left(\frac{1}{2} b_{1} b_{3}\right) D\left(\frac{1}{2} c_{4} a_{4}\right) D\left(\frac{1}{2} b_{3} d_{3}\right)}{2 D\left(1 b_{1} d_{3}\right) D\left(1 c_{4} a_{2}\right)},  \label{eq:10:13:34}
+\end{multline}
+\begin{multline}
+\varepsilon=b_{1}+b_{3}+c_{2}+c_{4}+a_{2}-a_{4}-d_{1}+d_{3}  \\
+\twelvejII{\frac{1}{2},a_{3},a_{4},\frac{1}{2},b_{3},b_{4},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}=(-1)^{2 b_{3}+2 d_{1}} \frac{\delta_{d_{3} c_{4}}}{2\left(2 d_{3}+1\right)}\sixj{a_{3}}{a_{4}}{\frac{1}{2}}{b_{4}}{b_{3}}{d_{3}}\sixj{d_{2}}{c_{2}}{\frac{1}{2}}{c_{1}}{d_{1}}{d_{3}}  \\
 +3(-1)^{b_{3}-a_{4}-d_{1}+c_{2}}\ninej{a_{3}}{b_{3}}{d_{3}}{a_{4}}{b_{4}}{c_{4}}{\frac{1}{2}}{\frac{1}{2}}{1}\ninej{d_{2}}{d_{1}}{d_{3}}{c_{2}}{c_{1}}{c_{4}}{\frac{1}{2}}{\frac{1}{2}}{1} . \label{eq:10:13:35}
-\end{gather}
+\end{multline}
 At $c_{4}=d_{3}, d_{3} \pm 1$, a $12j$(II) symbol may be expressed in terms of the $3 j m$ and $6 j$ symbols:
-\begin{align}
-& \twelvejII{\frac{1}{2},a_{3},a_{4},\frac{1}{2},b_{3},b_{4},c_{1},c_{2},d_{3},d_{1},d_{2},d_{3}}=(-1)^{2 a_{3}+2 d_{1}} \frac{1}{2\left(2 d_{3}+1\right)}\sixj{a_{3}}{a_{4}}{\frac{1}{2}}{b_{4}}{b_{3}}{d_{3}}\sixj{d_{2}}{c_{2}}{\frac{1}{2}}{c_{1}}{d_{1}}{d_{3}}  \notag\\
-& +\frac{(-1)^{b_{3}-a_{4}-d_{1}+c_{2}}}{2\left(2 d_{3}+1\right) \sqrt{\left(2 a_{4}+1\right)\left(2 b_{4}+1\right)\left(2 c_{1}+1\right)\left(2 c_{2}+1\right)}} \frac{\threej{a_{3} }{ b_{3} }{ d_{3} }{\frac{1}{2} }{ \frac{1}{2} }{ -1}\threej{d_{2} }{ d_{1} }{ d_{3} }{\frac{1}{2} }{ \frac{1}{2} }{ -1}}{\threej{a_{4} }{ b_{4} }{ d_{3} }{0 }{ 0 }{ 0}\threej{c_{1} }{ c_{2} }{ d_{3} }{0 }{ 0 }{ 0}} \label{eq:10:13:36}
-\end{align}
+\begin{multline}
+ \twelvejII{\frac{1}{2},a_{3},a_{4},\frac{1}{2},b_{3},b_{4},c_{1},c_{2},d_{3},d_{1},d_{2},d_{3}}=(-1)^{2 a_{3}+2 d_{1}} \frac{1}{2\left(2 d_{3}+1\right)}\sixj{a_{3}}{a_{4}}{\frac{1}{2}}{b_{4}}{b_{3}}{d_{3}}\sixj{d_{2}}{c_{2}}{\frac{1}{2}}{c_{1}}{d_{1}}{d_{3}}  \\
++\frac{(-1)^{b_{3}-a_{4}-d_{1}+c_{2}}}{2\left(2 d_{3}+1\right) \sqrt{\left(2 a_{4}+1\right)\left(2 b_{4}+1\right)\left(2 c_{1}+1\right)\left(2 c_{2}+1\right)}} \frac{\threej{a_{3} }{ b_{3} }{ d_{3} }{\frac{1}{2} }{ \frac{1}{2} }{ -1}\threej{d_{2} }{ d_{1} }{ d_{3} }{\frac{1}{2} }{ \frac{1}{2} }{ -1}}{\threej{a_{4} }{ b_{4} }{ d_{3} }{0 }{ 0 }{ 0}\threej{c_{1} }{ c_{2} }{ d_{3} }{0 }{ 0 }{ 0}} \label{eq:10:13:36}
+\end{multline}
 This equation is valid, if $a_{4}+b_{4}+d_{3}$ and $c_{1}+c_{2}+d_{3}$ are even. If these numbers are odd, one has
-\begin{gather}
-\twelvejII{\frac{1}{2},a_{3},a_{4},\frac{1}{2},b_{3},b_{4},c_{1},c_{2},d_{3}+1,d_{1},d_{2},d_{3}}=\frac{\left(a_{4}-a_{3}\right)\left(2 a_{3}+1\right)+\left(b_{4}-b_{3}\right)\left(2 b_{3}+1\right)+d_{3}+1}{\left(2 d_{3}+1\right)\left(2 d_{3}+2\right)\left(2 d_{3}+3\right)}  \notag\\
-\times \frac{\left(c_{2}-d_{2}\right)\left(2 d_{2}+1\right)+\left(c_{1}-d_{1}\right)\left(2 d_{1}+1\right)+d_{3}+1}{\sqrt{\left(2 a_{4}+1\right)\left(2 b_{4}+1\right)\left(2 c_{1}+1\right)\left(2 c_{2}+1\right)}} \frac{\threej{a_{3} }{ b_{3} }{ d_{3} }{\frac{1}{2} }{ -\frac{1}{2} }{ 0}\threej{d_{2} }{ d_{1} }{ d_{3} }{\frac{1}{2} }{ -\frac{1}{2} }{ 0}}{\threej{a_{4} }{ b_{4} }{ d_{3}+1 }{0 }{ 0 }{ 0}\threej{c_{1} }{ c_{2} }{ d_{3}+1 }{0 }{ 0 }{ 0}}  \label{eq:10:13:37}\\
-\twelvejII{\frac{1}{2},a_{3},a_{4},\frac{1}{2},b_{3},b_{4},c_{1},c_{2},d_{3}-1,d_{1},d_{2},d_{3}}=\frac{\left(a_{4}-a_{3}\right)\left(2 a_{3}+1\right)+\left(b_{4}-b_{3}\right)\left(2 b_{3}+1\right)-d_{3}}{\left(2 d_{3}-1\right)\left(2 d_{3}\right)\left(2 d_{3}+1\right)}  \notag\\
+\begin{multline}
+\twelvejII{\frac{1}{2},a_{3},a_{4},\frac{1}{2},b_{3},b_{4},c_{1},c_{2},d_{3}+1,d_{1},d_{2},d_{3}}=\frac{\left(a_{4}-a_{3}\right)\left(2 a_{3}+1\right)+\left(b_{4}-b_{3}\right)\left(2 b_{3}+1\right)+d_{3}+1}{\left(2 d_{3}+1\right)\left(2 d_{3}+2\right)\left(2 d_{3}+3\right)}  \\
+\times \frac{\left(c_{2}-d_{2}\right)\left(2 d_{2}+1\right)+\left(c_{1}-d_{1}\right)\left(2 d_{1}+1\right)+d_{3}+1}{\sqrt{\left(2 a_{4}+1\right)\left(2 b_{4}+1\right)\left(2 c_{1}+1\right)\left(2 c_{2}+1\right)}} \frac{\threej{a_{3} }{ b_{3} }{ d_{3} }{\frac{1}{2} }{ -\frac{1}{2} }{ 0}\threej{d_{2} }{ d_{1} }{ d_{3} }{\frac{1}{2} }{ -\frac{1}{2} }{ 0}}{\threej{a_{4} }{ b_{4} }{ d_{3}+1 }{0 }{ 0 }{ 0}\threej{c_{1} }{ c_{2} }{ d_{3}+1 }{0 }{ 0 }{ 0}}  \label{eq:10:13:37}
+\end{multline}
+\begin{multline}
+\twelvejII{\frac{1}{2},a_{3},a_{4},\frac{1}{2},b_{3},b_{4},c_{1},c_{2},d_{3}-1,d_{1},d_{2},d_{3}}=\frac{\left(a_{4}-a_{3}\right)\left(2 a_{3}+1\right)+\left(b_{4}-b_{3}\right)\left(2 b_{3}+1\right)-d_{3}}{\left(2 d_{3}-1\right)\left(2 d_{3}\right)\left(2 d_{3}+1\right)} \\
 \times \frac{\left(c_{2}-d_{2}\right)\left(2 d_{2}+1\right)+\left(c_{1}-d_{1}\right)\left(2 d_{1}+1\right)-d_{3}}{\sqrt{\left(2 a_{4}+1\right)\left(2 b_{4}+1\right)\left(2 c_{1}+1\right)\left(2 c_{2}+1\right)}} \frac{\threej{a_{3} }{ b_{3} }{ d_{3} }{\frac{1}{2} }{ -\frac{1}{2} }{ 0}\threej{d_{2} }{ d_{1} }{ d_{3} }{\frac{1}{2} }{ -\frac{1}{2} }{ 0}}{\threej{a_{4} }{ b_{4} }{ d_{3}-1 }{0 }{ 0 }{ 0}\threej{c_{1} }{ c_{2} }{ d_{3}-1 }{0 }{ 0 }{ 0}} \label{eq:10:13:38}
-\end{gather}
+\end{multline}
 \subsubsection{Relations between the $12j$(II) symbols considered above and analogous functions of other authors}
 \[
 \begin{gathered}
-\twelvejII{a_{2},a_{3},a_{4},b_{1},b_{3},b_{4},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}=\left(\begin{array}{cccc}
+\twelvejII{a_{2},a_{3},a_{4},b_{1},b_{3},b_{4},c_{1},c_{2},c_{4},d_{1},d_{2},d_{3}}=\begin{pmatrix}
 \cdot & a_{2} & a_{3} & a_{4} \\
 b_{1} & \cdot & b_{3} & b_{4} \\
 c_{1} & c_{2} & \cdot & c_{4} \\
 d_{1} & d_{2} & d_{3} & \cdot
-\end{array}\right), \\
+\end{pmatrix}, \\
 \quad\text{ (Sharp \cite{ref141})} \\
-1)^{a_{2}+a_{3}+d_{2}+d_{3}-b_{1}-b_{4}-c_{1}-c_{4}}\left[\begin{array}{cccc}
+(-11)^{a_{2}+a_{3}+d_{2}+d_{3}-b_{1}-b_{4}-c_{1}-c_{4}}\left[\begin{array}{cccc}
 a_{3} & d_{3} & d_{2} & a_{2} \\
 b_{3} & d_{1} & c_{2} & a_{4} \\
 b_{4} & b_{1} & c_{1} & c_{4}
-\end{array}\right],
-\end{gathered}
-\]
-(Yutsis, Levinson and Vanagas \cite{ref044}),
-\[
+\end{array}\right],\\
+\quad\text{(Yutsis, Levinson and Vanagas \cite{ref044})},\\
 =(-1)^{a_{2}+a_{3}+d_{2}+d_{3}-b_{1}-b_{4}-c_{1}-c_{4}}\left\{\left.\begin{array}{cccc}
 a_{3} & d_{3} & d_{2} & a_{2} \\
 b_{3} & d_{1} & c_{2} & a_{4} \\
 b_{4} & b_{1} & c_{1} & c_{4}
-\end{array} \right\rvert\, 2\right\}
+\end{array} \right\rvert\, 2\right\},\\
+\quad\text{(Elbaz and Castel \cite{ref017})}.
+\end{gathered}
 \]
-(Elbaz and Castel \cite{ref017}).

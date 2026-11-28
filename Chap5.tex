@@ -774,7 +774,7 @@ Some additional formulas for the vector differentiation of functions which conta
 \int_{0}^{2 \pi} \dd \varphi \int_{0}^{\pi} \dd \vartheta \sin \vartheta Y_{l_{1} m_{1}}(\vartheta, \varphi) Y_{l_{2} m_{2}}^{*}(\vartheta, \varphi)&=\delta_{l_{1} l_{2}} \delta_{m_{1} m_{2}},  \label{eq:5:9:2}\\
 \int_{0}^{2 \pi} \dd \varphi \int_{0}^{\pi} \dd \vartheta \sin \vartheta Y_{l_{1} m_{1}}(\vartheta, \varphi) Y_{l_{2} m_{2}}(\vartheta, \varphi)&=(-1)^{m_{2}} \delta_{l_{1} l_{2}} \delta_{-m_{1} m_{2}},  \label{eq:5:9:3}\\
 \int_{0}^{2 \pi} \dd \varphi \int_{0}^{\pi} \dd \vartheta \sin \vartheta Y_{l_{1} m_{1}}(\vartheta, \varphi) Y_{l_{2} m_{2}}(\vartheta, \varphi) Y_{l_{3} m_{3}}^{*}(\vartheta, \varphi)&=\sqrt{\frac{\left(2 l_{1}+1\right)\left(2 l_{2}+1\right)}{4 \pi\left(2 l_{3}+1\right)}} \clebsch{l_{1}}{0}{l_{2}}{0}{l_{3}}{0} \clebsch{l_{1}}{m_{1}}{l_{2}}{m_{2}}{l_{3}}{m_{3}},  \label{eq:5:9:4}\\
-\int_{0}^{2 \pi} \dd \varphi \int_{0}^{\pi} \dd \vartheta \sin \vartheta Y_{l_{1} m_{1}}(\vartheta, \varphi) Y_{l_{2} m_{2}}(\vartheta, \varphi) Y_{l_{3} m_{3}}(\vartheta, \varphi),  \notag\\
+\int_{0}^{2 \pi} \dd \varphi \int_{0}^{\pi} \dd \vartheta \sin \vartheta Y_{l_{1} m_{1}}(\vartheta, \varphi) Y_{l_{2} m_{2}}(\vartheta, \varphi) Y_{l_{3} m_{3}}(\vartheta, \varphi)  \notag\\
 &=\sqrt{\frac{\left(2 l_{1}+1\right)\left(2 l_{2}+1\right)\left(2 l_{3}+1\right)}{4 \pi}}
 \threej{l_{1}}{l_{2}}{l_{3}}{0}{0}{0} 
 \threej{l_{1}}{l_{2}}{l_{3}}{m_{1}}{m_{2}}{m_{3}}.
@@ -783,9 +783,9 @@ Some additional formulas for the vector differentiation of functions which conta
 Integrals involving products of three and more spherical harmonics can be evaluated by reducing them to integrals which involve products of a smaller number of harmonics. For this purpose it is convenient to use the Clebsch-Gordan expansion (Eq.~\eqref{eq:5:6:9}).\\
 \subsection{Fourier Transformations for Some Functions Which Contain $Y_{l m}(\vartheta, \varphi)$}\label{sec:5.9.2}\index{Fourier transformation}
 \begin{align}
-\int_{0}^{\infty} \dd r r^{2} \int_{0}^{2 \pi} \dd \varphi \int_{0}^{\pi} \dd \vartheta \sin \vartheta e^{i \vect{k} \vect{r}} j_{l}(q r) Y_{l m}(\vartheta, \varphi)&=2 \pi^{2} i^{l} \frac{\delta(q-k)}{q^{2}} Y_{l m}\left(\vartheta_{k}, \varphi_{k}\right)  \label{eq:5:9:6}\\
-\int_{0}^{\infty} \dd r r^{2} \int_{0}^{2 \pi} \dd \varphi \int_{0}^{\pi} \dd \vartheta \sin \vartheta e^{i \vect{k} \vect{r}} \hat{\vect{L}}\left [j_{l}(q r) Y_{l m}(\vartheta, \varphi)\right]&=2 \pi^{2} i^{l} \frac{\delta(q-k)}{q^{2}} \hat{\vect{L}}_{\vect{k}} Y_{l m}\left(\vartheta_{k}, \varphi_{k}\right)  \label{eq:5:9:7}\\
-\int_{0}^{\infty} \dd r r^{2} \int_{0}^{2 \pi} \dd \varphi \int_{0}^{\pi} \dd \vartheta \sin \vartheta e^{i \vect{k} \vect{r}}[\boldsymbol{\nabla} \times \hat{\vect{L}}]\left(j_{l}(q r) Y_{l m}(\vartheta, \varphi)\right)&=2 \pi^{2} i^{l-1} \frac{\delta(q-k)}{q^{2}}\left[\vect{k} \times \hat{\vect{L}}_{\vect{k}}\right] Y_{l m}\left(\vartheta_{k}, \varphi_{k}\right) \label{eq:5:9:8}
+\int_{0}^{\infty} \dd r r^{2} \int_{0}^{2 \pi} \dd \varphi \int_{0}^{\pi} \dd \vartheta \sin \vartheta e^{i \vect{k} \vect{r}} j_{l}(q r) Y_{l m}(\vartheta, \varphi)&=2 \pi^{2} i^{l} \frac{\delta(q-k)}{q^{2}} Y_{l m}\left(\vartheta_{k}, \varphi_{k}\right),  \label{eq:5:9:6}\\
+\int_{0}^{\infty} \dd r r^{2} \int_{0}^{2 \pi} \dd \varphi \int_{0}^{\pi} \dd \vartheta \sin \vartheta e^{i \vect{k} \vect{r}} \hat{\vect{L}}\left [j_{l}(q r) Y_{l m}(\vartheta, \varphi)\right]&=2 \pi^{2} i^{l} \frac{\delta(q-k)}{q^{2}} \hat{\vect{L}}_{\vect{k}} Y_{l m}\left(\vartheta_{k}, \varphi_{k}\right) , \label{eq:5:9:7}\\
+\int_{0}^{\infty} \dd r r^{2} \int_{0}^{2 \pi} \dd \varphi \int_{0}^{\pi} \dd \vartheta \sin \vartheta e^{i \vect{k} \vect{r}}[\boldsymbol{\nabla} \times \hat{\vect{L}}]\left(j_{l}(q r) Y_{l m}(\vartheta, \varphi)\right)&=2 \pi^{2} i^{l-1} \frac{\delta(q-k)}{q^{2}}\left[\vect{k} \times \hat{\vect{L}}_{\vect{k}}\right] Y_{l m}\left(\vartheta_{k}, \varphi_{k}\right). \label{eq:5:9:8}
 \end{align}
 Here $j_{l}(x)$ is a spherical Bessel function, $\vartheta_{k}$ and $\varphi_{k}$ are polar angles of the vector $\vect{k} ; \hat{\vect{L}}$ and $\hat{\vect{L}}_{\vect{k}}$ are the operators of orbital angular momentum in the coordinate and momentum representations, respectively,
 \begin{equation}
@@ -1353,7 +1353,7 @@ a_{l_{1} l_{2}}^{N L}\left(r_{1}, r_{2}\right)= & (-1)^{\frac{l_{1}-l_{2}-L}{2}}
 If $r_{1}>r_{2}$, the expression for the expansion coefficients may be obtained from Eq.~\eqref{eq:5:17:39} by interchanging $r_{1}$ and $r_{2}$, $l_{1}$ and $l_{2}$ and introducing the additional factor $(-1)^{L}$. The expression \eqref{eq:5:17:39} was studied in detail in Ref.~\cite{ref078}. For different values of $N$ and $L$ the expansion coefficients are determined by the following relations. For $N=L, L+2, L+4, \ldots$ we have
 \begin{equation}
 a_{l_{1} l_{2}}^{N L}\left(r_{1}, r_{2}\right)= \begin{cases}\displaystyle  (-1)^{l_{2}}(N+L+1)!!(N-L)!! & {\displaystyle\sum_{\substack{s_{1}, s_{2}=0\\s_{1}+s_{2}=\frac{N-l_{1}-l_{2}}{2}}}^{\infty} \frac{r_{1}^{l_{1}+2 s_{1}} r_{2}^{l_{2}+2 s_{2}}}{\left(2 s_{1}\right) !!\left(2 s_{1}+2 l_{1}+1\right) !!\left(2 s_{2}\right) !!\left(2 s_{2}+2 l_{2}+1\right) !!} } \\ 
- & \qquad\text { if } l_{1}+l_{2} \leq N, \\ 0 & \qquad\text { if } l_{1}+l_{2}>N .\end{cases}\label{eq:5:17:40}
+ & \qquad\qquad\qquad\text { if } l_{1}+l_{2} \leq N, \\ 0 & \qquad\qquad\qquad\text { if } l_{1}+l_{2}>N .\end{cases}\label{eq:5:17:40}
 \end{equation}
 For $N=L-2, L-4, L-6, \ldots$ one gets
 \begin{multline}
