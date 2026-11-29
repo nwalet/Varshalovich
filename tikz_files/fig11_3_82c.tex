@@ -3,7 +3,9 @@
 \usepackage{diagrams}
 \begin{document}
 \begin{tikzpicture}[baseline=0pt, inner sep=0.2em,font=\scriptsize]
-    \ninejdgend{c,X,e,a,b',c,e,d,b,+--++-,ddddddddd}
+    \ninejdgend{c,X,e,a,c,b',b,e,d,+-+-+-,uuuuuuuuu}%dddddddd}
+     \foreach \i in {0,...,5}{\coordinate (n\i) at (90+60*\i:0.8);}
+     \draw[dlu] (n0)--(n3);
     \node at (1.4,0) {$=$};
     \begin{scope}[xshift=2.7cm]
         \threejsd{a}{b}{c}{-}{+}
