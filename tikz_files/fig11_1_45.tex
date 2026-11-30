@@ -4,8 +4,8 @@
 \begin{document}
 \begin{tikzpicture}[baseline=0pt]
 \node[opbox] (M) at (0,0) {\normalsize$\mathfrak{M}_{\gamma\gamma'}$};
-\draw[bjmarrow] (2,0.5)--(M) node[at start,right]{$jm$};
-\draw[jmarrow] (M) --(2,0.) node[right]{$\lambda\mu$};
-\draw[jmarrow] (M) --(2,-0.5) node[right]{$j'm'$};
+\draw[bjmarrow] (2,0.5)--([yshift=3mm]M.east) node[at start,right]{$jm$};
+\draw[jmarrow] (M.east) --(2,0.) node[right]{$\lambda\mu$};
+\draw[jmarrow] ([yshift=-3mm]M.east) --(2,-0.5) node[right]{$j'm'$};
 \end{tikzpicture}
 \end{document}

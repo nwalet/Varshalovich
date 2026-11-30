@@ -3,10 +3,16 @@
 \usepackage{diagrams}
 \begin{document}
 \begin{tikzpicture}[baseline=0pt, inner sep=0.2em,font=\scriptsize]
-        \node[opbox] (M) at (-1.2,0) {\normalsize$\mathfrak{M}$};
-        \node[opbox] (N) at (1.2,0) {\normalsize$\mathfrak{N}$};
-    \draw[rline] (M) -- (-0.3,0) ;
-    \node (m) at (0,0) {$\frac{dR}{R_0}$};
-    \draw[rline]  (0.3,0) -- (N);
-    \end{tikzpicture}
+    \node[opbox] (M) at (-1.4,0) {\normalsize$\mathfrak{M}$};
+    \node[opbox] (N) at (1.4,0) {\normalsize$\mathfrak{N}$};
+    \draw[rline] (M) -- (-0.4,0) ;
+    \node (m) at (0,0) {$\displaystyle\frac{\mathrm{d}R}{R_0}$};
+    \draw[rline]  (0.4,0) -- (N);
+\end{tikzpicture}
+$=$
+\begin{tikzpicture}[baseline=0pt, inner sep=0.2em,font=\scriptsize]
+    \node[opbox] (M) at (-1,0) {\normalsize$\mathfrak{M}$};
+    \node[opbox] (N) at (1,0) {\normalsize$\mathfrak{N}$};
+    \draw[rline] (M) -- (N) node[midway,above] {$R$};
+\end{tikzpicture}
 \end{document}

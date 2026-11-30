@@ -40,7 +40,7 @@ The symbols \(j m, \Omega\) and \(R\) are usually indicated near the correspondi
 \begin{center}
 \includegraphics[valign=t]{fig11_1_6} 
 is equivalent to 
-\includegraphics[valign=t]{fig11_1_7} and \includegraphics[valign=t]{fig11_1_8} .
+\includegraphics[valign=t]{fig11_1_7} an also to \includegraphics[valign=t]{fig11_1_8} .
 \end{center}
 
 However, the arrow direction with respect to the node is of importance.\\
@@ -335,9 +335,7 @@ Analytical Expression & Graphical Representation \\
 =\sum_{\mu_{i} x_{i}}(-1)^{j_{1}-\mu_{1}+j_{2}-\mu_{2}+j_{3}-\mu_{3}+k_{1}-x_{1}+k_{2}-x_{2}+k_{3}-x_{3}}\threej{j_{1}}{j_{2}}{j_{3}}{\mu_{1}}{\mu_{2}}{\mu_{3}}\threej{j_{1}}{k_{2}}{k_{3}}{-\mu_{1}}{-x_{2}}{x_{3}}\threej{k_{1}}{j_{2}}{k_{3}}{x_{1}}{-\mu_{2}}{-x_{3}} \\
 \times\threej{k_{1}}{k_{2}}{j_{3}}{-x_{1}}{x_{2}}{-\mu_{3}}=\sixj{j_{1}}{j_{2}}{j_{3}}{k_{1}}{k_{2}}{k_{3}}
 \end{gathered}
-\]&
-\includegraphics[valign=t]{fig11_2_8}\par
-\includegraphics[valign=t]{fig11_2_9}\\
+\]&\raisebox{-1.2\height}{\includegraphics[valign=t]{fig11_2_8c}}\\
 \multicolumn{2}{c}{9j Symbol}\\
 \[
 \begin{gathered}
@@ -346,8 +344,7 @@ Analytical Expression & Graphical Representation \\
 \times\threej{l_{1}}{l_{2}}{l_{3}}{\lambda_{1}}{\lambda_{2}}{\lambda_{3}}\threej{j_{1}}{k_{1}}{l_{1}}{-\mu_{1}}{-x_{1}}{-\lambda_{1}}\threej{j_{2}}{k_{2}}{l_{2}}{-\mu_{2}}{-x_{2}}{-\lambda_{2}}\threej{j_{3}}{k_{3}}{l_{3}}{-\mu_{3}}{-x_{3}}{-\lambda_{3}}=\ninej{j_{1}}{j_{2}}{j_{3}}{k_{1}}{k_{2}}{k_{3}}{l_{1}}{l_{2}}{l_{3}}
 \end{gathered}
 \]
-&
-\includegraphics[valign=t]{fig11_2_10}
+&\raisebox{-2\height}{\includegraphics{fig11_2_10}}
 \\
 \end{longtable}}
 
@@ -560,7 +557,7 @@ The expressions corresponding to two topologically similar diagrams are equal in
 \includegraphics[valign=c]{fig11_3_15} \(=\)
 \includegraphics[valign=c]{fig11_3_16} \(=(-1)^{2(A+B+C)}\)
 \includegraphics[valign=c]{fig11_3_17}}\\
-\multicolumn{4}{c}{Argument Permutation}\\[4pt]
+\multicolumn{4}{l}{Argument Permutation}\\[4pt]
 \includegraphics[valign=c]{fig11_3_18} &\(=\)
 \includegraphics[valign=c]{fig11_3_19} &\(=\)
 \includegraphics[valign=c]{fig11_3_20} &\(=\)
@@ -828,9 +825,9 @@ Analytical Expression & Graphical Representation \\
 & \includegraphics[valign=t]{fig11_3_103c}\\
 \multicolumn{2}{c}{\(nj\) Symbols}\\
 \(\{a\,b\,0\}=\delta_{ab}\)
-& \includegraphics[valign=t]{fig11_3_106}\(\;=\;\)\includegraphics[valign=t]{fig11_3_107} \\
+& \includegraphics[valign=t]{fig11_3_106c}\\
 \(\sixj{0}{0}{0}{a}{b}{c}=(-1)^{2a}\dfrac{\delta_{ab}\delta_{bc}}{\sqrt{2a+1}}\)
-& \includegraphics[valign=t]{fig11_3_108}\(\;=\;\)\includegraphics[valign=t]{fig11_3_109} \\
+& \includegraphics[valign=t]{fig11_3_108c} \\
 \(\sixj{a}{a^{\prime}}{0}{b}{b^{\prime}}{0}=(-1)^{2a}\dfrac{\delta_{aa^{\prime}}\delta_{bb^{\prime}}\delta_{ab}}{2a+1}\)
 & \includegraphics[valign=t]{fig11_3_110}\(\;=\;\)\includegraphics[valign=t]{fig11_3_111}\,\includegraphics[valign=t]{fig11_3_112}\,\includegraphics[valign=t]{fig11_3_113} \\
 \(\sixj{a}{a^{\prime}}{0}{b}{b^{\prime}}{c}=(-1)^{a+b+c}\dfrac{\delta_{aa^{\prime}}\delta_{bb^{\prime}}}{\sqrt{(2a+1)(2b+1)}}\{a\,b\,c\}\)
@@ -1573,18 +1570,18 @@ where
 \\
 \[
 \begin{gathered}
-\braOket{j_{1} m_{1} j_{2} m_{2}}{\mathfrak{M}}{j_{3} m_{3} j_{4} m_{4}} \\
-=\sum_{J M}(2 J+1)\threej{j_{1}}{j_{2}}{J}{m_{1}}{m_{2}}{M}\braOket{j_{1} j_{2} ; J M}{\mathfrak{M}}{j_{3} j_{4} ; J M} \\
-\times\threej{j_{3}}{j_{4}}{J}{m_{3}}{m_{4}}{M}
+\braOket{\Omega_{1}}{\mathfrak{M}}{\Omega_{2} \Omega_{3}}=\sum_{j_{1} j_{2} j_{3}}\braOketred{j_{1}}{\mathfrak{M}_{j_{2}}}{j_{3}} \\
+\times \sum_{m_{1} m_{2} m_{3}}\braket{\Omega_{1}}{j_{1} m_{1}}(-1)^{j_{1}-m_{1}}\threej{j_{1}}{j_{2}}{j_{3}}{-m_{1}}{m_{2}}{m_{3}} \\
+\times\braket{j_{2} m_{2}}{\Omega_{2}}\braket{j_{3} m_{3}}{\Omega_{3}}
 \end{gathered}
 \] &
 \centerline{\includegraphics[valign=t]{fig11_4_29c}}
 \\
 \[
 \begin{gathered}
-\braOket{\Omega_{1}}{\mathfrak{M}}{\Omega_{2} \Omega_{3}}=\sum_{j_{1} j_{2} j_{3}}\braOketred{j_{1}}{\mathfrak{M}_{j_{2}}}{j_{3}} \\
-\times \sum_{m_{1} m_{2} m_{3}}\braket{\Omega_{1}}{j_{1} m_{1}}(-1)^{j_{1}-m_{1}}\threej{j_{1}}{j_{2}}{j_{3}}{-m_{1}}{m_{2}}{m_{3}} \\
-\times\braket{j_{2} m_{2}}{\Omega_{2}}\braket{j_{3} m_{3}}{\Omega_{3}}
+\braOket{j_{1} m_{1} j_{2} m_{2}}{\mathfrak{M}}{j_{3} m_{3} j_{4} m_{4}} \\
+=\sum_{J M}(2 J+1)\threej{j_{1}}{j_{2}}{J}{m_{1}}{m_{2}}{M}\braOket{j_{1} j_{2} ; J M}{\mathfrak{M}}{j_{3} j_{4} ; J M} \\
+\times\threej{j_{3}}{j_{4}}{J}{m_{3}}{m_{4}}{M}
 \end{gathered}
 \] &
 \centerline{\includegraphics[valign=t]{fig11_4_26c}}
@@ -1595,7 +1592,7 @@ where
 
 
 \subsection{Scheme for the Application of the Graphical Technique}\label{sec:11.4.3}\index{graphical method!scheme of application}\index{Clebsch-Gordan coefficient}\isym{C-clebsch@$\clebsch{a}{\alpha}{b}{\beta}{c}{\gamma}$, Clebsch-Gordan coefficient}
-The aim of calculations inherent in the angular momentum theory is to transform an original formula in such a way as to express all the dependence on the orientation of the coordinate system in the form of a simple standard function \(\left(\clebsch{j_{1}}{m_{1}}{j_{2}}{m_{2}}{j}{m}, Y_{l m}(\Omega), D_{M M^{\prime}}^{J}(R)\right.\), or some related combination). The remaining factor (or the expansion coefficient) is invariant and can be represented as a product (or sum of products) of the standard \(3 j, 6 j, 9 j\) symbols.
+The aim of calculations inherent in the angular momentum theory is to transform an original formula in such a way as to express all the dependence on the orientation of the coordinate system in the form of a simple standard function (\(\clebsch{j_{1}}{m_{1}}{j_{2}}{m_{2}}{j}{m}\), \(Y_{l m}(\Omega)\), \(D_{M M^{\prime}}^{J}(R)\), or some related combination). The remaining factor (or the expansion coefficient) is invariant and can be represented as a product (or sum of products) of the standard \(3 j\), \(6 j\), \(9 j\) symbols.
 
 To carry out these calculations by the graphical method one has to perform the following operations:
 \begin{enumerate}[label=(\alph*)]
