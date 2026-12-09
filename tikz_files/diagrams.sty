@@ -818,9 +818,9 @@ vmket/.style={postaction={decorate,decoration={markings,
 \newcommand{\tribox}[7]{%
 \node[draw,minimum width=1.2cm,minimum height=0.7cm](B){\normalsize$#1$};
 \coordinate(A)at($(B.north)+(0,0.75)$);
-\draw[#5]([xshift=-4mm]B.north)--(A)node[midway,left]{$#2$};
+\draw[#5]([xshift=-4mm]B.north)--(A)node[midway,left=1pt]{$#2$};
 \draw[#6](B.north)--(A)node[pos=0.2,right]{$#3$};
-\draw[#7]([xshift=5mm]B.north)--(A)node[midway,right]{$#4$};
+\draw[#7]([xshift=5mm]B.north)--(A)node[midway,right=1pt]{$#4$};
 \node[dotnode,label={90:\plusmark}]at(A){};}
 
 %\wtri: a small open (white) downward-pointing triangle recoupling node,
@@ -967,7 +967,7 @@ vmket/.style={postaction={decorate,decoration={markings,
   \fi
 }
 % \dsixjtri[spkstyle]{eL}{eR}{eB}{sT}{sBL}{sBR} -- 6j triangle-with-centre, apex-up,
-% at the origin (position it with an enclosing \begin{scope}[shift=..])
+% at the origin (position it with an enclosing \begin{scope}[shift=..])[pos=0.5,fill=white,inner sep=1pt]
 \newcommand{\dsixjtri}[7][dl]{%
   \coordinate(ct)at(0,0);
   \coordinate(vT)at($(ct)+(90:1)$);
@@ -976,9 +976,9 @@ vmket/.style={postaction={decorate,decoration={markings,
   \draw[dl](vL)--(vT)node[midway,above left,inner sep=1pt]{$#2$};
   \draw[dl](vT)--(vR)node[midway,above right,inner sep=1pt]{$#3$};
   \draw[dl](vL)--(vR)node[midway,below,inner sep=1pt]{$#4$};
-  \draw[#1](ct)--(vT)node[pos=0.5,right,inner sep=1pt]{$#5$};
-  \draw[dl](ct)--(vL)node[pos=0.5,above,inner sep=1pt]{$#6$};
-  \draw[dl](ct)--(vR)node[pos=0.5,above,inner sep=1pt]{$#7$};}
+  \draw[#1](ct)--(vT)node[pos=0.5,fill=white,inner sep=1pt]{$#5$};
+  \draw[dl](ct)--(vL)node[pos=0.5,fill=white,inner sep=1pt]{$#6$};
+  \draw[dl](ct)--(vR)node[pos=0.5,fill=white,inner sep=1pt]{$#7$};}
 % \dsq{top}{bot}{left}{right} -- axis-aligned square at the origin; exposes
 % sqTL/sqTR/sqBL/sqBR (position it with an enclosing \begin{scope}[shift=..]).
 \newcommand{\dsq}[4]{%

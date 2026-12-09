@@ -1147,7 +1147,7 @@ and similarly for \(\braOketred{J_{12} J_{34} J_{56} q}{\mathfrak{N}}{p}\). &
 \end{center}
 \\
 \end{longtable}}
-
+%Needs a visiual check against the printed book.
 {\small
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1}
@@ -1277,9 +1277,9 @@ n\endlastfoot
 \[(D^{j}_{mm'}(R^{-1})=\left(D^{j}_{m'm}(R)\right)^{*}.\]
 &\centerline{\includegraphics[valign=t]{fig11_3_208c}}\\
 \multicolumn{2}{c}{Unitarity}\\
-\[\displaystyle\sum_{m}\left(D^{j}_{mm'}(R)\right)^{*}D^{j}_{m\bar m'}(R)=\sum_{m}D^{j}_{m'm}(R^{-1})D^{j}_{m\bar m'}(R)=\delta_{m'\bar m'}\]
+\[\displaystyle\sum_{m}\left(D^{j}_{mm'}(R)\right)^{*}D^{j}_{m\widebar m'}(R)=\sum_{m}D^{j}_{m'm}(R^{-1})D^{j}_{m\widebar m'}(R)=\delta_{m'\widebar m'}\]
 &\centerline{\includegraphics[valign=t]{fig11_3_210c}}\\
-\[\displaystyle\sum_{m'}D^{j}_{mm'}(R)\left(D^{j}_{\bar m m'}(R)\right)^{*}=\sum_{m'}D^{j}_{mm'}(R)D^{j}_{m'\bar m}(R^{-1})=\delta_{m\bar m}\]
+\[\displaystyle\sum_{m'}D^{j}_{mm'}(R)\left(D^{j}_{\widebar m m'}(R)\right)^{*}=\sum_{m'}D^{j}_{mm'}(R)D^{j}_{m'\widebar m}(R^{-1})=\delta_{m\widebar m}\]
 &\centerline{\includegraphics[valign=t]{fig11_3_212c}}\\
 \multicolumn{2}{c}{Orthonormality}\\
 \[\displaystyle\int D^{j_1}_{m_1m'_1}(R)\,D^{j_2\,*}_{m_2m'_2}(R)\,\frac{dR}{16\pi^2}=\frac{\delta_{j_1j_2}\delta_{m_1m_2}\delta_{m'_1m'_2}}{(2j_1+1)}\]
@@ -1288,6 +1288,7 @@ n\endlastfoot
 \[\displaystyle\sum_{j=0,1/2,1}^{\infty}(2j+1)\sum_{mm'}D^{j}_{mm'}(R_1)\,D^{j\,*}_{mm'}(R_2)=16\pi^2\,\delta(R_1-R_2)\]
 &\centerline{\includegraphics[valign=t]{fig11_3_216c}}\\
 \multicolumn{2}{c}{Rotation Matrix in \(\Omega\)-Representation}\\
+{}[[These two look like they are swapped]]\\
 \[\begin{aligned}
 \delta_{ll'}D^{l}_{mm'}(R)&=\frac{2l+1}{4\pi}\iint \dd\Omega\,\dd\Omega'\,C^{*}_{lm}(\Omega)\,\delta(\Omega-R^{-1}\Omega')\,C_{l'm'}(\Omega'),\\
 \braOket{ lm}{R}{l'm'}&=\braket{ lm}{\Omega}\braOket{\Omega}{R^{-1}}{\Omega'}
@@ -1386,19 +1387,19 @@ D^{J_{31}}_{M_{31}M'_{31}}(R_3R_1^{-1})
 \endlastfoot
 \multicolumn{2}{c}{\parbox{0.93\textwidth}{\centering Matrix element of an irreducible tensor operator of rank \(k\) in the JM-representation
 (Wigner-Eckart theorem)}}\\
-\[
-\braOket{\gamma J M}{\mathfrak{M}_{kq}}{\gamma^{\prime} J^{\prime} M^{\prime}}=(-1)^{J-M}\threej{J}{k}{J^{\prime}}{-M}{q}{M^{\prime}}\rbraOketred{\gamma J}{\mathfrak{M}_{k}}{\gamma^{\prime} J^{\prime}} .
-\]
-where \(\rbraOketred{\gamma J}{\mathfrak{M}_{k}}{\gamma^{\prime} J^{\prime}}\) is the reduced matrix element with the renormalised states
+\begin{align*}
+\braOket{\gamma J M}{\mathfrak{M}_{kq}}{\gamma^{\prime} J^{\prime} M^{\prime}}\\
+=(-1)^{J-M}\threej{J}{k}{J^{\prime}}{-M}{q}{M^{\prime}}\rbraOketred{\gamma J}{\mathfrak{M}_{k}}{\gamma^{\prime} J^{\prime}} ,
+\end{align*}
+where \(\rbraOketred{\gamma J}{\mathfrak{M}_{k}}{\gamma^{\prime} J^{\prime}}\) is the reduced matrix element.
 &\centerline{\includegraphics[valign=t]{fig11_3_247c}}\\
 \multicolumn{2}{c}{\parbox{0.93\textwidth}{\centering Reduced Matrix elements of irreducible tensor product of irreducible tensor operators.}}\\
-\[
-\begin{gathered}
+\begin{multline*}
 \rbraOketred{\gamma J}{\left\{\mathfrak{M}_{k_{1}} \otimes \mathfrak{N}_{k_{2}}\right\}_{k}}{\gamma^{\prime} J^{\prime}} \\
 =(-1)^{J+k+J^{\prime}} \sqrt{2 k+1} \sum_{\gamma^{\prime\prime} J^{\prime \prime}}\sixj{J}{k}{J^{\prime}}{k_{2}}{J^{\prime \prime}}{k_{1}} \\
 \times\rbraOketred{\gamma J}{\mathfrak{M}_{k_{1}}}{\gamma^{\prime \prime} J^{\prime \prime}}\rbraOketred{\gamma^{\prime\prime} J^{\prime \prime}}{\mathfrak{N}_{k_{2}}}{\gamma^{\prime} J^{\prime}} .
-\end{gathered}
-\] &\centerline{\includegraphics[valign=t]{fig11_3_249c}}\\
+\end{multline*}
+ &\centerline{\includegraphics[valign=t]{fig11_3_249c}}\\
 \multicolumn{2}{c}{\parbox{0.93\textwidth}{\centering Two coupled subsystems in the \(j_{1} j_{2};JM\)-representation. Reduced matrix element of the irreducible tensor product of two irreducible tensor operators, one of which depends only on variables of the first subsystem and the other depends only on variables of the second subsystem.}}\\
 \[
 \begin{aligned}

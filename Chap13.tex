@@ -1,5 +1,6 @@
 \chapter{Matrix elements of irreducible tensor operators}\label{chap:13}\index{matrix elements}\index{irreducible tensor operator}
-\textcolor{red}{We have added explicit expressions for reduced matrix elements each time the book gave an expression for a matrix element of an irreducible tensor operator. These equations are as yet unnumbered.}
+\textcolor{red}{For irreducible tensor operators, we give the reduced matrix elements, rather than the matrix elements give in the book, considering those are te most likely use cases:
+Reduced matrix elements for irreducible tensors, matrix elements for simple products.}
 \section{The Wigner-Eckart theorem and the evaluation of matrix elements}\label{sec:13.1}\index{Wigner-Eckart theorem}\index{matrix elements!evaluation of}
 In this section we consider the evaluation of matrix elements of irreducible tensor operators in a general form.\\
 Let a quantum mechanical system be characterized by a set of the quantum numbers ( \(n j m\) ), where \(j\) and \(m\) are the angular momentum and its projection on the quantization axis, respectively. The symbol \(n\) stands for all other quantum numbers required to define the state of the system. Let \(\Psi_{n j m}\) be the wave function of this state. The matrix element of any irreducible tensor operator \(\widehat{\mathfrak{M}}_{k}\) of rank \(k\) between the states \(\ket{n^{\prime} j^{\prime} m^{\prime}}\) and \(\ket{n j m}\) is defined as
@@ -63,33 +64,32 @@ Another frequently used relationship for the same matrix element is as follows:
 \braOketred{n^\prime j^{\prime}}{\widehat{\mathbf{P}}_{a}}{n_{1} j_{1}}
 \braOketred{n_{1} j_{1}}{\widehat{\mathbf{Q}}_{b}}{n j} .\label{eq:13:1:9}
 \end{equation}
-
 Matrix elements of irreducible tensor products may be evaluated from the equation
 \begin{align}
-\braOket{n^{\prime} j^{\prime} m^{\prime}}{\bigl\{\widehat{\mathbf{P}}_{a} \otimes \widehat{\mathbf{Q}}_{b}\bigr\}_{c\gamma}}{n j m}&
-=(-1)^{j^{\prime}+j-c} \frac{\Fact{c}}{\Fact{j^{\prime}}}
-\clebsch{j}{m}{c}{\gamma}{j^{\prime}}{m^{\prime}}
-\sum_{n_{1} j_{1}}
-\sixj{a}{b}{c}{j}{j^\prime}{j_1}
-\braOketred{n^\prime j^{\prime}}{\widehat{\mathbf{P}}_{a}}{n_{1} j_{1}}
-\braOketred{n_{1} j_{1}}{\widehat{\mathbf{Q}}_{b}}{n j} , \label{eq:13:1:10}\\
+% \braOket{n^{\prime} j^{\prime} m^{\prime}}{\bigl\{\widehat{\mathbf{P}}_{a} \otimes \widehat{\mathbf{Q}}_{b}\bigr\}_{c\gamma}}{n j m}&
+% =(-1)^{j^{\prime}+j-c} \frac{\Fact{c}}{\Fact{j^{\prime}}}
+% \clebsch{j}{m}{c}{\gamma}{j^{\prime}}{m^{\prime}}
+% \sum_{n_{1} j_{1}}
+% \sixj{a}{b}{c}{j}{j^\prime}{j_1}
+% \braOketred{n^\prime j^{\prime}}{\widehat{\mathbf{P}}_{a}}{n_{1} j_{1}}
+% \braOketred{n_{1} j_{1}}{\widehat{\mathbf{Q}}_{b}}{n j} , \\
 \braOketred{n^{\prime} j^{\prime}}{\bigl\{\widehat{\mathbf{P}}_{a} \otimes \widehat{\mathbf{Q}}_{b}\bigr\}_{c}}{n j }&
 =(-1)^{j^{\prime}+j+c} \Fact{c} 
 \sum_{n_{1} j_{1}}
 \sixj{a}{b}{c}{j}{j^\prime}{j_1}
 \braOketred{n^\prime j^{\prime}}{\widehat{\mathbf{P}}_{a}}{n_{1} j_{1}}
-\braOketred{n_{1} j_{1}}{\widehat{\mathbf{Q}}_{b}}{n j} . \notag
+\braOketred{n_{1} j_{1}}{\widehat{\mathbf{Q}}_{b}}{n j} . \label{eq:13:1:10}
 \end{align}
 Putting \(c=0\) and \(b=a\) in Eq.~\eqref{eq:13:1:10} and multiplying the resulting expression by \((-1)^{-a} \Fact{a}\) (in accordance with Eq.~\eqref{eq:3:1:34}) we get a matrix element of scalar product of two tensors of rank a
 \begin{align}
-\braOket{n^{\prime} j^{\prime} m^{\prime}}{\widehat{\mathbf{P}}_{a} \cdot \widehat{\mathbf{Q}}_{a}}{n j m}
-&=\delta_{j j^{\prime}} \delta_{m m^{\prime}} \frac{1}{\Fact{j}^{2}} \sum_{n_{1} j_{1}}(-1)^{-j+j_{1}}
-\braOketred{n^\prime j}{\widehat{\mathbf{P}}_{a}}{n_{1} j_{1}}
-\braOketred{n_{1} j_{1}}{\widehat{\mathbf{Q}}_{a}}{n j} , \label{eq:13:1:11}\\
+% \braOket{n^{\prime} j^{\prime} m^{\prime}}{\widehat{\mathbf{P}}_{a} \cdot \widehat{\mathbf{Q}}_{a}}{n j m}
+% &=\delta_{j j^{\prime}} \delta_{m m^{\prime}} \frac{1}{\Fact{j}^{2}} \sum_{n_{1} j_{1}}(-1)^{-j+j_{1}}
+% \braOketred{n^\prime j}{\widehat{\mathbf{P}}_{a}}{n_{1} j_{1}}
+% \braOketred{n_{1} j_{1}}{\widehat{\mathbf{Q}}_{a}}{n j} , \\
 \braOketred{n^{\prime} j^{\prime}}{\widehat{\mathbf{P}}_{a} \cdot \widehat{\mathbf{Q}}_{a}}{n j}
 &=\delta_{j j^{\prime}} \frac{1}{\Fact{j}} \sum_{n_{1} j_{1}}(-1)^{-j+j_{1}}
 \braOketred{n^\prime j}{\widehat{\mathbf{P}}_{a}}{n_{1} j_{1}}
-\braOketred{n_{1} j_{1}}{\widehat{\mathbf{Q}}_{a}}{n j} ,\notag
+\braOketred{n_{1} j_{1}}{\widehat{\mathbf{Q}}_{a}}{n j} . \label{eq:13:1:11}
 \end{align}
 From the three irreducible tensor operators \(\widehat{P}_{a \alpha}\), \(\widehat{Q}_{b \beta}\) and \(\widehat{R}_{d \delta}\), one can compose the products
 \begin{equation*}
@@ -115,18 +115,18 @@ Making permutations of operators one can construct other products which differ f
 The evaluation of matrix elements of the products \(\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c \gamma} \, \widehat{R}_{d \delta}\) and \(\widehat{P}_{a \alpha} \,\bigl\{\widehat{\vect{Q}}_{b} \otimes \widehat{\vect{R}}_{d}\bigr\}_{c \gamma}\) is reduced to the successive use of Eqs.~\eqref{eq:13:1:8}-\eqref{eq:13:1:10}.
 
 The matrix element of the irreducible tensor product of three tensors may be represented in the form
+% \begin{multline}
+% \braOket{n^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}\bigr\}_{f \varphi}}{n j m}
+% =(-1)^{f+c-j} \frac{\Fact{f c}}{\Fact{j^{\prime}}} 
+% \clebsch{j}{m}{f}{\varphi}{j^{\prime}}{m^{\prime}} \\
+% \times \sum_{n_{1} j_{1} n_{2} j_{2}}(-1)^{j_{2}}
+% \sixj{a}{b}{c}{j_{2}}{j^{\prime}}{j_{1}}
+% \sixj{d}{c}{f}{j^{\prime}}{j}{j_{2}}
+% \braOketred{ n^{\prime} j^{\prime}}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
+% \braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
+% \braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n j}. \label{eq:13:1:13}
+% \end{multline}
 \begin{multline}
-\braOket{n^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}\bigr\}_{f \varphi}}{n j m}
-=(-1)^{f+c-j} \frac{\Fact{f c}}{\Fact{j^{\prime}}} 
-\clebsch{j}{m}{f}{\varphi}{j^{\prime}}{m^{\prime}} \\
-\times \sum_{n_{1} j_{1} n_{2} j_{2}}(-1)^{j_{2}}
-\sixj{a}{b}{c}{j_{2}}{j^{\prime}}{j_{1}}
-\sixj{d}{c}{f}{j^{\prime}}{j}{j_{2}}
-\braOketred{ n^{\prime} j^{\prime}}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
-\braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
-\braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n j}. \label{eq:13:1:13}
-\end{multline}
-\begin{multline*}
 \braOketred{n^{\prime} j^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}\bigr\}_{f}}{n j}
 =(-1)^{f+c-j} \Fact{f c} \sum_{n_{1} j_{1} n_{2} j_{2}}(-1)^{j_{2}}
 \sixj{a}{b}{c}{j_{2}}{j^{\prime}}{j_{1}}
@@ -134,28 +134,28 @@ The matrix element of the irreducible tensor product of three tensors may be rep
 \times
 \braOketred{ n^{\prime} j^{\prime}}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
 \braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
-\braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n j}.
-\end{multline*}
+\braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n j}. \label{eq:13:1:13}
+\end{multline}
 By the use of Eq.~\eqref{eq:3:3:1} the evaluation of the matrix elements of \(\bigl\{\widehat{\vect{P}}_{a} \otimes\bigl\{\widehat{\vect{Q}}_{b} \otimes \widehat{\vect{R}}_{d}\bigr\}_{c}\bigr\}_{f \varphi}\) is reduced to applying Eq.~\eqref{eq:13:1:13}.
 
 The matrix element of a scalar product may be obtained from Eq.~\eqref{eq:13:1:13}. Taking into account the factor \((-1)^{-c} \Fact{c}\), one gets
+% \begin{multline}
+% \braOket{n^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \cdot \widehat{\vect{R}}_{c}\bigr)}{n j m}=\delta_{j j^{\prime}} \delta_{m m^{\prime}}(-1)^{2 j-c} \frac{\Fact{c}}{\Fact{j}^{2}} \\
+% \times \sum_{n_{1} j_{1} n_{2} j_{2}}
+% \sixj{a}{b}{c}{j_{2}}{j}{j_{1}}
+% \braOketred{ n^{\prime} j}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
+% \braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
+% \braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{c}}{ n j} . \label{eq:13:1:14}
+% \end{multline}
 \begin{multline}
-\braOket{n^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \cdot \widehat{\vect{R}}_{c}\bigr)}{n j m}=\delta_{j j^{\prime}} \delta_{m m^{\prime}}(-1)^{2 j-c} \frac{\Fact{c}}{\Fact{j}^{2}} \\
-\times \sum_{n_{1} j_{1} n_{2} j_{2}}
-\sixj{a}{b}{c}{j_{2}}{j}{j_{1}}
-\braOketred{ n^{\prime} j}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
-\braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
-\braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{c}}{ n j} . \label{eq:13:1:14}
-\end{multline}
-\begin{multline*}
 \braOketred{n^{\prime} j^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \cdot \widehat{\vect{R}}_{c}\bigr)}{n j}=\delta_{j j^{\prime}}(-1)^{2 j-c} \frac{\Fact{c}}{\Fact{j}}
 \sum_{n_{1} j_{1} n_{2} j_{2}}
 \sixj{a}{b}{c}{j_{2}}{j}{j_{1}} \\
 \times
 \braOketred{ n^{\prime} j}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
 \braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
-\braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{c}}{ n j} .
-\end{multline*}
+\braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{c}}{ n j} . \label{eq:13:1:14}
+\end{multline}
 Of the four irreducible tensors \(\widehat{P}_{a \alpha}, \widehat{Q}_{b \beta}, \widehat{R}_{d \delta}\) and \(\widehat{S}_{e \varepsilon}\) one can compose the following types of tensor products:
 \begin{enumerate}[label=(\alph*)]
 \item \(\widehat{P}_{a \alpha} \, \widehat{Q}_{b \beta} \, \widehat{R}_{d \delta} \, \widehat{S}_{e \varepsilon}\);
@@ -182,29 +182,29 @@ j_{1} j_{2} j_{3}}}
 Matrix elements of products of (b)- and (c)-type products can be evaluated by using Eqs.~\eqref{eq:13:1:8}-\eqref{eq:13:1:14}.
 
 The evaluation of matrix elements of irreducible tensor products yields
-\begin{gather}
-\braOket{ n^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}\bigr\}_{f} \otimes \widehat{\vect{S}}_{e}\bigr\}_{k \kappa}}{n j m}=(-1)^{j-j^{\prime}+f+c-k} \frac{\Fact{f c k}}{\Fact{j^{\prime}}} 
-\clebsch{j}{m}{k}{\kappa}{j^{\prime}}{m^{\prime}} \sum_{\substack{n_{1} n_{2} n_{3} \\
-j_{1} j_{2} j_{3}}}(-1)^{j_{2}+j_{3}}
-\sixj{a}{b}{c}{j_{2}}{j^{\prime}}{j_{1}} \notag\\
-\times
-\sixj{d}{c}{f}{j^{\prime}}{j_{3}}{j_{2}}
-\sixj{e}{f}{k}{j^{\prime}}{j}{j_{3}}
-\braOketred{ n^{\prime} j^{\prime}}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
-\braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
-\braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n_{3} j_{3}}
-\braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{e}}{ n j},  \label{eq:13:1:16}\\
-\braOket{ n^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}\bigr\}_{f}  \widehat{\vect{S}}_{f}\bigr)}{n j m}=(-1)^{c-f-j} \frac{\Fact{f c}}{\Fact{j}^{2}} \delta_{j^{\prime} j} \delta_{m^{\prime} m} \sum_{\substack{n_{1} n_{2} n_{3} \\
-j_{1} j_{2} j_{3}}}(-1)^{j_{2}} 
-\sixj{a}{b}{c}{j_{2}}{j}{j_{1}}
-\sixj{d}{c}{f}{j}{j_{3}}{j_{2}} \notag\\
-\times
-\braOketred{ n^{\prime} j^{\prime}}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
-\braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
-\braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n_{3} j_{3}}
-\braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{f}}{ n j}. \label{eq:13:1:17}
-\end{gather}
-\begin{multline*}
+% \begin{gather}
+% \braOket{ n^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}\bigr\}_{f} \otimes \widehat{\vect{S}}_{e}\bigr\}_{k \kappa}}{n j m}=(-1)^{j-j^{\prime}+f+c-k} \frac{\Fact{f c k}}{\Fact{j^{\prime}}} 
+% \clebsch{j}{m}{k}{\kappa}{j^{\prime}}{m^{\prime}} \sum_{\substack{n_{1} n_{2} n_{3} \\
+% j_{1} j_{2} j_{3}}}(-1)^{j_{2}+j_{3}}
+% \sixj{a}{b}{c}{j_{2}}{j^{\prime}}{j_{1}} \notag\\
+% \times
+% \sixj{d}{c}{f}{j^{\prime}}{j_{3}}{j_{2}}
+% \sixj{e}{f}{k}{j^{\prime}}{j}{j_{3}}
+% \braOketred{ n^{\prime} j^{\prime}}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
+% \braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
+% \braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n_{3} j_{3}}
+% \braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{e}}{ n j},  \label{eq:13:1:16}\\
+% \braOket{ n^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}\bigr\}_{f}  \widehat{\vect{S}}_{f}\bigr)}{n j m}=(-1)^{c-f-j} \frac{\Fact{f c}}{\Fact{j}^{2}} \delta_{j^{\prime} j} \delta_{m^{\prime} m} \sum_{\substack{n_{1} n_{2} n_{3} \\
+% j_{1} j_{2} j_{3}}}(-1)^{j_{2}} 
+% \sixj{a}{b}{c}{j_{2}}{j}{j_{1}}
+% \sixj{d}{c}{f}{j}{j_{3}}{j_{2}} \notag\\
+% \times
+% \braOketred{ n^{\prime} j^{\prime}}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
+% \braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
+% \braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n_{3} j_{3}}
+% \braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{f}}{ n j}. \label{eq:13:1:17}
+% \end{gather}
+\begin{multline}
 \braOketred{ n^{\prime} j^{\prime}}{\bigl\{\bigl\{\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}\bigr\}_{f} \otimes \widehat{\vect{S}}_{e}\bigr\}_{k}}{n j}=(-1)^{j-j^{\prime}+f+c-k} \Fact{f c k}
 \sum_{\substack{n_{1} n_{2} n_{3} \\ j_{1} j_{2} j_{3}}}(-1)^{j_{2}+j_{3}}
 \sixj{a}{b}{c}{j_{2}}{j^{\prime}}{j_{1}}
@@ -214,9 +214,9 @@ j_{1} j_{2} j_{3}}}(-1)^{j_{2}}
 \braOketred{ n^{\prime} j^{\prime}}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
 \braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
 \braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n_{3} j_{3}}
-\braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{e}}{ n j},
-\end{multline*}
-\begin{multline*}
+\braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{e}}{ n j}, \label{eq:13:1:16}
+\end{multline}
+\begin{multline}
 \braOketred{ n^{\prime} j^{\prime}}{\bigl(\bigl\{\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}\bigr\}_{f} \cdot \widehat{\vect{S}}_{f}\bigr)}{n j}=(-1)^{c-f-j} \frac{\Fact{f c}}{\Fact{j}} \delta_{j^{\prime} j}
 \sum_{\substack{n_{1} n_{2} n_{3} \\ j_{1} j_{2} j_{3}}}(-1)^{j_{2}}
 \sixj{a}{b}{c}{j_{2}}{j}{j_{1}}
@@ -225,23 +225,23 @@ j_{1} j_{2} j_{3}}}(-1)^{j_{2}}
 \braOketred{ n^{\prime} j^{\prime}}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
 \braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
 \braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n_{3} j_{3}}
-\braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{f}}{ n j}.
-\end{multline*}
+\braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{f}}{ n j}. \label{eq:13:1:17}
+\end{multline}
 Finally Eq.~\eqref{eq:3:3:5} allows one to simplify the calculation of matrix elements of the tensor product \(\bigl\{\widehat{\vect{P}}_{a} \otimes\bigl\{\widehat{\vect{Q}}_{b} \otimes\) \(\bigl\{\widehat{\vect{R}}_{d} \otimes \widehat{\vect{S}}_{e}\bigr\}_{h}\bigr\}_{f}\bigr\}_{k \kappa}\) to Eq.~\eqref{eq:13:1:16}. Thus
-\begin{gather}
-\braOket{ n^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \otimes\bigl\{\widehat{\vect{R}}_{d} \otimes \widehat{\vect{S}}_{e}\bigr\}_{f}\bigr\}_{k \kappa}}{n j m}=(-1)^{2 j^{\prime}+c-k-f} \frac{\Fact{c f k}}{\Fact{j^{\prime}}} 
-\clebsch{j}{m}{k}{\kappa}{j^{\prime}}{m^{\prime}} \sum_{\substack{n_{1} n_{2} n_{3} \notag\\
-j_{1} j_{2} j_{3}}}
-\sixj{a}{b}{c}{j_{2}}{j^{\prime}}{j_{1}}
-\sixj{d}{e}{f}{j}{j_{2}}{j_{3}} \\
-\times
-\sixj{f}{c}{k}{j^{\prime}}{j}{j_{2}}
-\braOketred{ n^{\prime} j^{\prime}}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
-\braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
-\braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n_{3} j_{3}}
-\braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{e}}{ n j},  \label{eq:13:1:18}
-\end{gather}
-\begin{multline*}
+% \begin{gather}
+% \braOket{ n^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \otimes\bigl\{\widehat{\vect{R}}_{d} \otimes \widehat{\vect{S}}_{e}\bigr\}_{f}\bigr\}_{k \kappa}}{n j m}=(-1)^{2 j^{\prime}+c-k-f} \frac{\Fact{c f k}}{\Fact{j^{\prime}}} 
+% \clebsch{j}{m}{k}{\kappa}{j^{\prime}}{m^{\prime}} \sum_{\substack{n_{1} n_{2} n_{3} \notag\\
+% j_{1} j_{2} j_{3}}}
+% \sixj{a}{b}{c}{j_{2}}{j^{\prime}}{j_{1}}
+% \sixj{d}{e}{f}{j}{j_{2}}{j_{3}} \\
+% \times
+% \sixj{f}{c}{k}{j^{\prime}}{j}{j_{2}}
+% \braOketred{ n^{\prime} j^{\prime}}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
+% \braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
+% \braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n_{3} j_{3}}
+% \braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{e}}{ n j},  \label{eq:13:1:18}
+% \end{gather}
+\begin{multline}
 \braOketred{ n^{\prime} j^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \otimes\bigl\{\widehat{\vect{R}}_{d} \otimes \widehat{\vect{S}}_{e}\bigr\}_{f}\bigr\}_{k}}{n j}=(-1)^{2 j^{\prime}+c-k-f} \Fact{c f k}
 \sum_{\substack{n_{1} n_{2} n_{3} \\ j_{1} j_{2} j_{3}}}
 \sixj{a}{b}{c}{j_{2}}{j^{\prime}}{j_{1}}
@@ -251,21 +251,21 @@ j_{1} j_{2} j_{3}}}
 \braOketred{ n^{\prime} j^{\prime}}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
 \braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
 \braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n_{3} j_{3}}
-\braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{e}}{ n j},
-\end{multline*}
-\begin{gather}
-%\left.
-\braOket{n^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \cdot\bigl\{\widehat{\vect{R}}_{d} \otimes \widehat{\vect{S}}_{e}\bigr\}_{c}\bigr)}{n j m}=\delta_{j^{\prime} j} \delta_{m^{\prime} m} \frac{\Fact{c}^{2}}{\Fact{j}^{2}} \sum_{\substack{n_{1} n_{2} n_{3} \\
-j_{1} j_{2} j_{3}}}(-1)^{-j+j_{2}}
-\sixj{a}{b}{c}{j_{2}}{j}{j_{1}}
-\sixj{d}{e}{c}{j}{j_{2}}{j_{3}} \notag\\
-\times
-\braOketred{ n^{\prime} j}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
-\braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
-\braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n_{3} j_{3}}
-\braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{e}}{ n j} . \label{eq:13:1:19}
-\end{gather}
-\begin{multline*}
+\braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{e}}{ n j}, \label{eq:13:1:18}
+\end{multline}
+%\begin{gather}
+% %\left.
+% \braOket{n^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \cdot\bigl\{\widehat{\vect{R}}_{d} \otimes \widehat{\vect{S}}_{e}\bigr\}_{c}\bigr)}{n j m}=\delta_{j^{\prime} j} \delta_{m^{\prime} m} \frac{\Fact{c}^{2}}{\Fact{j}^{2}} \sum_{\substack{n_{1} n_{2} n_{3} \\
+% j_{1} j_{2} j_{3}}}(-1)^{-j+j_{2}}
+% \sixj{a}{b}{c}{j_{2}}{j}{j_{1}}
+% \sixj{d}{e}{c}{j}{j_{2}}{j_{3}} \notag\\
+% \times
+% \braOketred{ n^{\prime} j}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
+% \braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
+% \braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n_{3} j_{3}}
+% \braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{e}}{ n j} . \label{eq:13:1:19}
+% \end{gather}
+\begin{multline}
 \braOketred{n^{\prime} j^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a} \otimes \widehat{\vect{Q}}_{b}\bigr\}_{c} \cdot\bigl\{\widehat{\vect{R}}_{d} \otimes \widehat{\vect{S}}_{e}\bigr\}_{c}\bigr)}{n j}=\delta_{j^{\prime} j} \frac{\Fact{c}^{2}}{\Fact{j}} \sum_{\substack{n_{1} n_{2} n_{3} \\ j_{1} j_{2} j_{3}}}(-1)^{-j+j_{2}}
 \sixj{a}{b}{c}{j_{2}}{j}{j_{1}}
 \sixj{d}{e}{c}{j}{j_{2}}{j_{3}} \\
@@ -273,8 +273,8 @@ j_{1} j_{2} j_{3}}}(-1)^{-j+j_{2}}
 \braOketred{ n^{\prime} j}{\widehat{\vect{P}}_{a}}{ n_{1} j_{1}}
 \braOketred{ n_{1} j_{1}}{\widehat{\vect{Q}}_{b}}{ n_{2} j_{2}}
 \braOketred{ n_{2} j_{2}}{\widehat{\vect{R}}_{d}}{ n_{3} j_{3}}
-\braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{e}}{ n j} .
-\end{multline*}
+\braOketred{ n_{3} j_{3}}{\widehat{\vect{S}}_{e}}{ n j} . \label{eq:13:1:19}
+\end{multline}
 \subsection{Matrix Elements of Operators Which Depend on Variables of Two Subsystems}\label{sec:13.1.4}\index{matrix elements!for two subsystems}\index{subsystems}
 If a quantum-mechanical system consists of two subsystems, 1 and 2 , and eigenstates of these subsystems are characterized by the sets of quantum numbers \(\bigl(n_{1} j_{1} m_{1}\bigr)\) and \(\bigl(n_{2} j_{2} m_{2}\bigr)\), it is often convenient to introduce the two following representations of matrix elements.\\
 (a) The angular momenta of both subsystems are not coupled. Then\index{representation!uncoupled}\index{representation!coupled}
@@ -348,37 +348,37 @@ Matrix elements of the same operators can be evaluated in the \(n_{1} j_{1} n_{2
 \clebsch{a}{\alpha}{b}{\beta}{c}{\gamma}
 \ninej{a}{b}{c}{j_{1}^{\prime}}{j_{2}^{\prime}}{j^{\prime}}{j_{1}}{j_{2}}{j},  \label{eq:13:1:27}
 \end{multline}
+% \begin{multline}
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c \gamma}}{n_{1} j_{1} n_{2} j_{2} j m} \\
+% =(-1)^{2 c} \Fact{c j} 
+% \clebsch{j}{m}{c}{\gamma}{j^{\prime}}{m^{\prime}}
+% \ninej{a}{b}{c}{j_{1}^{\prime}}{j_{2}^{\prime}}{j^{\prime}}{j_{1}}{j_{2}}{j}
+% \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ n_{1} j_{1}}
+% \braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ n_{2} j_{2}},  \label{eq:13:1:28}
+% \end{multline}
 \begin{multline}
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c \gamma}}{n_{1} j_{1} n_{2} j_{2} j m} \\
-=(-1)^{2 c} \Fact{c j} 
-\clebsch{j}{m}{c}{\gamma}{j^{\prime}}{m^{\prime}}
-\ninej{a}{b}{c}{j_{1}^{\prime}}{j_{2}^{\prime}}{j^{\prime}}{j_{1}}{j_{2}}{j}
-\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ n_{1} j_{1}}
-\braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ n_{2} j_{2}},  \label{eq:13:1:28}
-\end{multline}
-\begin{multline*}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c}}{n_{1} j_{1} n_{2} j_{2} j}
 =\Fact{c j j^{\prime}}
 \ninej{a}{b}{c}{j_{1}^{\prime}}{j_{2}^{\prime}}{j^{\prime}}{j_{1}}{j_{2}}{j} \\
 \times
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ n_{1} j_{1}}
-\braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ n_{2} j_{2}},
-\end{multline*}
-\begin{multline}
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\widehat{\vect{P}}_{a}(1) \cdot \widehat{\vect{Q}}_{a}(2)\bigr)}{n_{1} j_{1} n_{2} j_{2} j m} \\
-=\delta_{j^{\prime} j} \delta_{m^{\prime} m}(-1)^{j+j_{1}+j_{2}^{\prime}}
-\sixj{j_{1}^{\prime}}{j_{1}}{a}{j_{2}}{j_{2}^{\prime}}{j}
-\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ n_{1} j_{1}}
-\braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{a}(2)}{ n_{2} j_{2}}. \label{eq:13:1:29}
+\braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ n_{2} j_{2}}, \label{eq:13:1:28}
 \end{multline}
-\begin{multline*}
+% \begin{multline}
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\widehat{\vect{P}}_{a}(1) \cdot \widehat{\vect{Q}}_{a}(2)\bigr)}{n_{1} j_{1} n_{2} j_{2} j m} \\
+% =\delta_{j^{\prime} j} \delta_{m^{\prime} m}(-1)^{j+j_{1}+j_{2}^{\prime}}
+% \sixj{j_{1}^{\prime}}{j_{1}}{a}{j_{2}}{j_{2}^{\prime}}{j}
+% \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ n_{1} j_{1}}
+% \braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{a}(2)}{ n_{2} j_{2}}. \label{eq:13:1:29}
+% \end{multline}
+\begin{multline}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl(\widehat{\vect{P}}_{a}(1) \cdot \widehat{\vect{Q}}_{a}(2)\bigr)}{n_{1} j_{1} n_{2} j_{2} j}
 =\delta_{j^{\prime} j}(-1)^{j+j_{1}+j_{2}^{\prime}} \Fact{j}
 \sixj{j_{1}^{\prime}}{j_{1}}{a}{j_{2}}{j_{2}^{\prime}}{j} \\
 \times
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ n_{1} j_{1}}
-\braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{a}(2)}{ n_{2} j_{2}}.
-\end{multline*}
+\braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{a}(2)}{ n_{2} j_{2}}. \label{eq:13:1:29}
+\end{multline}
 
 Let us consider the products of three operators which depend only on variables of one of the subsystems. In this case the matrix elements of direct products of these operators can be evaluated by the successive use of Eqs.~\eqref{eq:13:1:24}, \eqref{eq:13:1:27} and \eqref{eq:13:1:8}. If two of three operators form an irreducible tensor product, Eqs.~\eqref{eq:13:1:25}, \eqref{eq:13:1:28}, \eqref{eq:13:1:9} and \eqref{eq:13:1:10} must additionally be applied.
 
@@ -396,18 +396,18 @@ Matrix elements of irreducible tensor products of three tensor operators may be 
 \braOketred{ N J}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}}
 \braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ n_{2} j_{2}},  \label{eq:13:1:30}
 \end{multline}
+% \begin{multline}
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{e \varepsilon}}{n_{1} j_{1} n_{2} j_{2} j m}=(-1)^{b-c-d-j_{1}-j_{1}^{\prime}} \Fact{c j e} 
+% \clebsch{j}{m}{e}{\varepsilon}{j^{\prime}}{m^{\prime}} 
+% \sum_{f N J} \Fact{f}^{2} \\
+% \sixj{a}{b}{c}{e}{d}{f}
+% \sixj{d}{a}{f}{j_{1}^{\prime}}{j_{1}}{J}
+% \ninej{j_{1}}{f}{j_{1}^{\prime}}{j_{2}}{b}{j_{2}^{\prime}}{j}{e}{j^{\prime}}
+% \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{P}_{a}(1)}{ N J}
+% \braOketred{ N J}{\widehat{R}_{d}(1)}{ n_{1} j_{1}}
+% \braOketred{n_{2}^{\prime} j_{2}^{\prime}}{\widehat{Q}_{b}(2)}{ n_{2} j_{2}},  \label{eq:13:1:31}
+% \end{multline}
 \begin{multline}
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{e \varepsilon}}{n_{1} j_{1} n_{2} j_{2} j m}=(-1)^{b-c-d-j_{1}-j_{1}^{\prime}} \Fact{c j e} 
-\clebsch{j}{m}{e}{\varepsilon}{j^{\prime}}{m^{\prime}} 
-\sum_{f N J} \Fact{f}^{2} \\
-\sixj{a}{b}{c}{e}{d}{f}
-\sixj{d}{a}{f}{j_{1}^{\prime}}{j_{1}}{J}
-\ninej{j_{1}}{f}{j_{1}^{\prime}}{j_{2}}{b}{j_{2}^{\prime}}{j}{e}{j^{\prime}}
-\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{P}_{a}(1)}{ N J}
-\braOketred{ N J}{\widehat{R}_{d}(1)}{ n_{1} j_{1}}
-\braOketred{n_{2}^{\prime} j_{2}^{\prime}}{\widehat{Q}_{b}(2)}{ n_{2} j_{2}},  \label{eq:13:1:31}
-\end{multline}
-\begin{multline*}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{e}}{n_{1} j_{1} n_{2} j_{2} j}=(-1)^{b-c-d-j_{1}-j_{1}^{\prime}} \Fact{c j e j^{\prime}}
 \sum_{f N J} \Fact{f}^{2} \\
 \sixj{a}{b}{c}{e}{d}{f}
@@ -415,25 +415,25 @@ Matrix elements of irreducible tensor products of three tensor operators may be 
 \ninej{j_{1}}{f}{j_{1}^{\prime}}{j_{2}}{b}{j_{2}^{\prime}}{j}{e}{j^{\prime}}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{P}_{a}(1)}{ N J}
 \braOketred{ N J}{\widehat{R}_{d}(1)}{ n_{1} j_{1}}
-\braOketred{n_{2}^{\prime} j_{2}^{\prime}}{\widehat{Q}_{b}(2)}{ n_{2} j_{2}},
-\end{multline*}
-\begin{multline}
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \cdot \widehat{\vect{R}}_{c}(1)\bigr)}{n_{1} j_{1} n_{2} j_{2} j m}
-\\=\delta_{j^{\prime} j} \delta_{m^{\prime} m}(-1)^{-a+b+j+j_{2}^{\prime}-j_{1}^{\prime}} \Fact{c} \sixj{j_{1}^{\prime}}{j_{1}}{b}{j_{2}}{j_{2}^{\prime}}{j} \sum_{N J}
-\sixj{a}{b}{c}{j_{1}}{J}{j_{1}^{\prime}}
-\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N J}
-\braOketred{ N J}{\widehat{\vect{R}}_{c}(1)}{ n_{1} j_{1}}
-\braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ n_{2} j_{2}} . \label{eq:13:1:32}
+\braOketred{n_{2}^{\prime} j_{2}^{\prime}}{\widehat{Q}_{b}(2)}{ n_{2} j_{2}}, \label{eq:13:1:31}
 \end{multline}
-\begin{multline*}
+% \begin{multline}
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \cdot \widehat{\vect{R}}_{c}(1)\bigr)}{n_{1} j_{1} n_{2} j_{2} j m}
+% \\=\delta_{j^{\prime} j} \delta_{m^{\prime} m}(-1)^{-a+b+j+j_{2}^{\prime}-j_{1}^{\prime}} \Fact{c} \sixj{j_{1}^{\prime}}{j_{1}}{b}{j_{2}}{j_{2}^{\prime}}{j} \sum_{N J}
+% \sixj{a}{b}{c}{j_{1}}{J}{j_{1}^{\prime}}
+% \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N J}
+% \braOketred{ N J}{\widehat{\vect{R}}_{c}(1)}{ n_{1} j_{1}}
+% \braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ n_{2} j_{2}} . \label{eq:13:1:32}
+% \end{multline}
+\begin{multline}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \cdot \widehat{\vect{R}}_{c}(1)\bigr)}{n_{1} j_{1} n_{2} j_{2} j}
 =\delta_{j^{\prime} j}(-1)^{-a+b+j+j_{2}^{\prime}-j_{1}^{\prime}} \Fact{c j} \sixj{j_{1}^{\prime}}{j_{1}}{b}{j_{2}}{j_{2}^{\prime}}{j} \sum_{N J}
 \sixj{a}{b}{c}{j_{1}}{J}{j_{1}^{\prime}} \\
 \times
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N J}
 \braOketred{ N J}{\widehat{\vect{R}}_{c}(1)}{ n_{1} j_{1}}
-\braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ n_{2} j_{2}} .
-\end{multline*}
+\braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ n_{2} j_{2}} . \label{eq:13:1:32}
+\end{multline}
 The evaluation of matrix elements of the product \(\bigl\{\widehat{\vect{P}}_{a}(1) \otimes\bigl\{\widehat{\vect{Q}}_{b}(2) \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f}\bigr\}_{k}\) can be performed using Eq.~\eqref{eq:3:3:1}, while, for the product \(\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f} \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{k}\), one can use Eqs.~\eqref{eq:13:1:25}, \eqref{eq:13:1:28}, \eqref{eq:13:1:10}.
 
 Matrix elements of direct products of four tensor operators can be obtained by the successive use of the foregoing relations.
@@ -455,22 +455,22 @@ We give below expressions for matrix elements of irreducible tensor products of 
 \braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ N_{2} J_{2}}
 \braOketred{ N_{2} J_{2}}{\widehat{\vect{S}}_{e}(2)}{ n_{2} j_{2}}, \label{eq:13:1:33}
 \end{multline}
-\begin{multline} 
-\braOket{n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \otimes\bigl\{\widehat{\vect{R}}_{d}(1) \otimes \widehat{\vect{S}}_{e}(2)\bigr\}_{f}\bigr\}_{k \kappa}}{n_{1} j_{1} n_{2} j_{2} j m} \\
- =(-1)^{j+j^{\prime}-k} \Fact{c f j k} 
-\clebsch{j}{m}{k}{\kappa}{j^{\prime}}{m^{\prime}}
-\sum_{g h} \Fact{g h}^{2}
-\ninej{a}{b}{c}{d}{e}{f}{h}{g}{k}
-\ninej{j_{1}}{j_{1}^{\prime}}{h}{j_{2}}{j_{2}^{\prime}}{g}{j}{j^{\prime}}{k}\sum_{N_{1} J_{1} N_{2} J_{2}}
-\sixj{d}{a}{h}{j_{1}^{\prime}}{j_{1}}{J_{1}}
-\sixj{e}{b}{g}{j_{2}^{\prime}}{j_{2}}{J_{2}} \\
- \times
-\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
-\braOketred{ N_{1} J_{1}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}}
-\braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ N_{2} J_{2}}
-\braOketred{ N_{2} J_{2}}{\widehat{\vect{S}}_{e}(2)}{ n_{2} j_{2}},  \label{eq:13:1:34}
-\end{multline}
-\begin{multline*}
+% \begin{multline} 
+% \braOket{n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \otimes\bigl\{\widehat{\vect{R}}_{d}(1) \otimes \widehat{\vect{S}}_{e}(2)\bigr\}_{f}\bigr\}_{k \kappa}}{n_{1} j_{1} n_{2} j_{2} j m} \\
+%  =(-1)^{j+j^{\prime}-k} \Fact{c f j k} 
+% \clebsch{j}{m}{k}{\kappa}{j^{\prime}}{m^{\prime}}
+% \sum_{g h} \Fact{g h}^{2}
+% \ninej{a}{b}{c}{d}{e}{f}{h}{g}{k}
+% \ninej{j_{1}}{j_{1}^{\prime}}{h}{j_{2}}{j_{2}^{\prime}}{g}{j}{j^{\prime}}{k}\sum_{N_{1} J_{1} N_{2} J_{2}}
+% \sixj{d}{a}{h}{j_{1}^{\prime}}{j_{1}}{J_{1}}
+% \sixj{e}{b}{g}{j_{2}^{\prime}}{j_{2}}{J_{2}} \\
+%  \times
+% \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
+% \braOketred{ N_{1} J_{1}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}}
+% \braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ N_{2} J_{2}}
+% \braOketred{ N_{2} J_{2}}{\widehat{\vect{S}}_{e}(2)}{ n_{2} j_{2}},  \label{eq:13:1:34}
+% \end{multline}
+\begin{multline}
 \braOketred{n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \otimes\bigl\{\widehat{\vect{R}}_{d}(1) \otimes \widehat{\vect{S}}_{e}(2)\bigr\}_{f}\bigr\}_{k}}{n_{1} j_{1} n_{2} j_{2} j}\\
 =(-1)^{j+j^{\prime}-k} \Fact{c f j k j^{\prime}}
 \sum_{g h} \Fact{g h}^{2}
@@ -482,22 +482,22 @@ We give below expressions for matrix elements of irreducible tensor products of 
 \times\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
 \braOketred{ N_{1} J_{1}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}}
 \braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ N_{2} J_{2}}
-\braOketred{ N_{2} J_{2}}{\widehat{\vect{S}}_{e}(2)}{ n_{2} j_{2}},
-\end{multline*}
-\begin{multline} 
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \cdot\bigl\{\widehat{\vect{R}}_{d}(1) \otimes \widehat{\vect{S}}_{e}(2)\bigr\}_{c}\bigr)}{n_{1} j_{1} n_{2} j_{2} j m}=\delta_{j^{\prime} j} \delta_{m^{\prime} m}(-1)^{2 c+j_{1}^{\prime}+j_{2}-j-b-d} \Fact{c}^{2} \\
- \times \sum_{g} \Fact{g}^{2}
-\sixj{a}{b}{c}{e}{d}{g}
-\sixj{j_{1}^{\prime}}{j_{1}}{g}{j_{2}}{j_{2}^{\prime}}{j} \sum_{N_{1} J_{1} N_{2} J_{2}}
-\sixj{d}{a}{g}{j_{1}^{\prime}}{j_{1}}{J_{1}}
-\sixj{e}{b}{g}{j_{2}^{\prime}}{j_{2}}{J_{2}} \\
- \times
-\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
-\braOketred{ N_{1} J_{1}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}}
-\braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ N_{2} J_{2}}
-\braOketred{N_{2} J_{2}}{\widehat{\vect{S}}_{e}(2)}{ n_{2} j_{2}}, \label{eq:13:1:35}
+\braOketred{ N_{2} J_{2}}{\widehat{\vect{S}}_{e}(2)}{ n_{2} j_{2}}, \label{eq:13:1:34}
 \end{multline}
-\begin{multline*}
+% \begin{multline} 
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \cdot\bigl\{\widehat{\vect{R}}_{d}(1) \otimes \widehat{\vect{S}}_{e}(2)\bigr\}_{c}\bigr)}{n_{1} j_{1} n_{2} j_{2} j m}=\delta_{j^{\prime} j} \delta_{m^{\prime} m}(-1)^{2 c+j_{1}^{\prime}+j_{2}-j-b-d} \Fact{c}^{2} \\
+%  \times \sum_{g} \Fact{g}^{2}
+% \sixj{a}{b}{c}{e}{d}{g}
+% \sixj{j_{1}^{\prime}}{j_{1}}{g}{j_{2}}{j_{2}^{\prime}}{j} \sum_{N_{1} J_{1} N_{2} J_{2}}
+% \sixj{d}{a}{g}{j_{1}^{\prime}}{j_{1}}{J_{1}}
+% \sixj{e}{b}{g}{j_{2}^{\prime}}{j_{2}}{J_{2}} \\
+%  \times
+% \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
+% \braOketred{ N_{1} J_{1}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}}
+% \braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ N_{2} J_{2}}
+% \braOketred{N_{2} J_{2}}{\widehat{\vect{S}}_{e}(2)}{ n_{2} j_{2}}, \label{eq:13:1:35}
+% \end{multline}
+\begin{multline}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \cdot\bigl\{\widehat{\vect{R}}_{d}(1) \otimes \widehat{\vect{S}}_{e}(2)\bigr\}_{c}\bigr)}{n_{1} j_{1} n_{2} j_{2} j}=\delta_{j^{\prime} j}(-1)^{2 c+j_{1}^{\prime}+j_{2}-j-b-d} \Fact{j} \Fact{c}^{2} \\
 \times \sum_{g} \Fact{g}^{2}
 \sixj{a}{b}{c}{e}{d}{g}
@@ -508,8 +508,8 @@ We give below expressions for matrix elements of irreducible tensor products of 
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
 \braOketred{ N_{1} J_{1}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}}
 \braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ N_{2} J_{2}}
-\braOketred{N_{2} J_{2}}{\widehat{\vect{S}}_{e}(2)}{ n_{2} j_{2}},
-\end{multline*}
+\braOketred{N_{2} J_{2}}{\widehat{\vect{S}}_{e}(2)}{ n_{2} j_{2}}, \label{eq:13:1:35}
+\end{multline}
 \begin{multline} 
 \braOket{ n_{1}^{\prime} j_{1}^{\prime} m_{1}^{\prime} ; n_{2}^{\prime} j_{2}^{\prime} m_{2}^{\prime}}{\bigl\{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f} \otimes \widehat{\vect{S}}_{e}(2)\bigr\}_{k \kappa}}{n_{1} j_{1} m_{1} ; n_{2} j_{2} m_{2}} \\
  =(-1)^{c+d+k-e+2 j_{1}^{\prime}+2 j_{2}^{\prime}} \frac{\Fact{c f}}{\Fact{j_{1}^{\prime} j_{2}^{\prime}}} \sum_{g h \sigma \eta} \Fact{g h}^{2} 
@@ -527,21 +527,21 @@ We give below expressions for matrix elements of irreducible tensor products of 
 \braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ N_{2} J_{2}}
 \braOketred{ N_{2} J_{2}}{\widehat{\vect{S}}_{e}(2)}{ n_{2} j_{2}},  \label{eq:13:1:36}
 \end{multline}
-\begin{multline} 
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f} \otimes \widehat{\vect{S}}_{e}(2)\bigr\}_{k \kappa}}{n_{1} j_{1} n_{2} j_{2} j m} \\
- =(-1)^{c+d-e-j-j^{\prime}} \Fact{c f j k} 
-\clebsch{j}{m}{k}{\kappa}{j^{\prime}}{m^{\prime}} \sum_{g h} \Fact{g h}^{2}
-\sixj{a}{d}{h}{f}{b}{c}
-\sixj{b}{e}{g}{k}{h}{f}
-\ninej{j_{1}}{j_{1}^{\prime}}{h}{j_{2}}{j_{2}^{\prime}}{g}{j}{j^{\prime}}{k} \sum_{N_{1} J_{1} N_{2} J_{2}}
-\sixj{d}{a}{h}{j_{1}^{\prime}}{j_{1}}{J_{1}}
-\sixj{e}{b}{g}{j_{2}^{\prime}}{j_{2}}{J_{2}} \\
-\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
-\braOketred{ N_{1} J_{1}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}}
-\braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ N_{2} J_{2}}
-\braOketred{ N_{2} J_{2}}{\widehat{\vect{S}}_{e}(2)}{ n_{2} j_{2}},  \label{eq:13:1:37}
-\end{multline}
-\begin{multline*}
+% \begin{multline} 
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f} \otimes \widehat{\vect{S}}_{e}(2)\bigr\}_{k \kappa}}{n_{1} j_{1} n_{2} j_{2} j m} \\
+%  =(-1)^{c+d-e-j-j^{\prime}} \Fact{c f j k} 
+% \clebsch{j}{m}{k}{\kappa}{j^{\prime}}{m^{\prime}} \sum_{g h} \Fact{g h}^{2}
+% \sixj{a}{d}{h}{f}{b}{c}
+% \sixj{b}{e}{g}{k}{h}{f}
+% \ninej{j_{1}}{j_{1}^{\prime}}{h}{j_{2}}{j_{2}^{\prime}}{g}{j}{j^{\prime}}{k} \sum_{N_{1} J_{1} N_{2} J_{2}}
+% \sixj{d}{a}{h}{j_{1}^{\prime}}{j_{1}}{J_{1}}
+% \sixj{e}{b}{g}{j_{2}^{\prime}}{j_{2}}{J_{2}} \\
+% \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
+% \braOketred{ N_{1} J_{1}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}}
+% \braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ N_{2} J_{2}}
+% \braOketred{ N_{2} J_{2}}{\widehat{\vect{S}}_{e}(2)}{ n_{2} j_{2}},  \label{eq:13:1:37}
+% \end{multline}
+\begin{multline}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl\{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f} \otimes \widehat{\vect{S}}_{e}(2)\bigr\}_{k}}{n_{1} j_{1} n_{2} j_{2} j}
 \\=(-1)^{c+d-e-j-j^{\prime}} \Fact{c f j k j^{\prime}} \sum_{g h} \Fact{g h}^{2}
 \sixj{a}{d}{h}{f}{b}{c}
@@ -555,21 +555,21 @@ We give below expressions for matrix elements of irreducible tensor products of 
 \braOketred{ N_{1} J_{1}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}}
 \braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ N_{2} J_{2}}
 \braOketred{ N_{2} J_{2}}{\widehat{\vect{S}}_{e}(2)}{ n_{2} j_{2}},
-\end{multline*}
-\begin{multline} 
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f} \cdot \widehat{\vect{S}}_{f}(2)\bigr)}{n_{1} j_{1} n_{2} j_{2} j m} \\
- =\delta_{j^{\prime} j} \delta_{m^{\prime} m}(-1)^{c+d-b+f-j+j_{1}^{\prime}+j_{2}} \Fact{c f} \sum_{g} \Fact{g}^{2}
-\sixj{a}{b}{c}{f}{d}{g}
-\sixj{j_{1}^{\prime}}{j_{1}}{g}{j_{2}}{j_{2}^{\prime}}{j} \sum_{N_{1} J_{1} N_{2} J_{2}}
-\sixj{a}{d}{g}{j_{1}}{j_{1}^{\prime}}{J_{1}}
-\sixj{b}{f}{g}{j_{2}}{j_{2}^{\prime}}{J_{2}} \\
- \times
-\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
-\braOketred{ N_{1} J_{1}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}}
-\braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ N_{2} J_{2}}
-\braOketred{ N_{2} J_{2}}{\widehat{\vect{S}}_{f}(2)}{ n_{2} j_{2}} . \label{eq:13:1:38}
 \end{multline}
-\begin{multline*}
+% \begin{multline} 
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f} \cdot \widehat{\vect{S}}_{f}(2)\bigr)}{n_{1} j_{1} n_{2} j_{2} j m} \\
+%  =\delta_{j^{\prime} j} \delta_{m^{\prime} m}(-1)^{c+d-b+f-j+j_{1}^{\prime}+j_{2}} \Fact{c f} \sum_{g} \Fact{g}^{2}
+% \sixj{a}{b}{c}{f}{d}{g}
+% \sixj{j_{1}^{\prime}}{j_{1}}{g}{j_{2}}{j_{2}^{\prime}}{j} \sum_{N_{1} J_{1} N_{2} J_{2}}
+% \sixj{a}{d}{g}{j_{1}}{j_{1}^{\prime}}{J_{1}}
+% \sixj{b}{f}{g}{j_{2}}{j_{2}^{\prime}}{J_{2}} \\
+%  \times
+% \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
+% \braOketred{ N_{1} J_{1}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}}
+% \braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ N_{2} J_{2}}
+% \braOketred{ N_{2} J_{2}}{\widehat{\vect{S}}_{f}(2)}{ n_{2} j_{2}} . \label{eq:13:1:38}
+% \end{multline}
+\begin{multline}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl(\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(2)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f} \cdot \widehat{\vect{S}}_{f}(2)\bigr)}{n_{1} j_{1} n_{2} j_{2} j}\\
 =\delta_{j^{\prime} j}(-1)^{c+d-b+f-j+j_{1}^{\prime}+j_{2}} \Fact{c f j} \sum_{g} \Fact{g}^{2}
 \sixj{a}{b}{c}{f}{d}{g}
@@ -581,8 +581,8 @@ We give below expressions for matrix elements of irreducible tensor products of 
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
 \braOketred{ N_{1} J_{1}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}}
 \braOketred{ n_{2}^{\prime} j_{2}^{\prime}}{\widehat{\vect{Q}}_{b}(2)}{ N_{2} J_{2}}
-\braOketred{ N_{2} J_{2}}{\widehat{\vect{S}}_{f}(2)}{ n_{2} j_{2}} .
-\end{multline*}
+\braOketred{ N_{2} J_{2}}{\widehat{\vect{S}}_{f}(2)}{ n_{2} j_{2}} . \label{eq:13:1:38}
+\end{multline}
 
 Matrix elements of irreducible tensor products with other coupling schemes of operators may be evaluated using the formulas for the recoupling of four irreducible tensors (see Eq.~\eqref{eq:3:3:3}-\eqref{eq:3:3:5}).
 
@@ -596,18 +596,18 @@ Let \(\widehat{P}_{a \alpha}(1)\) be an operator which depends on variables of s
 \end{equation}
 Further evaluation is reduced to the use of the foregoing relations.\\
 If an eigenstate corresponds to some fixed resultant angular momentum \(\vect{j}=\vect{j}_{1}+\vect{j}_{2}\) and its projection \(m=m_{1}+m_{2}\), one has
+% \begin{equation}
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{ \widehat{P}_{a \alpha}(1)}{n_{1} j_{1} n_{2} j_{2} j m}=\delta_{j_{2}^{\prime} j_{2}} \delta_{n_{2}^{\prime} n_{2}}(-1)^{j+j_{1}^{\prime}+j_{2}-a} \Fact{j} 
+% \clebsch{j}{m}{a}{\alpha}{j^{\prime}}{m^{\prime}}
+% \sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{a}{j_{1}^{\prime}}
+% \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ n_{1} j_{1}}.
+% \label{eq:13:1:40}
+% \end{equation}
 \begin{equation}
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{ \widehat{P}_{a \alpha}(1)}{n_{1} j_{1} n_{2} j_{2} j m}=\delta_{j_{2}^{\prime} j_{2}} \delta_{n_{2}^{\prime} n_{2}}(-1)^{j+j_{1}^{\prime}+j_{2}-a} \Fact{j} 
-\clebsch{j}{m}{a}{\alpha}{j^{\prime}}{m^{\prime}}
-\sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{a}{j_{1}^{\prime}}
-\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ n_{1} j_{1}}.
-\label{eq:13:1:40}
-\end{equation}
-\begin{equation*}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{ \widehat{\vect{P}}_{a}(1)}{n_{1} j_{1} n_{2} j_{2} j}=\delta_{j_{2}^{\prime} j_{2}} \delta_{n_{2}^{\prime} n_{2}}(-1)^{j+j_{1}^{\prime}+j_{2}-a} \Fact{j j^{\prime}}
 \sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{a}{j_{1}^{\prime}}
-\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ n_{1} j_{1}}.
-\end{equation*}
+\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ n_{1} j_{1}}. \label{eq:13:1:40}
+\end{equation}
 A matrix element of the direct tensor product of two operators may be represented in the form
 \begin{multline}
 \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{ \widehat{P}_{a \alpha}(1) \widehat{Q}_{b \beta}(1)}{n_{1} j_{1} n_{2} j_{2} j m}=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}}(-1)^{j_{2}+j-j_{1}+2 a+2 b} \Fact{j} \sum_{c \gamma} \Fact{c} 
@@ -620,49 +620,49 @@ A matrix element of the direct tensor product of two operators may be represente
 \braOketred{ N J}{\widehat{Q}_{b}(1)}{ n_{1} j_{1}}. \label{eq:13:1:41}
 \end{multline}
 For an irreducible tensor product one gets the expressions
+% \begin{multline}
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c \gamma}}{n_{1} j_{1} n_{2} j_{2} j m}=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}}(-1)^{j_{2}+j-j_{1}+2 c} \Fact{j c} 
+% \clebsch{j}{m}{c}{\gamma}{j^{\prime}}{m^{\prime}}
+% \sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{c}{j_{1}^{\prime}} \\
+% \times \sum_{N J}
+% \sixj{a}{b}{c}{j_{1}}{j_{1}^{\prime}}{J}
+% \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N J}
+% \braOketred{ N J}{\widehat{\vect{Q}}_{b}(1)}{ n_{1} j_{1}},  \label{eq:13:1:42}
+% \end{multline}
 \begin{multline}
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c \gamma}}{n_{1} j_{1} n_{2} j_{2} j m}=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}}(-1)^{j_{2}+j-j_{1}+2 c} \Fact{j c} 
-\clebsch{j}{m}{c}{\gamma}{j^{\prime}}{m^{\prime}}
-\sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{c}{j_{1}^{\prime}} \\
-\times \sum_{N J}
-\sixj{a}{b}{c}{j_{1}}{j_{1}^{\prime}}{J}
-\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N J}
-\braOketred{ N J}{\widehat{\vect{Q}}_{b}(1)}{ n_{1} j_{1}},  \label{eq:13:1:42}
-\end{multline}
-\begin{multline*}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c}}{n_{1} j_{1} n_{2} j_{2} j}=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}}(-1)^{j_{2}+j-j_{1}} \Fact{j c j^{\prime}}
 \sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{c}{j_{1}^{\prime}} \\
 \times \sum_{N J}
 \sixj{a}{b}{c}{j_{1}}{j_{1}^{\prime}}{J}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N J}
-\braOketred{ N J}{\widehat{\vect{Q}}_{b}(1)}{ n_{1} j_{1}},
-\end{multline*}
-\begin{multline}
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\widehat{\vect{P}}_{a}(1) \cdot \widehat{\vect{Q}}_{a}(1)\bigr)}{n_{1} j_{1} n_{2} j_{2} j m}=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}} \delta_{j_{1}^{\prime} j_{1}} \delta_{j^{\prime} j} \delta_{m^{\prime} m} \\
-\times \frac{1}{\Fact{j_{1}}^{2}}(-1)^{-j_{1}} \sum_{J N}(-1)^{J}
-\braOketred{n_{1}^{\prime} j_{1}}{\widehat{\vect{P}}_{a}(1)}{ N J}
-\braOketred{ N J}{\widehat{\vect{Q}}_{a}(1)}{ n_{1} j_{1}}. \label{eq:13:1:43}
+\braOketred{ N J}{\widehat{\vect{Q}}_{b}(1)}{ n_{1} j_{1}}, \label{eq:13:1:42}
 \end{multline}
-\begin{multline*}
+% \begin{multline}
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\widehat{\vect{P}}_{a}(1) \cdot \widehat{\vect{Q}}_{a}(1)\bigr)}{n_{1} j_{1} n_{2} j_{2} j m}=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}} \delta_{j_{1}^{\prime} j_{1}} \delta_{j^{\prime} j} \delta_{m^{\prime} m} \\
+% \times \frac{1}{\Fact{j_{1}}^{2}}(-1)^{-j_{1}} \sum_{J N}(-1)^{J}
+% \braOketred{n_{1}^{\prime} j_{1}}{\widehat{\vect{P}}_{a}(1)}{ N J}
+% \braOketred{ N J}{\widehat{\vect{Q}}_{a}(1)}{ n_{1} j_{1}}. \label{eq:13:1:43}
+% \end{multline}
+\begin{multline}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl(\widehat{\vect{P}}_{a}(1) \cdot \widehat{\vect{Q}}_{a}(1)\bigr)}{n_{1} j_{1} n_{2} j_{2} j}=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}} \delta_{j_{1}^{\prime} j_{1}} \delta_{j^{\prime} j} \frac{\Fact{j}}{\Fact{j_{1}}^{2}}(-1)^{-j_{1}} \\
 \times \sum_{J N}(-1)^{J}
 \braOketred{n_{1}^{\prime} j_{1}}{\widehat{\vect{P}}_{a}(1)}{ N J}
-\braOketred{ N J}{\widehat{\vect{Q}}_{a}(1)}{ n_{1} j_{1}}.
-\end{multline*}
-In the case of the irreducible tensor product of three operators we obtain
-\begin{multline}
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f \varphi}}{n_{1} j_{1} n_{2} j_{2} j m} \\
-=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}}(-1)^{j+j_{1}-j_{1}^{\prime}+j_{2}+c} \Fact{j f c} 
-\clebsch{j}{m}{f}{\varphi}{j^{\prime}}{m^{\prime}}
-\sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{f}{j_{1}^{\prime}} \times \sum_{N_{1} J_{1} N_{2} J_{2}}(-1)^{J_{2}}
-\sixj{a}{b}{c}{J_{2}}{j_{1}^{\prime}}{J_{1}}
-\sixj{d}{c}{f}{j_{1}^{\prime}}{j_{1}}{J_{2}} \\
-\times
-\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
-\braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
-\braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}} , \label{eq:13:1:44}
+\braOketred{ N J}{\widehat{\vect{Q}}_{a}(1)}{ n_{1} j_{1}}. \label{eq:13:1:43}
 \end{multline}
-\begin{multline*}
+In the case of the irreducible tensor product of three operators we obtain
+% \begin{multline}
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f \varphi}}{n_{1} j_{1} n_{2} j_{2} j m} \\
+% =\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}}(-1)^{j+j_{1}-j_{1}^{\prime}+j_{2}+c} \Fact{j f c} 
+% \clebsch{j}{m}{f}{\varphi}{j^{\prime}}{m^{\prime}}
+% \sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{f}{j_{1}^{\prime}} \times \sum_{N_{1} J_{1} N_{2} J_{2}}(-1)^{J_{2}}
+% \sixj{a}{b}{c}{J_{2}}{j_{1}^{\prime}}{J_{1}}
+% \sixj{d}{c}{f}{j_{1}^{\prime}}{j_{1}}{J_{2}} \\
+% \times
+% \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
+% \braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
+% \braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}} , \label{eq:13:1:44}
+% \end{multline}
+\begin{multline}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f}}{n_{1} j_{1} n_{2} j_{2} j}
 =\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}}(-1)^{j+j_{1}-j_{1}^{\prime}+j_{2}+c} \Fact{j f c j^{\prime}}
 \sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{f}{j_{1}^{\prime}} \\
@@ -671,41 +671,41 @@ In the case of the irreducible tensor product of three operators we obtain
 \sixj{d}{c}{f}{j_{1}^{\prime}}{j_{1}}{J_{2}}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
 \braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
-\braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}} ,
-\end{multline*}
-\begin{multline}
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \cdot \widehat{\vect{R}}_{c}(1)\bigr)}{n_{1} j_{1} n_{2} j_{2} j m}=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{1}^{\prime} j_{1}} \delta_{j_{2}^{\prime} j_{2}} \delta_{j^{\prime} j} \delta_{m^{\prime} m}(-1)^{-c+2 j_{1}}\\
-\times \frac{\Fact{c}}{\Fact{j_{1}}^{2}} \sum_{\substack{N_{1} N_{2} \\ J_{1} J_{2}}}
-\sixj{a}{b}{c}{J_{2}}{j_{1}}{J_{1}}
-\braOketred{ n_{1}^{\prime} j_{1}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
-\braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
-\braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{c}(1)}{ n_{1} j_{1}}. \label{eq:13:1:45}
+\braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ n_{1} j_{1}} , \label{eq:13:1:44}
 \end{multline}
-\begin{multline*}
+% \begin{multline}
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \cdot \widehat{\vect{R}}_{c}(1)\bigr)}{n_{1} j_{1} n_{2} j_{2} j m}=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{1}^{\prime} j_{1}} \delta_{j_{2}^{\prime} j_{2}} \delta_{j^{\prime} j} \delta_{m^{\prime} m}(-1)^{-c+2 j_{1}}\\
+% \times \frac{\Fact{c}}{\Fact{j_{1}}^{2}} \sum_{\substack{N_{1} N_{2} \\ J_{1} J_{2}}}
+% \sixj{a}{b}{c}{J_{2}}{j_{1}}{J_{1}}
+% \braOketred{ n_{1}^{\prime} j_{1}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
+% \braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
+% \braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{c}(1)}{ n_{1} j_{1}}. \label{eq:13:1:45}
+% \end{multline}
+\begin{multline}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \cdot \widehat{\vect{R}}_{c}(1)\bigr)}{n_{1} j_{1} n_{2} j_{2} j}=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{1}^{\prime} j_{1}} \delta_{j_{2}^{\prime} j_{2}} \delta_{j^{\prime} j}(-1)^{-c+2 j_{1}}
 \frac{\Fact{c j}}{\Fact{j_{1}}^{2}} \\
 \times \sum_{\substack{N_{1} N_{2} \\ J_{1} J_{2}}}
 \sixj{a}{b}{c}{J_{2}}{j_{1}}{J_{1}}
 \braOketred{ n_{1}^{\prime} j_{1}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
 \braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
-\braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{c}(1)}{ n_{1} j_{1}}.
-\end{multline*}
-The matrix elements of irreducible tensor products of four operators may be evaluated using the expressions given below:
-\begin{multline}
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \otimes\bigl\{\widehat{\vect{R}}_{d}(1) \otimes \widehat{\vect{S}}_{e}(1)\bigr\}_{f}\bigr\}_{k \kappa}}{n_{1} j_{1} n_{2} j_{2} j m} \\
-=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}}(-1)^{j+j_{1}^{\prime}+j_{2}-c-f} \Fact{c f k j} 
-\clebsch{j}{m}{k}{\kappa}{j^{\prime}}{m^{\prime}}
-\sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{k}{j_{1}^{\prime}} \sum_{\substack{N_{1} N_{2} N_{3} \\ J_{1} J_{2} J_{3}}}(-1)^{2 J_{2}}
-\sixj{a}{b}{c}{J_{2}}{j_{1}^{\prime}}{J_{1}}
-\sixj{e}{d}{f}{J_{2}}{j_{1}}{J_{3}}
-\sixj{f}{c}{k}{j_{1}^{\prime}}{j_{1}}{J_{2}} \\
-\times
-\braOketred{n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
-\braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
-\braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ N_{3} J_{3}}
-\braOketred{ N_{3} J_{3}}{\widehat{\vect{S}}_{e}(1)}{ n_{1} j_{1}},  \label{eq:13:1:46}
+\braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{c}(1)}{ n_{1} j_{1}}. \label{eq:13:1:45}
 \end{multline}
-\begin{multline*}
+The matrix elements of irreducible tensor products of four operators may be evaluated using the expressions given below:
+% \begin{multline}
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \otimes\bigl\{\widehat{\vect{R}}_{d}(1) \otimes \widehat{\vect{S}}_{e}(1)\bigr\}_{f}\bigr\}_{k \kappa}}{n_{1} j_{1} n_{2} j_{2} j m} \\
+% =\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}}(-1)^{j+j_{1}^{\prime}+j_{2}-c-f} \Fact{c f k j} 
+% \clebsch{j}{m}{k}{\kappa}{j^{\prime}}{m^{\prime}}
+% \sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{k}{j_{1}^{\prime}} \sum_{\substack{N_{1} N_{2} N_{3} \\ J_{1} J_{2} J_{3}}}(-1)^{2 J_{2}}
+% \sixj{a}{b}{c}{J_{2}}{j_{1}^{\prime}}{J_{1}}
+% \sixj{e}{d}{f}{J_{2}}{j_{1}}{J_{3}}
+% \sixj{f}{c}{k}{j_{1}^{\prime}}{j_{1}}{J_{2}} \\
+% \times
+% \braOketred{n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
+% \braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
+% \braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ N_{3} J_{3}}
+% \braOketred{ N_{3} J_{3}}{\widehat{\vect{S}}_{e}(1)}{ n_{1} j_{1}},  \label{eq:13:1:46}
+% \end{multline}
+\begin{multline}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \otimes\bigl\{\widehat{\vect{R}}_{d}(1) \otimes \widehat{\vect{S}}_{e}(1)\bigr\}_{f}\bigr\}_{k}}{n_{1} j_{1} n_{2} j_{2} j}\\
 =\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}}(-1)^{j+j_{1}^{\prime}+j_{2}-c-f} \Fact{c f k j j^{\prime}}
 \sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{k}{j_{1}^{\prime}}  \sum_{\substack{N_{1} N_{2} N_{3} \\ J_{1} J_{2} J_{3}}}(-1)^{2 J_{2}}
@@ -716,20 +716,20 @@ The matrix elements of irreducible tensor products of four operators may be eval
 \braOketred{n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
 \braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
 \braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ N_{3} J_{3}}
-\braOketred{ N_{3} J_{3}}{\widehat{\vect{S}}_{e}(1)}{ n_{1} j_{1}},
-\end{multline*}
-\begin{multline} 
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \cdot\bigl\{\widehat{\vect{R}}_{d}(1) \otimes \widehat{\vect{S}}_{e}(1)\bigr\}_{c}\bigr)}{n_{1} j_{1} n_{2} j_{2} j m} \\
-=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{1}^{\prime} j_{1}} \delta_{j_{2}^{\prime} j_{2}} \delta_{j^{\prime} j} \delta_{m^{\prime} m} \frac{(-1)^{-j_{1}}}{\Fact{j_{1}}^{2}} \sum_{\substack{N_{1} N_{2} N_{3} \\ J_{1} J_{2} J_{3}}}(-1)^{J_{2}}
-\sixj{a}{b}{c}{J_{2}}{j_{1}}{J_{1}}
-\sixj{e}{d}{c}{J_{2}}{j_{1}}{J_{3}} \\
-\times \Fact{c}^{2}
-\braOketred{ n_{1}^{\prime} j_{1}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
-\braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
-\braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ N_{3} J_{3}}
-\braOketred{ N_{3} J_{3}}{\widehat{\vect{S}}_{e}(1)}{ n_{1} j_{1}},  \label{eq:13:1:47}
+\braOketred{ N_{3} J_{3}}{\widehat{\vect{S}}_{e}(1)}{ n_{1} j_{1}}, \label{eq:13:1:46}
 \end{multline}
-\begin{multline*}
+% \begin{multline} 
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \cdot\bigl\{\widehat{\vect{R}}_{d}(1) \otimes \widehat{\vect{S}}_{e}(1)\bigr\}_{c}\bigr)}{n_{1} j_{1} n_{2} j_{2} j m} \\
+% =\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{1}^{\prime} j_{1}} \delta_{j_{2}^{\prime} j_{2}} \delta_{j^{\prime} j} \delta_{m^{\prime} m} \frac{(-1)^{-j_{1}}}{\Fact{j_{1}}^{2}} \sum_{\substack{N_{1} N_{2} N_{3} \\ J_{1} J_{2} J_{3}}}(-1)^{J_{2}}
+% \sixj{a}{b}{c}{J_{2}}{j_{1}}{J_{1}}
+% \sixj{e}{d}{c}{J_{2}}{j_{1}}{J_{3}} \\
+% \times \Fact{c}^{2}
+% \braOketred{ n_{1}^{\prime} j_{1}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
+% \braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
+% \braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ N_{3} J_{3}}
+% \braOketred{ N_{3} J_{3}}{\widehat{\vect{S}}_{e}(1)}{ n_{1} j_{1}},  \label{eq:13:1:47}
+% \end{multline}
+\begin{multline}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl(\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \cdot\bigl\{\widehat{\vect{R}}_{d}(1) \otimes \widehat{\vect{S}}_{e}(1)\bigr\}_{c}\bigr)}{n_{1} j_{1} n_{2} j_{2} j} \\
 =\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{1}^{\prime} j_{1}} \delta_{j_{2}^{\prime} j_{2}} \delta_{j^{\prime} j} \frac{(-1)^{-j_{1}} \Fact{j}}{\Fact{j_{1}}^{2}} \sum_{\substack{N_{1} N_{2} N_{3} \\ J_{1} J_{2} J_{3}}}(-1)^{J_{2}}
 \sixj{a}{b}{c}{J_{2}}{j_{1}}{J_{1}}
@@ -738,23 +738,23 @@ The matrix elements of irreducible tensor products of four operators may be eval
 \braOketred{ n_{1}^{\prime} j_{1}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
 \braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
 \braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ N_{3} J_{3}}
-\braOketred{ N_{3} J_{3}}{\widehat{\vect{S}}_{e}(1)}{ n_{1} j_{1}},
-\end{multline*}
-\begin{multline} 
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f} \otimes \widehat{\vect{S}}_{e}(1)\bigr\}_{k \kappa}}{n_{1} j_{1} n_{2} j_{2} j m} \\
-=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}}(-1)^{j_{1}+j_{2}+j+j^{\prime}+c} \Fact{f c k j} 
-\clebsch{j}{m}{k}{\kappa}{j^{\prime}}{m^{\prime}}
-\sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{k}{j_{1}^{\prime}}\sum_{\substack{N_{1} N_{2} N_{3} \\ J_{1} J_{2} J_{3}}}(-1)^{J_{2}+J_{3}}
-\sixj{a}{b}{c}{J_{2}}{j_{1}^{\prime}}{J_{1}}
-\sixj{d}{c}{f}{j_{1}^{\prime}}{J_{3}}{J_{2}}
-\sixj{e}{f}{k}{j_{1}^{\prime}}{j_{1}}{J_{3}} \\
-\times
-\braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
-\braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
-\braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ N_{3} J_{3}}
-\braOketred{N_{3} J_{3}}{\widehat{\vect{S}}_{e}(1)}{ n_{1} j_{1}}, \label{eq:13:1:48}
+\braOketred{ N_{3} J_{3}}{\widehat{\vect{S}}_{e}(1)}{ n_{1} j_{1}}, \label{eq:13:1:47}
 \end{multline}
-\begin{multline*}
+% \begin{multline} 
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl\{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f} \otimes \widehat{\vect{S}}_{e}(1)\bigr\}_{k \kappa}}{n_{1} j_{1} n_{2} j_{2} j m} \\
+% =\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}}(-1)^{j_{1}+j_{2}+j+j^{\prime}+c} \Fact{f c k j} 
+% \clebsch{j}{m}{k}{\kappa}{j^{\prime}}{m^{\prime}}
+% \sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{k}{j_{1}^{\prime}}\sum_{\substack{N_{1} N_{2} N_{3} \\ J_{1} J_{2} J_{3}}}(-1)^{J_{2}+J_{3}}
+% \sixj{a}{b}{c}{J_{2}}{j_{1}^{\prime}}{J_{1}}
+% \sixj{d}{c}{f}{j_{1}^{\prime}}{J_{3}}{J_{2}}
+% \sixj{e}{f}{k}{j_{1}^{\prime}}{j_{1}}{J_{3}} \\
+% \times
+% \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
+% \braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
+% \braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ N_{3} J_{3}}
+% \braOketred{N_{3} J_{3}}{\widehat{\vect{S}}_{e}(1)}{ n_{1} j_{1}}, \label{eq:13:1:48}
+% \end{multline}
+\begin{multline}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl\{\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f} \otimes \widehat{\vect{S}}_{e}(1)\bigr\}_{k}}{n_{1} j_{1} n_{2} j_{2} j} \\
 =\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{2}^{\prime} j_{2}}(-1)^{j_{1}+j_{2}+j+j^{\prime}+c} \Fact{f c k j j^{\prime}}
 \sixj{j_{1}}{j_{2}}{j}{j^{\prime}}{k}{j_{1}^{\prime}} \sum_{\substack{N_{1} N_{2} N_{3} \\ J_{1} J_{2} J_{3}}}(-1)^{J_{2}+J_{3}}
@@ -765,21 +765,21 @@ The matrix elements of irreducible tensor products of four operators may be eval
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
 \braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
 \braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ N_{3} J_{3}}
-\braOketred{N_{3} J_{3}}{\widehat{\vect{S}}_{e}(1)}{ n_{1} j_{1}},
-\end{multline*}
-\begin{multline}
-\braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f} \cdot \widehat{\vect{S}}_{f}(1)\bigr)}{n_{1} j_{1} n_{2} j_{2} j m} \\
-=\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{1}^{\prime} j_{1}} \delta_{j_{2}^{\prime} j_{2}} \delta_{j^{\prime} j} \delta_{m^{\prime} m}(-1)^{c-f-j_{1}} \frac{\Fact{f c}}{\Fact{j_{1}}^{2}} \sum_{\substack{N_{1} N_{2} N_{3} \\
-J_{1} J_{2} J_{3}}}(-1)^{J_{2}}
-\sixj{a}{b}{c}{J_{2}}{j_{1}}{J_{1}}
-\sixj{d}{c}{f}{j_{1}}{J_{3}}{J_{2}} \\
-\times
-\braOketred{ n_{1}^{\prime} j_{1}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
-\braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
-\braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ N_{3} J_{3}}
-\braOketred{ N_{3} J_{3}}{\widehat{\vect{S}}_{f}(1)}{ n_{1} j_{1}}. \label{eq:13:1:49}
+\braOketred{N_{3} J_{3}}{\widehat{\vect{S}}_{e}(1)}{ n_{1} j_{1}}, \label{eq:13:1:48}
 \end{multline}
-\begin{multline*}
+% \begin{multline}
+% \braOket{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime} m^{\prime}}{\bigl(\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f} \cdot \widehat{\vect{S}}_{f}(1)\bigr)}{n_{1} j_{1} n_{2} j_{2} j m} \\
+% =\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{1}^{\prime} j_{1}} \delta_{j_{2}^{\prime} j_{2}} \delta_{j^{\prime} j} \delta_{m^{\prime} m}(-1)^{c-f-j_{1}} \frac{\Fact{f c}}{\Fact{j_{1}}^{2}} \sum_{\substack{N_{1} N_{2} N_{3} \\
+% J_{1} J_{2} J_{3}}}(-1)^{J_{2}}
+% \sixj{a}{b}{c}{J_{2}}{j_{1}}{J_{1}}
+% \sixj{d}{c}{f}{j_{1}}{J_{3}}{J_{2}} \\
+% \times
+% \braOketred{ n_{1}^{\prime} j_{1}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
+% \braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
+% \braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ N_{3} J_{3}}
+% \braOketred{ N_{3} J_{3}}{\widehat{\vect{S}}_{f}(1)}{ n_{1} j_{1}}. \label{eq:13:1:49}
+% \end{multline}
+\begin{multline}
 \braOketred{ n_{1}^{\prime} j_{1}^{\prime} n_{2}^{\prime} j_{2}^{\prime} j^{\prime}}{\bigl(\bigl\{\bigl\{\widehat{\vect{P}}_{a}(1) \otimes \widehat{\vect{Q}}_{b}(1)\bigr\}_{c} \otimes \widehat{\vect{R}}_{d}(1)\bigr\}_{f} \cdot \widehat{\vect{S}}_{f}(1)\bigr)}{n_{1} j_{1} n_{2} j_{2} j}\\
 =\delta_{n_{2}^{\prime} n_{2}} \delta_{j_{1}^{\prime} j_{1}} \delta_{j_{2}^{\prime} j_{2}} \delta_{j^{\prime} j}(-1)^{c-f-j_{1}} \frac{\Fact{f c j}}{\Fact{j_{1}}^{2}} \sum_{\substack{N_{1} N_{2} N_{3} \\
 J_{1} J_{2} J_{3}}}(-1)^{J_{2}}
@@ -789,8 +789,8 @@ J_{1} J_{2} J_{3}}}(-1)^{J_{2}}
 \braOketred{ n_{1}^{\prime} j_{1}}{\widehat{\vect{P}}_{a}(1)}{ N_{1} J_{1}}
 \braOketred{ N_{1} J_{1}}{\widehat{\vect{Q}}_{b}(1)}{ N_{2} J_{2}}
 \braOketred{ N_{2} J_{2}}{\widehat{\vect{R}}_{d}(1)}{ N_{3} J_{3}}
-\braOketred{ N_{3} J_{3}}{\widehat{\vect{S}}_{f}(1)}{ n_{1} j_{1}}.
-\end{multline*}
+\braOketred{ N_{3} J_{3}}{\widehat{\vect{S}}_{f}(1)}{ n_{1} j_{1}}. \label{eq:13:1:49}
+\end{multline}
 Matrix elements for tensor products with other coupling schemes of operators may be obtained from the foregoing equations by the use of the recoupling rules and the commutation relations for irreducible tensors (Chap.~\ref{chap:3}).
 
 \section{Matrix elements of basic tensor operators}\label{sec:13.2}\index{matrix elements!of the basic tensor operators}
@@ -927,28 +927,28 @@ These matrix elements vanish unless \(l^{\prime}=l, l \pm 2\). To derive the mat
 \braOket{ l^{\prime} m \pm 1}{ \widehat{n}_{1 \pm 1} \widehat{n}_{10}}{l m}. \notag
 \end{align}
 The matrix elements of the irreducible tensor product of \(k\) unit vector operators \(\widehat{\vect{n}}_{1}(\vartheta, \varphi)\) may be represented in the form
+% \begin{equation}
+% \braOket{ l^{\prime} m^{\prime}}{\bigl\{\ldots\bigl\{\bigl\{\widehat{\vect{n}}_{1} \otimes \widehat{\vect{n}}_{1}\bigr\}_{q_{2}} \otimes \widehat{\vect{n}}_{1}\bigr\}_{q_{3}} \otimes \ldots \otimes \widehat{\vect{n}}_{1}\bigr\}_{q_{k} \kappa_{k}}}{l m}=\frac{\Fact{l}}{\Fact{l^{\prime}}} 
+% \clebsch{l}{0}{q_{k}}{0}{l^{\prime}}{0} \prod_{i=2}^{k} 
+% \clebsch{q_{i-1}}{0}{1}{0}{q_{i}}{0} 
+% \clebsch{l}{m}{q_{k}}{\kappa_{k}}{l^{\prime}}{m^{\prime}}, \label{eq:13:2:19}
+% \end{equation}
 \begin{equation}
-\braOket{ l^{\prime} m^{\prime}}{\bigl\{\ldots\bigl\{\bigl\{\widehat{\vect{n}}_{1} \otimes \widehat{\vect{n}}_{1}\bigr\}_{q_{2}} \otimes \widehat{\vect{n}}_{1}\bigr\}_{q_{3}} \otimes \ldots \otimes \widehat{\vect{n}}_{1}\bigr\}_{q_{k} \kappa_{k}}}{l m}=\frac{\Fact{l}}{\Fact{l^{\prime}}} 
-\clebsch{l}{0}{q_{k}}{0}{l^{\prime}}{0} \prod_{i=2}^{k} 
-\clebsch{q_{i-1}}{0}{1}{0}{q_{i}}{0} 
-\clebsch{l}{m}{q_{k}}{\kappa_{k}}{l^{\prime}}{m^{\prime}}, \label{eq:13:2:19}
-\end{equation}
-\begin{equation*}
 \braOketred{ l^{\prime}}{\bigl\{\ldots\bigl\{\bigl\{\widehat{\vect{n}}_{1} \otimes \widehat{\vect{n}}_{1}\bigr\}_{q_{2}} \otimes \widehat{\vect{n}}_{1}\bigr\}_{q_{3}} \otimes \ldots \otimes \widehat{\vect{n}}_{1}\bigr\}_{q_{k}}}{ l}=\Fact{l}
 \clebsch{l}{0}{q_{k}}{0}{l^{\prime}}{0} \prod_{i=2}^{k}
-\clebsch{q_{i-1}}{0}{1}{0}{q_{i}}{0},
-\end{equation*}
-where \(q_{1}=1\). In particular, if \(q_{2}=2, q_{3}=3, q_{4}=4, \ldots\) one has
-\begin{equation}
-\braOket{ l^{\prime} m^{\prime}}{\bigl\{\ldots\bigl\{\bigl\{\widehat{\vect{n}}_{1} \otimes \widehat{\vect{n}}_{1}\bigr\}_{2} \otimes \widehat{\vect{n}}_{1}\bigr\}_{3} \otimes \ldots \otimes \widehat{\vect{n}}_{1}\bigr\}_{k \kappa}}{l m}=\sqrt{\frac{k!}{(2 k-1)!!}} \frac{\Fact{l}}{\Fact{l^{\prime}}}
-\clebsch{l}{0}{k}{0}{l^{\prime}}{0} 
-\clebsch{l}{m}{k}{\kappa}{l^{\prime}}{m^{\prime}}. \label{eq:13:2:20}
+\clebsch{q_{i-1}}{0}{1}{0}{q_{i}}{0}, \label{eq:13:2:19}
 \end{equation}
-\begin{equation*}
+where \(q_{1}=1\). In particular, if \(q_{2}=2, q_{3}=3, q_{4}=4, \ldots\) one has
+% \begin{equation}
+% \braOket{ l^{\prime} m^{\prime}}{\bigl\{\ldots\bigl\{\bigl\{\widehat{\vect{n}}_{1} \otimes \widehat{\vect{n}}_{1}\bigr\}_{2} \otimes \widehat{\vect{n}}_{1}\bigr\}_{3} \otimes \ldots \otimes \widehat{\vect{n}}_{1}\bigr\}_{k \kappa}}{l m}=\sqrt{\frac{k!}{(2 k-1)!!}} \frac{\Fact{l}}{\Fact{l^{\prime}}}
+% \clebsch{l}{0}{k}{0}{l^{\prime}}{0} 
+% \clebsch{l}{m}{k}{\kappa}{l^{\prime}}{m^{\prime}}. \label{eq:13:2:20}
+% \end{equation}
+\begin{equation}
 \braOketred{ l^{\prime}}{\bigl\{\ldots\bigl\{\bigl\{\widehat{\vect{n}}_{1} \otimes \widehat{\vect{n}}_{1}\bigr\}_{2} \otimes \widehat{\vect{n}}_{1}\bigr\}_{3} \otimes \ldots \otimes \widehat{\vect{n}}_{1}\bigr\}_{k}}{ l}=\sqrt{\frac{k!}{(2 k-1)!!}}
 \Fact{l} % fixed /
-\clebsch{l}{0}{k}{0}{l^{\prime}}{0}.
-\end{equation*}
+\clebsch{l}{0}{k}{0}{l^{\prime}}{0}. \label{eq:13:2:20}
+\end{equation}
 From Eq.~\eqref{eq:13:2:19} one obtains two obvious equalities,
 \begin{gather*}
 \braOket{ l^{\prime} m^{\prime}}{(\widehat{\vect{n}} \cdot \widehat{\vect{n}})}{l m}=\delta_{l l^{\prime}} \delta_{m m^{\prime}} ,\\
@@ -1023,20 +1023,20 @@ Let us consider the matrix elements of products of two operators \(\bigl(\delop_
 \clebsch{l}{m}{2}{\kappa}{l-2}{m+\kappa} \delta_{l^{\prime} l-2}\biggr\}. \label{eq:13:2:29}
 \end{align}
 The matrix elements of the product of cartesian components \(\bigl(\delop_{\Omega}\bigr)_{i}\bigl(\delop_{\Omega}\bigr)_{k}(i, k=x, y, z)\) are related to the matrix elements \eqref{eq:13:2:29} by means of Eqs.~\eqref{eq:13:2:18} where one should make the replacement \(\widehat{n}_{i} \widehat{n}_{k} \rightarrow\bigl(\delop_{\Omega}\bigr)_{i}\bigl(\delop_{\Omega}\bigr)_{k}(i, k=x, y, z)\). In the case of the irreducible tensor product of two operators \(\bigl(\delop_{\Omega}\bigr)_{1}\) one has
-\begin{multline}
-\braOket{ l^{\prime} m^{\prime}}{\bigl\{\bigl(\delop_{\Omega}\bigr)_{1} \otimes\bigl(\delop_{\Omega}\bigr)_{1}\bigr\}_{k \kappa}}{l m} \\
-=(-1)^{k+l+l^{\prime}} \Fact{k}/\Fact{l^\prime}
-\clebsch{l}{m}{k}{\kappa}{l^{\prime}}{m^{\prime}} \sum_{l^{\prime \prime}}
-\sixj{1}{1}{k}{l^{\prime}}{l}{l^{\prime \prime}}
-\braOketred{ l^{\prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l^{\prime \prime}}
-\braOketred{ l^{\prime \prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l} . \label{eq:13:2:30}
-\end{multline}
-\begin{equation*}
+% \begin{multline}
+% \braOket{ l^{\prime} m^{\prime}}{\bigl\{\bigl(\delop_{\Omega}\bigr)_{1} \otimes\bigl(\delop_{\Omega}\bigr)_{1}\bigr\}_{k \kappa}}{l m} \\
+% =(-1)^{k+l+l^{\prime}} \Fact{k}/\Fact{l^\prime}
+% \clebsch{l}{m}{k}{\kappa}{l^{\prime}}{m^{\prime}} \sum_{l^{\prime \prime}}
+% \sixj{1}{1}{k}{l^{\prime}}{l}{l^{\prime \prime}}
+% \braOketred{ l^{\prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l^{\prime \prime}}
+% \braOketred{ l^{\prime \prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l} . \label{eq:13:2:30}
+% \end{multline}
+\begin{equation}
 \braOketred{ l^{\prime}}{\bigl\{\bigl(\delop_{\Omega}\bigr)_{1} \otimes\bigl(\delop_{\Omega}\bigr)_{1}\bigr\}_{k}}{ l}=(-1)^{k+l+l^{\prime}} \Fact{k} \sum_{l^{\prime \prime}}
 \sixj{1}{1}{k}{l^{\prime}}{l}{l^{\prime \prime}}
-\braOketred{ l^{\prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l^{\prime \prime}}
-\braOketred{ l^{\prime \prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l} .
-\end{equation*}
+\braOketred{ l^{\prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l^{\prime \ prime}}
+\braOketred{ l^{\prime \ prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l} . \label{eq:13:2:30}
+\end{equation}
 In particular, Eq.~\eqref{eq:13:2:30} yields the well known expression for the matrix elements of scalar product of two operators \(\bigl(\delop_{\Omega}\bigr)_{1}\)
 \begin{equation*}
 \braOket{ l^{\prime} m^{\prime}}{\bigl(\bigl(\delop_{\Omega}\bigr)_{1} \cdot\bigl(\delop_{\Omega}\bigr)_{1}\bigr)}{l m}=-\delta_{l^{\prime} l} \delta_{m^{\prime} m} l(l+1).
@@ -1075,20 +1075,19 @@ and
 To determine the matrix elements of products of cartesian components of the operators \(\widehat{\vect{n}}_{1}\) and \(\bigl(\delop_{\Omega}\bigr)_{1}\) one can transform these products to the products of spherical components (see Eq.~\eqref{eq:1:2:11}) and use Eq.~\eqref{eq:13:2:31}.
 
 For the irreducible tensor product of \(\widehat{\vect{n}}_{1}(\vartheta, \varphi)\) and \(\bigl(\delop_{\Omega}\bigr)_{1}\) one obtains
-
+% \begin{equation}
+% \braOket{ l^{\prime} m^{\prime}}{\bigl\{\widehat{\vect{n}}_{1} \otimes\bigl(\delop_{\Omega}\bigr)_{1}\bigr\}_{k \kappa}}{l m}=(-1)^{l^{\prime}+l+k} 
+% \clebsch{l}{m}{k}{\kappa}{l^{\prime}}{m^{\prime}} \Fact{k}/\Fact{l^\prime} \sum_{l^{\prime \prime}} \Fact{l^{\prime \prime}}
+% \sixj{1}{l}{l^{\prime \prime}}{l^\prime}{1}{k} \quad
+% \clebsch{l^{\prime\prime}}{0}{1}{0}{l^{\prime}}{0}
+% \braOketred{ l^{\prime \prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l} .\label{eq:13:2:33}
+% \end{equation}
 \begin{equation}
-\braOket{ l^{\prime} m^{\prime}}{\bigl\{\widehat{\vect{n}}_{1} \otimes\bigl(\delop_{\Omega}\bigr)_{1}\bigr\}_{k \kappa}}{l m}=(-1)^{l^{\prime}+l+k} 
-\clebsch{l}{m}{k}{\kappa}{l^{\prime}}{m^{\prime}} \Fact{k}/\Fact{l^\prime} \sum_{l^{\prime \prime}} \Fact{l^{\prime \prime}}
-\sixj{1}{l}{l^{\prime \prime}}{l^\prime}{1}{k} \quad
-\clebsch{l^{\prime\prime}}{0}{1}{0}{l^{\prime}}{0}
-\braOketred{ l^{\prime \prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l} .\label{eq:13:2:33}
-\end{equation}
-\begin{equation*}
 \braOketred{ l^{\prime}}{\bigl\{\widehat{\vect{n}}_{1} \otimes\bigl(\delop_{\Omega}\bigr)_{1}\bigr\}_{k}}{ l}=(-1)^{l^{\prime}+l+k} \Fact{k} \sum_{l^{\prime \prime}} \Fact{l^{\prime \prime}}
 \sixj{1}{l}{l^{\prime \prime}}{l^\prime}{1}{k}
 \clebsch{l^{\prime\prime}}{0}{1}{0}{l^{\prime}}{0}
-\braOketred{ l^{\prime \prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l} .
-\end{equation*}
+\braOketred{ l^{\prime \prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l} . \label{eq:13:2:33}
+\end{equation}
 The reduced matrix element of \(\bigl(\delop_{\Omega}\bigr)_{1}\) in \eqref{eq:13:2:33} is given by Eq.~\eqref{eq:13:2:27}.
 \begin{equation}
 \braOket{ l^{\prime} m^{\prime}}{\bigl\{\bigl(\delop_{\Omega}\bigr)_{1} \otimes \widehat{\vect{n}}_{1}\bigr\}_{k \kappa}}{l m}=(-1)^{k}
@@ -1172,15 +1171,15 @@ The non-vanishing matrix elements of product of the cartesian components are as 
 \braOket{ J M \pm 1}{ \widehat{J}_{z} \widehat{J}_{y}}{J M} & =\mp \frac{i}{2}(M \pm 1) \sqrt{(J \pm M+1)(J \mp M)}. \notag
 \end{align}
 In the case of the irreducible tensor product of two operators \(\widehat{\vect{J}}\) one obtains
+% \begin{equation}
+% \braOket{ J^{\prime} M^{\prime}}{\bigl\{\widehat{\vect{J}}_{1} \otimes \widehat{\vect{J}}_{1}\bigr\}_{k \kappa}}{J M}=\delta_{J J^{\prime}}(-1)^{2 J+k} J(J+1) \Fact{k J}
+% \sixj{1}{1}{k}{J}{J}{J}
+% \clebsch{J}{M}{k}{\kappa}{J}{M^{\prime}}. \label{eq:13:2:47}
+% \end{equation}
 \begin{equation}
-\braOket{ J^{\prime} M^{\prime}}{\bigl\{\widehat{\vect{J}}_{1} \otimes \widehat{\vect{J}}_{1}\bigr\}_{k \kappa}}{J M}=\delta_{J J^{\prime}}(-1)^{2 J+k} J(J+1) \Fact{k J}
-\sixj{1}{1}{k}{J}{J}{J}
-\clebsch{J}{M}{k}{\kappa}{J}{M^{\prime}}. \label{eq:13:2:47}
-\end{equation}
-\begin{equation*}
 \braOketred{ J^{\prime}}{\bigl\{\widehat{\vect{J}}_{1} \otimes \widehat{\vect{J}}_{1}\bigr\}_{k}}{ J}=\delta_{J J^{\prime}}(-1)^{2 J+k} J(J+1) \Fact{k J J^{\prime}}
-\sixj{1}{1}{k}{J}{J}{J}.
-\end{equation*}
+\sixj{1}{1}{k}{J}{J}{J}. \label{eq:13:2:47}
+\end{equation}
 In particular, from this equation one has two obvious relations
 \begin{align*}
 \braOket{ J^{\prime} M^{\prime}}{ (\widehat{\vect{J}} \cdot \widehat{\vect{J}})}{J M} & =\delta_{J J^{\prime}} \delta_{M M^{\prime}} J(J+1), \\
@@ -1214,37 +1213,37 @@ Using Eqs.~\eqref{eq:13:2:104} and \eqref{eq:13:2:105}, one finds
 \end{equation}
 
 In the case of the irreducible tensor product of the operators \(\widehat{\vect{n}}_{1}\) and \(\widehat{\vect{J}}_{1}\) one obtains
+% \begin{multline}
+% \braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{\bigl\{\widehat{\vect{n}}_{1} \otimes \widehat{\vect{J}}_{1}\bigr\}_{k \kappa}}{l s J M}=  (-1)^{s+l^{\prime}-J^{\prime}+k+1} \delta_{s s^{\prime}} \sqrt{J(J+1)}\Fact{k l} \\
+%  \times \Fact{J J}
+% \clebsch{l}{0}{1}{0}{l^{\prime}}{0}
+% \sixj{1}{1}{k}{J^{\prime}}{J}{J}
+% \sixj{l}{s}{J}{J^{\prime}}{1}{l^{\prime}}
+% \clebsch{J}{M}{k}{\kappa}{J^{\prime}}{M^{\prime}}, \label{eq:13:2:52}
+% \end{multline}
 \begin{multline}
-\braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{\bigl\{\widehat{\vect{n}}_{1} \otimes \widehat{\vect{J}}_{1}\bigr\}_{k \kappa}}{l s J M}=  (-1)^{s+l^{\prime}-J^{\prime}+k+1} \delta_{s s^{\prime}} \sqrt{J(J+1)}\Fact{k l} \\
- \times \Fact{J J}
-\clebsch{l}{0}{1}{0}{l^{\prime}}{0}
-\sixj{1}{1}{k}{J^{\prime}}{J}{J}
-\sixj{l}{s}{J}{J^{\prime}}{1}{l^{\prime}}
-\clebsch{J}{M}{k}{\kappa}{J^{\prime}}{M^{\prime}}, \label{eq:13:2:52}
-\end{multline}
-\begin{multline*}
 \braOketred{ l^{\prime} s^{\prime} J^{\prime}}{\bigl\{\widehat{\vect{n}}_{1} \otimes \widehat{\vect{J}}_{1}\bigr\}_{k}}{l s J}=(-1)^{s+l^{\prime}-J^{\prime}+k+1} \delta_{s s^{\prime}} \sqrt{J(J+1)}\Fact{k l J^{\prime}}\Fact{J J} 
 \clebsch{l}{0}{1}{0}{l^{\prime}}{0}
 \sixj{1}{1}{k}{J^{\prime}}{J}{J}
-\sixj{l}{s}{J}{J^{\prime}}{1}{l^{\prime}} .
-\end{multline*}
+\sixj{l}{s}{J}{J^{\prime}}{1}{l^{\prime}} . \label{eq:13:2:52}
+\end{multline}
 The commutator of the irreducible tensor product may be expressed as
 \begin{equation}
 \mathfrak{R}_{k \kappa}^{11}\bigl(\widehat{\vect{n}}_{1}, \widehat{\vect{J}}_{1}\bigr)=-\sqrt{\frac{8 \pi}{3}} Y_{1 \kappa}(\vartheta, \varphi) \delta_{k 1}. \label{eq:13:2:53}
 \end{equation}
 Taking Eqs.~\eqref{eq:13:2:104} and \eqref{eq:13:2:105} into account, we get
+% \begin{equation}
+% \braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{ \mathfrak{R}_{k \kappa}^{11}\bigl(\widehat{\vect{n}}_{1}, \widehat{\vect{J}}_{1}\bigr)}{l s J M}=(-1)^{J+l^{\prime}+s} \delta_{s s^{\prime}} \sqrt{2}\Fact{J l}
+% \sixj{l}{s}{J}{J^{\prime}}{1}{l^{\prime}} 
+% \clebsch{l}{0}{1}{0}{l^{\prime}}{0} 
+% \clebsch{J}{M}{1}{\kappa}{J^{\prime}}{M^{\prime}} \delta_{k 1}. \label{eq:13:2:54}
+% \end{equation}
 \begin{equation}
-\braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{ \mathfrak{R}_{k \kappa}^{11}\bigl(\widehat{\vect{n}}_{1}, \widehat{\vect{J}}_{1}\bigr)}{l s J M}=(-1)^{J+l^{\prime}+s} \delta_{s s^{\prime}} \sqrt{2}\Fact{J l}
-\sixj{l}{s}{J}{J^{\prime}}{1}{l^{\prime}} 
-\clebsch{l}{0}{1}{0}{l^{\prime}}{0} 
-\clebsch{J}{M}{1}{\kappa}{J^{\prime}}{M^{\prime}} \delta_{k 1}. \label{eq:13:2:54}
-\end{equation}
-\begin{equation*}
 \braOketred{ l^{\prime} s^{\prime} J^{\prime}}{ \mathfrak{R}_{k}^{11}\bigl(\widehat{\vect{n}}_{1}, \widehat{\vect{J}}_{1}\bigr)}{l s J}=(-1)^{J+l^{\prime}+s} \delta_{s s^{\prime}} \sqrt{2}\Fact{J l l^{\prime}}
 \sixj{l}{s}{J}{J^{\prime}}{1}{l^{\prime}} 
 \clebsch{l}{0}{1}{0}{l^{\prime}}{0} 
-\delta_{k 1}.
-\end{equation*}
+\delta_{k 1}. \label{eq:13:2:54}
+\end{equation}
 
 The matrix elements of \(\bigl\{\widehat{\vect{J}}_{1} \otimes \widehat{\vect{n}}_{1}\bigr\}_{k \kappa}\) are determined by
 \begin{multline}
@@ -1254,20 +1253,20 @@ The matrix elements of \(\bigl\{\widehat{\vect{J}}_{1} \otimes \widehat{\vect{n}
 \braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{ \mathfrak{R}_{k \kappa}^{11}\bigl(\widehat{\vect{n}}_{1}, \widehat{\vect{J}}_{1}\bigr)}{l s J M} . \label{eq:13:2:55}
 \end{multline}
 This expression may also be rewritten in the form
+% \begin{multline}
+% \braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{\bigl\{\widehat{\vect{J}}_{1} \otimes \widehat{\vect{n}}_{1}\bigr\}_{k \kappa}}{l s J M}= (-1)^{s+l^{\prime}-J^{\prime}+k+1} \delta_{s s^{\prime}} \Fact{l k J^{\prime} J}\\
+% \times \sqrt{J^{\prime}\bigl(J^{\prime}+1\bigr)} 
+% \clebsch{l}{0}{1}{0}{l^{\prime}}{0}
+% \sixj{1}{1}{k}{J^{\prime}}{J}{J^{\prime}}
+% \sixj{l}{s}{J}{J^{\prime}}{1}{l^{\prime}}
+% \clebsch{J}{M}{k}{\kappa}{J^{\prime}}{M^{\prime}}, \label{eq:13:2:56}
+% \end{multline}
 \begin{multline}
-\braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{\bigl\{\widehat{\vect{J}}_{1} \otimes \widehat{\vect{n}}_{1}\bigr\}_{k \kappa}}{l s J M}= (-1)^{s+l^{\prime}-J^{\prime}+k+1} \delta_{s s^{\prime}} \Fact{l k J^{\prime} J}\\
-\times \sqrt{J^{\prime}\bigl(J^{\prime}+1\bigr)} 
-\clebsch{l}{0}{1}{0}{l^{\prime}}{0}
-\sixj{1}{1}{k}{J^{\prime}}{J}{J^{\prime}}
-\sixj{l}{s}{J}{J^{\prime}}{1}{l^{\prime}}
-\clebsch{J}{M}{k}{\kappa}{J^{\prime}}{M^{\prime}}, \label{eq:13:2:56}
-\end{multline}
-\begin{multline*}
 \braOketred{ l^{\prime} s^{\prime} J^{\prime}}{\bigl\{\widehat{\vect{J}}_{1} \otimes \widehat{\vect{n}}_{1}\bigr\}_{k}}{l s J}=(-1)^{s+l^{\prime}-J^{\prime}+k+1} \delta_{s s^{\prime}} \Fact{l k J}(2J^{\prime}+1) \sqrt{J^{\prime}\bigl(J^{\prime}+1\bigr)} 
 \clebsch{l}{0}{1}{0}{l^{\prime}}{0}
 \sixj{1}{1}{k}{J^{\prime}}{J}{J^{\prime}}
-\sixj{l}{s}{J}{J^{\prime}}{1}{l^{\prime}} .
-\end{multline*}
+\sixj{l}{s}{J}{J^{\prime}}{1}{l^{\prime}}. \label{eq:13:2:56}
+\end{multline}
 Let us consider the matrix elements of products of the operators \(\bigl(\delop_{\Omega}\bigr)_{1}\) and \(\widehat{\vect{J}}_{1}\). In the case of the direct product of these operators we have
 \begin{equation}
 \braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{\bigl(\delop_{\Omega}\bigr)_{1 \mu} \widehat{J}_{1 \nu}}{l s J M}=(-1)^{J+l^{\prime}+s+1} \sqrt{J(J+1)}\Fact{J}
@@ -1297,21 +1296,21 @@ Using Eq.~\eqref{eq:13:2:26}, we find
 \end{equation}
 
 In the case of the irreducible tensor product of these operators, \(\bigl\{\bigl(\nabla_{\Omega}\bigr)_{1} \otimes \widehat{J}_{1}\bigr\}_{k \kappa}\) one has
+% \begin{multline}
+% \braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{\bigl\{\bigl(\delop_{\Omega}\bigr)_{1} \otimes \widehat{\vect{J}}_{1}\bigr\}_{k \kappa}}{l s J M}=(-1)^{s+l^{\prime}-J^{\prime}+k+1} \delta_{s s^{\prime}} \sqrt{J(J+1)} \Fact{k} \\
+%  \times\Fact{J J}
+% \sixj{J}{J^{\prime}}{1}{l^{\prime}}{l}{s}
+% \sixj{1}{1}{k}{J^{\prime}}{J}{J}
+% \braOketred{ l^{\prime}}{\bigl(\nabla_{\Omega}\bigr)_{1}}{ l}
+% \clebsch{J}{M}{k}{\kappa}{J^{\prime}}{M^{\prime}}, \label{eq:13:2:61}
+% \end{multline}
 \begin{multline}
-\braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{\bigl\{\bigl(\delop_{\Omega}\bigr)_{1} \otimes \widehat{\vect{J}}_{1}\bigr\}_{k \kappa}}{l s J M}=(-1)^{s+l^{\prime}-J^{\prime}+k+1} \delta_{s s^{\prime}} \sqrt{J(J+1)} \Fact{k} \\
- \times\Fact{J J}
-\sixj{J}{J^{\prime}}{1}{l^{\prime}}{l}{s}
-\sixj{1}{1}{k}{J^{\prime}}{J}{J}
-\braOketred{ l^{\prime}}{\bigl(\nabla_{\Omega}\bigr)_{1}}{ l}
-\clebsch{J}{M}{k}{\kappa}{J^{\prime}}{M^{\prime}}, \label{eq:13:2:61}
-\end{multline}
-\begin{multline*}
 \braOketred{ l^{\prime} s^{\prime} J^{\prime}}{\bigl\{\bigl(\delop_{\Omega}\bigr)_{1} \otimes \widehat{\vect{J}}_{1}\bigr\}_{k}}{l s J}=(-1)^{s+l^{\prime}-J^{\prime}+k+1} \delta_{s s^{\prime}} \sqrt{J(J+1)} \Fact{k J^{\prime}}\Fact{J J} 
 %\\\times
 \sixj{J}{J^{\prime}}{1}{l^{\prime}}{l}{s}
 \sixj{1}{1}{k}{J^{\prime}}{J}{J}
-\braOketred{ l^{\prime}}{\bigl(\nabla_{\Omega}\bigr)_{1}}{ l} ,
-\end{multline*}
+\braOketred{ l^{\prime}}{\bigl(\nabla_{\Omega}\bigr)_{1}}{ l} , \label{eq:13:2:61}
+\end{multline}
 while for the irreducible tensor product \(\bigl\{\widehat{\vect{J}}_{1} \otimes\bigl(\delop_{\Omega}\bigr)_{1}\bigr\}_{k \kappa}\) we have
 \begin{multline}
 \braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{\bigl\{\widehat{\vect{J}}_{1} \otimes\bigl(\delop_{\Omega}\bigr)_{1}\bigr\}_{k \kappa}}{l s J M}=  (-1)^{k}
@@ -1324,35 +1323,35 @@ The commutator of \(\bigl\{\bigl(\delop_{\Omega}\bigr)_{1} \otimes \widehat{\vec
 \mathfrak{R}_{k \kappa}^{11}\bigl(\bigl(\delop_{\Omega}\bigr)_{1}, \widehat{\vect{J}}_{1}\bigr)=-\sqrt{2}\bigl(\delop_{\Omega}\bigr)_{1 \kappa} \delta_{k 1}, \label{eq:13:2:63}
 \end{equation}
 i.e.,
+% \begin{equation}
+% \braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{ \mathfrak{R}_{k \kappa}^{11}\bigl(\bigl(\delop_{\Omega}\bigr)_{1}, \widehat{J}_{1}\bigr)}{l s J M}=(-1)^{J+l^{\prime}+s} \delta_{s s^{\prime}} \delta_{k 1} \sqrt{2}\Fact{J}
+% \sixj{l}{s}{J}{J^{\prime}}{1}{l^{\prime}}
+% \braOketred{ l^{\prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l} 
+% \clebsch{J}{M}{1}{\kappa}{J^{\prime}}{M^{\prime}}, \label{eq:13:2:64}
+% \end{equation}
 \begin{equation}
-\braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{ \mathfrak{R}_{k \kappa}^{11}\bigl(\bigl(\delop_{\Omega}\bigr)_{1}, \widehat{J}_{1}\bigr)}{l s J M}=(-1)^{J+l^{\prime}+s} \delta_{s s^{\prime}} \delta_{k 1} \sqrt{2}\Fact{J}
-\sixj{l}{s}{J}{J^{\prime}}{1}{l^{\prime}}
-\braOketred{ l^{\prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l} 
-\clebsch{J}{M}{1}{\kappa}{J^{\prime}}{M^{\prime}}, \label{eq:13:2:64}
-\end{equation}
-\begin{equation*}
 \braOketred{ l^{\prime} s^{\prime} J^{\prime}}{ \mathfrak{R}_{k }^{11}\bigl(\bigl(\delop_{\Omega}\bigr)_{1}, \widehat{J}_{1}\bigr)}{l s J}=(-1)^{J+l^{\prime}+s} \delta_{s s^{\prime}} \delta_{k 1} \sqrt{2}\Fact{J J^{\prime}}
 \sixj{l}{s}{J}{J^{\prime}}{1}{l^{\prime}}
 \braOketred{ l^{\prime}}{\bigl(\delop_{\Omega}\bigr)_{1}}{ l} 
-\clebsch{J}{M}{1}{\kappa}{J^{\prime}}{M^{\prime}}. 
-\end{equation*}
+\clebsch{J}{M}{1}{\kappa}{J^{\prime}}{M^{\prime}}. \label{eq:13:2:64}
+\end{equation}
 
 Equation \eqref{eq:13:2:62} may also be represented by
+% \begin{multline}
+% \braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{\bigl\{\widehat{\vect{J}}_{1} \otimes\bigl(\delop_{\Omega}\bigr)_{1}\bigr\}_{k \kappa}}{l s J M}=(-1)^{s+l^{\prime}-J^{\prime}+k+1} \delta_{s s^{\prime}} \Fact{k l J^{\prime}} \\
+%  \times \sqrt{J^{\prime}\bigl(J^{\prime}+1\bigr)}
+% \sixj{J}{J^{\prime}}{1}{l^{\prime}}{l}{s}
+% \sixj{1}{1}{k}{J^{\prime}}{J}{J^{\prime}}
+% \braOketred{ l^{\prime}}{\bigl(\nabla_{\Omega}\bigr)_{1}}{ l}
+% \clebsch{J}{M}{k}{\kappa}{J^{\prime}}{M^{\prime}}, \label{eq:13:2:65}
+% \end{multline}
 \begin{multline}
-\braOket{ l^{\prime} s^{\prime} J^{\prime} M^{\prime}}{\bigl\{\widehat{\vect{J}}_{1} \otimes\bigl(\delop_{\Omega}\bigr)_{1}\bigr\}_{k \kappa}}{l s J M}=(-1)^{s+l^{\prime}-J^{\prime}+k+1} \delta_{s s^{\prime}} \Fact{k l J^{\prime}} \\
- \times \sqrt{J^{\prime}\bigl(J^{\prime}+1\bigr)}
-\sixj{J}{J^{\prime}}{1}{l^{\prime}}{l}{s}
-\sixj{1}{1}{k}{J^{\prime}}{J}{J^{\prime}}
-\braOketred{ l^{\prime}}{\bigl(\nabla_{\Omega}\bigr)_{1}}{ l}
-\clebsch{J}{M}{k}{\kappa}{J^{\prime}}{M^{\prime}}, \label{eq:13:2:65}
-\end{multline}
-\begin{multline*}
 \braOketred{ l^{\prime} s^{\prime} J^{\prime}}{\bigl\{\widehat{\vect{J}}_{1} \otimes\bigl(\delop_{\Omega}\bigr)_{1}\bigr\}_{k}}{l s J}=(-1)^{s+l^{\prime}-J^{\prime}+k+1} \delta_{s s^{\prime}} \Fact{k l J^{\prime} J^{\prime}} \sqrt{J^{\prime}\bigl(J^{\prime}+1\bigr)}
 % \\\times
 \sixj{J}{J^{\prime}}{1}{l^{\prime}}{l}{s}
 \sixj{1}{1}{k}{J^{\prime}}{J}{J^{\prime}}
-\braOketred{ l^{\prime}}{\bigl(\nabla_{\Omega}\bigr)_{1}}{ l} .
-\end{multline*}
+\braOketred{ l^{\prime}}{\bigl(\nabla_{\Omega}\bigr)_{1}}{ l} . \label{eq:13:2:65}
+\end{multline}
 
 \subsection{Matrix Elements of the Orbital Angular Momentum Operator \(\widehat{\vect{L}} \equiv \widehat{\vect{L}}_{1}\)}\label{sec:13.2.6}\index{matrix elements!of the orbital angular momentum operator}\index{angular momentum operator!orbital}\isym{L-hat@$\widehat{\vect{L}}$, orbital angular momentum operator}
 This operator acts only on the position variables \(\theta, \varphi\). In accordance with the Wigner-Eckart theorem, we get
@@ -1403,28 +1402,28 @@ The matrix element of the direct product \(\widehat{L}_{1 \nu} \widehat{n}_{1 \m
 \clebsch{l}{m}{1}{\mu}{l^{\prime}}{m+\mu}. \label{eq:13:2:72}
 \end{equation}
 In the case of irreducible tensor products of the operators in question one gets
-\begin{align}
-& 
-\braOket{ l^{\prime} m^{\prime}}{\bigl\{\widehat{\vect{n}}_{1} \otimes \widehat{\vect{L}}_{1}\bigr\}_{k \kappa}}{l m}=(-1)^{l^{\prime}+l+k} 
-\clebsch{l}{m}{k}{\kappa}{l^{\prime}}{m^{\prime}} \Fact{k l l}/\Fact{l^\prime}\sqrt{ l(l+1)}
-\clebsch{l}{0}{1}{0}{l^{\prime}}{0}
-\sixj{1}{1}{k}{l^{\prime}}{l}{l},  \label{eq:13:2:73}\\
-& 
-\braOket{ l^{\prime} m^{\prime}}{\bigl\{\widehat{\vect{L}}_{1} \otimes \widehat{\vect{n}}_{1}\bigr\}_{k \kappa}}{l m}=(-1)^{l^{\prime}+l+k} 
-\clebsch{l}{m}{k}{\kappa}{l^{\prime}}{m^{\prime}} \Fact{k l }\sqrt{ l^{\prime}\bigl(l^{\prime}+1\bigr)} 
-\clebsch{l}{0}{1}{0}{l^{\prime}}{0}
-\sixj{1}{1}{k}{l^{\prime}}{l}{l^{\prime}}, \label{eq:13:2:74}
-\end{align}
-\begin{equation*}
+% \begin{align}
+% & 
+% \braOket{ l^{\prime} m^{\prime}}{\bigl\{\widehat{\vect{n}}_{1} \otimes \widehat{\vect{L}}_{1}\bigr\}_{k \kappa}}{l m}=(-1)^{l^{\prime}+l+k} 
+% \clebsch{l}{m}{k}{\kappa}{l^{\prime}}{m^{\prime}} \Fact{k l l}/\Fact{l^\prime}\sqrt{ l(l+1)}
+% \clebsch{l}{0}{1}{0}{l^{\prime}}{0}
+% \sixj{1}{1}{k}{l^{\prime}}{l}{l},  \label{eq:13:2:73}\\
+% & 
+% \braOket{ l^{\prime} m^{\prime}}{\bigl\{\widehat{\vect{L}}_{1} \otimes \widehat{\vect{n}}_{1}\bigr\}_{k \kappa}}{l m}=(-1)^{l^{\prime}+l+k} 
+% \clebsch{l}{m}{k}{\kappa}{l^{\prime}}{m^{\prime}} \Fact{k l }\sqrt{ l^{\prime}\bigl(l^{\prime}+1\bigr)} 
+% \clebsch{l}{0}{1}{0}{l^{\prime}}{0}
+% \sixj{1}{1}{k}{l^{\prime}}{l}{l^{\prime}}, \label{eq:13:2:74}
+% \end{align}
+\begin{equation}
 \braOketred{ l^{\prime}}{\bigl\{\widehat{\vect{n}}_{1} \otimes \widehat{\vect{L}}_{1}\bigr\}_{k}}{ l}=(-1)^{l^{\prime}+l+k} \Fact{k l l}\sqrt{ l(l+1)}
 \clebsch{l}{0}{1}{0}{l^{\prime}}{0}
-\sixj{1}{1}{k}{l^{\prime}}{l}{l},
-\end{equation*}
-\begin{equation*}
+\sixj{1}{1}{k}{l^{\prime}}{l}{l}, \label{eq:13:2:73}
+\end{equation}
+\begin{equation}
 \braOketred{ l^{\prime}}{\bigl\{\widehat{\vect{L}}_{1} \otimes \widehat{\vect{n}}_{1}\bigr\}_{k}}{ l}=(-1)^{l^{\prime}+l+k} \Fact{k l l^{\prime}}\sqrt{ l^{\prime}\bigl(l^{\prime}+1\bigr)}
 \clebsch{l}{0}{1}{0}{l^{\prime}}{0}
-\sixj{1}{1}{k}{l^{\prime}}{l}{l^{\prime}} .
-\end{equation*}
+\sixj{1}{1}{k}{l^{\prime}}{l}{l^{\prime}} , \label{eq:13:2:74}
+\end{equation}
 Both equations are related by the expression
 \begin{equation}
 \braOket{ l^{\prime} m^{\prime}}{\bigl\{\widehat{\vect{n}}_{1} \otimes \widehat{\vect{L}}_{1}\bigr\}_{k \kappa}}{l m}=(-1)^{k}
@@ -1432,16 +1431,16 @@ Both equations are related by the expression
 \braOket{ l^{\prime} m^{\prime}}{ \mathfrak{R}_{k \kappa}^{11}\bigl(\widehat{\vect{n}}_{1}, \widehat{\vect{L}}_{1}\bigr)}{l m}, \label{eq:13:2:75}
 \end{equation}
 where
-\begin{align}
-\mathfrak{R}_{k \kappa}^{11}\bigl(\widehat{\vect{n}}_{1}, \widehat{\vect{L}}_{1}\bigr) & =-\sqrt{\frac{8 \pi}{3}} Y_{1 \kappa} \delta_{k 1},  \label{eq:13:2:76}\\
-\braOket{ l^{\prime} m^{\prime}}{ \mathfrak{R}_{k \kappa}^{11}\bigl(\widehat{\vect{n}}_{1}, \widehat{\vect{L}}_{1}\bigr)}{l m} & =-\frac{\Fact{l}}{\Fact{l^{\prime}}}
-\clebsch{l}{0}{1}{0}{l^{\prime}}{0} 
-\clebsch{l}{m}{1}{\kappa}{l^{\prime}}{m^{\prime}}, \label{eq:13:2:77}
-\end{align}
-\begin{equation*}
+% \begin{align}
+% \mathfrak{R}_{k \kappa}^{11}\bigl(\widehat{\vect{n}}_{1}, \widehat{\vect{L}}_{1}\bigr) & =-\sqrt{\frac{8 \pi}{3}} Y_{1 \kappa} \delta_{k 1},  \label{eq:13:2:76}\\
+% \braOket{ l^{\prime} m^{\prime}}{ \mathfrak{R}_{k \kappa}^{11}\bigl(\widehat{\vect{n}}_{1}, \widehat{\vect{L}}_{1}\bigr)}{l m} & =-\frac{\Fact{l}}{\Fact{l^{\prime}}}
+% \clebsch{l}{0}{1}{0}{l^{\prime}}{0} 
+% \clebsch{l}{m}{1}{\kappa}{l^{\prime}}{m^{\prime}}, \label{eq:13:2:77}
+% \end{align}
+\begin{equation}
 \braOketred{ l^{\prime}}{ \mathfrak{R}_{k}^{11}\bigl(\widehat{\vect{n}}_{1}, \widehat{\vect{L}}_{1}\bigr)}{l}=-\Fact{l}
-\clebsch{l}{0}{1}{0}{l^{\prime}}{0} \delta_{k 1}.
-\end{equation*}
+\clebsch{l}{0}{1}{0}{l^{\prime}}{0} \delta_{k 1}. \label{eq:13:2:77}
+\end{equation}
 
 
 Let us now consider matrix elements of products of the operators \(\bigl(\delop_{\Omega}\bigr)_{1}\) and \(\widehat{\vect{L}}_{1}\). The matrix elements of the direct product of these operators are

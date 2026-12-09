@@ -31,13 +31,13 @@ $
   \draw[dl](NR)--($(NR)+(320:0.8)$)node[at end,right]{$d\delta$};
   % upper-left 6j-triangle (apex-up): q left, r right, p base; inner b,a,x
   \begin{scope}[shift={(-1.8,-0.7)}]
-    \dsixjtri{q}{r}{p}{b}{a}{x}
     \draw[dlu](0,0)--($(0,0)+(330:1)$); % x spoke (sBR) bold
+    \dsixjtri{q}{r}{p}{b}{a}{x}
   \end{scope}
   % upper-right 6j-triangle
   \begin{scope}[shift={(1.8,-0.7)}]
-    \dsixjtri{r}{s}{t}{c}{y}{d}
     \draw[dlu](0,0)--($(0,0)+(210:1)$); % y spoke (sBL) bold
+    \dsixjtri{r}{s}{t}{c}{y}{d}
   \end{scope}
   % lower (apex-down) 6j-triangle: p left, t right; inner x,y,e ; leg ee down
   \coordinate(bc)at(0,-1.75);
@@ -45,9 +45,9 @@ $
   \draw[dl](bL)--(bT)node[midway,below left,inner sep=1pt]{$p$};
   \draw[dl](bT)--(bR)node[midway,below right,inner sep=1pt]{$t$};
   \draw[dl](bL)--(bR)node[midway,above,inner sep=1pt]{$r$};
-  \draw[dlu](bc)--(bL)node[pos=0.5,below,inner sep=1pt]{$x$};
-  \draw[dlu](bc)--(bR)node[pos=0.5,below,inner sep=1pt]{$y$};
-  \draw[dl](bc)--(bT)node[pos=0.5,right,inner sep=1pt]{$e$};
+  \draw[dlu](bc)--(bL)node[pos=0.5,fill=white,inner sep=1pt]{$x$};
+  \draw[dlu](bc)--(bR)node[pos=0.5,fill=white,inner sep=1pt]{$y$};
+  \draw[dl](bc)--(bT)node[pos=0.5,fill=white,inner sep=1pt]{$e$};
 \end{tikzpicture}
 $
 \end{document}
