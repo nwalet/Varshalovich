@@ -3,7 +3,7 @@
 \RequirePackage{newlist}
 \RequirePackage{tikz}
 \RequirePackage{splitletter}
-\usetikzlibrary{arrows.meta,decorations.markings,positioning,calc,decorations.pathreplacing,math,shapes.geometric,bending}
+\usetikzlibrary{arrows.meta,decorations.markings,positioning,calc,math,shapes.geometric,bending}
 
 %\plusmark/\minusmark: the "+"/"-" node-sign markers, drawn as short thin
 %lines (a cross / a dash) rather than typeset as math-mode "$+$"/"$-$"
@@ -23,7 +23,6 @@
 %node whose sign fixes the cyclic order of the lines meeting there; a
 %small open circle is a Kronecker-delta-style contraction node.
 \tikzset{
-  %every node/.style={fill=yellow},
   %arrows: open
   %ket jm-line: single arrowhead
   jmketarrow/.style={Bar[]-{Stealth[length=2.2mm]}, thick},
@@ -43,12 +42,10 @@
   rline/.style={double,double distance=1.5pt, thick, densely dashed},
   %lines: connected to nodes
   jmline/.style={-{Stealth[length=2.2mm]}, thick},
-  %jmlinem/bjmlinem take an optional fractional position (default 0.5, i.e.
-  %centred, unchanged from before): jmlinem=<pos> puts the single arrowhead
-  %at <pos> along the line; bjmlinem=<pos> keeps its two arrowheads at the
-  %same offsets from <pos> that they always had from 0.5. Used bare
-  %(no "=value") everywhere else in this file, they behave exactly as
-  %before -- pgfkeys substitutes the /.default value in that case.
+  %jmlinem/jmlinemu/omlinem take an optional fractional position (default
+  %0.5, i.e. centred): jmlinem=<pos> puts the single arrowhead at <pos>
+  %along the line; used bare (no "=value") pgfkeys substitutes the
+  %/.default value.
   %Unlike the ...arrow styles above (where the tip is meant to land exactly
   %on an endpoint/node), a "mark=at position P with {\arrow{...}}" normally
   %puts the arrow *tip* at P, not the arrowhead's centre -- wrong for these
@@ -60,26 +57,18 @@
   jmlinem/.default=0.5,
   %summed-over-J "thick line": drawn ULTRA thick so it reads clearly (the
   %scans show it merely "thick", easily confused with an ordinary j-line).
-  %jmlineu = plain, jmlinemu = mid-arrowhead variant (like jmlinem).
-  jmlineu/.style={-{Stealth[length=2.2mm]}, ultra thick},
+  %jmlinemu = mid-arrowhead variant (like jmlinem).
   jmlinemu/.style={postaction={decorate,decoration={markings,mark=at position #1 with {\pgftransformxshift{1.1mm}\arrow{Stealth[length=2.2mm]}}}},ultra thick},
   jmlinemu/.default=0.5,
-  bjmlinem/.style={postaction={decorate,decoration={markings,
-    mark=at position {#1-0.05} with {\pgftransformxshift{1.1mm}\arrow{Stealth[length=2.2mm]},thick},
-    mark=at position {#1+0.1} with {\pgftransformxshift{1.1mm}\arrow{Stealth[length=2.2mm]}}}}},
-  bjmlinem/.default=0.5,
   omline/.style={dashed,thick},
   omlinem/.style={postaction={decorate,decoration={markings,mark=at position #1 with {\pgftransformxshift{1.1mm}\arrow{Stealth[length=2.2mm]}}}},dashed,thick},
   omlinem/.default=0.5,
   %other styles: nodes, boxes, etc.
-  plusnode/.style={circle, fill=black, inner sep=1pt, label={above:\plusmark}},
   minusnode/.style={circle, fill=black, inner sep=1pt, label={below:\minusmark}},
   dotnode/.style={circle, fill=black, inner sep=1pt},
   deltanode/.style={circle, draw, fill=white, inner sep=1.2pt},
   opbox/.style={draw, minimum width=8mm, minimum height=8mm, inner sep=2pt},
-  opboxh/.style={draw,shape=rectangle, minimum width=8mm, minimum height=20mm, inner sep=2pt},
   opboxw/.style={draw,shape=rectangle, minimum width=20mm, minimum height=8mm, inner sep=2pt},
-  tinytri/.style={regular polygon, regular polygon sides=3, minimum size=0.02,inner sep=1pt, fill=white, draw},
   smalltri/.style={regular polygon, regular polygon sides=3, minimum size=0.04,inner sep=1pt, fill=white, draw}
   }
 
@@ -94,14 +83,9 @@
 %the right; flip the sign per call to control which side of the line the
 %label lands on.
 %The [style] slot is spliced straight into \draw[...], so it also doubles
-%as the way to move the *arrowhead*, independently of the label: jmlinem
-%and bjmlinem both default to a centred arrowhead (position 0.5, exactly
-%as before) but now take an optional fractional position, e.g.
+%as the way to move the *arrowhead*, independently of the label:
 %\normedge[jmlinem=0.3]{...} puts the arrowhead at 0.3 instead of the
-%middle; \normedge[bjmlinem=0.3]{...} likewise shifts bjmlinem's pair of
-%arrowheads, keeping their usual spacing around the new centre. Both keys
-%still work exactly as before when used bare (no "=value"), everywhere
-%else they're used in this file.
+%middle.
 \newcommand{\normedge}[6][jmlinem]{%
 \draw[#1] let \p1=(#2), \p2=(#3), \n1={atan2(\y2-\y1,\x2-\x1)} in
   (\p1) -- (\p2) node[pos=#4,shift={(\n1+90:#5)}] {#6};
@@ -116,16 +100,16 @@
 \newcommand{\wrapdiag}[2][baseline=0pt,inner sep=0.12em,font=\scriptsize]{%
   \begin{tikzpicture}[#1]#2\end{tikzpicture}}
 
-%\threejs[dirs]{a}{b}{c}{top sign}{bottom sign}: the closed "circle with a
+%\threejsd[dirs]{a}{b}{c}{top sign}{bottom sign}: the closed "circle with a
 %vertical diameter" 3jm-invariant diagram {abc}: left arc a, diameter b,
 %right arc c, joining a top node and a bottom node whose signs are the
 %last two arguments (+/-). The optional [dirs] argument is three letters,
 %one per line in the order a,b,c: "d" draws that line from the top node
 %down to the bottom node (the default, [ddd], matching the basis diagram
 %of Tables 11.2/11.6), "u" draws it upwards instead. Table 11.6's
-%line-direction-reversal identities use e.g. \threejs[uuu]{...} (all
-%lines reversed) and \threejs[udd]{...} (only a reversed).
-%\newcommand{\threejs}[6][ddd]{\wrapdiag[baseline=0pt, inner sep=0.2em,font=\scriptsize]{\threejsd{#1}{#2}{#3}{#4}{#5}{#6}}}
+%line-direction-reversal identities use e.g. \threejsd[uuu]{...} (all
+%lines reversed) and \threejsd[udd]{...} (only a reversed). Draw-body
+%only: the caller supplies the tikzpicture.
 \newcommand{\threejsd}[6][ddd]{%
   \coordinate (T) at (0,0.5);
   \coordinate (B) at (0,-0.5);
@@ -141,14 +125,14 @@
 }
 \def\threejs@split#1#2#3\relax{\def\threejs@da{#1}\def\threejs@db{#2}\def\threejs@dc{#3}}
 
-%\threejdiagramdraw{a,ma,b,mb,c,mc,sign}: a single node with three jm-lines radiating
-%out (top-left a, top-right c, bottom b), labelled with the node sign
+%\threejdiag{a,ma,b,mb,c,mc,sign} (draw-body \threejdiagdraw): a single node
+%with three jm-lines radiating out (top-left a, top-right c, bottom b),
+%labelled with the node sign
 \newlistcommand{\threejdiagdraw}
   {
     \begin{scope}
   \foreach \i in {0,...,2}{\coordinate (n\i) at (30+120*\i:0.8);}%
 \coordinate (M) at (0,0);
-% 90=360 - angle[2]
 \node[dotnode,label={90:\vmk@sign{\argx{7}}}] at (M) {};
  \foreach \i in {0,...,2}{\draw[jmarrow] (M) -- (n\i) node[label={30+120*\i:$\argx{2*\i+1}$$\argx{2*\i+2}$}]{};}
     \end{scope}
@@ -217,11 +201,10 @@ opnf/.pic={
 \newcommand{\sixjdiagramd}[1]{%
 {\wrapdiag[baseline=0pt, inner sep=0.1em,font=\scriptsize]{\sixjdiagramddraw{#1}}}
 }
-%\sixjdsq{A,B,C,a,b,c,centersign}: square representation of the 6j-symbol
-%diagram with a center node (sign centersign) connected to each corner by
-%a,b,c, and the outer edges labelled A,B,C. Comma-separated calling
-%convention, like \twIdiaga. (centersign/#7 is accepted but unused, same as
-%before -- this diagram doesn't actually draw a center node/edges.)
+%\sixjdsq{A,B,C,a,b,c}: square representation of the 6j-symbol diagram:
+%nodes T(+), L(-), R(-), B(+); edges T-L A, T-B B (diagonal), T-R C,
+%B-R a, R-L b (diagonal), L-B c. No centre node. Comma-separated calling
+%convention, like \twIdiaga; a 7th item, if given, is ignored.
 \newlistcommand{\sixjdsqdraw}{%
 {\coordinate (T) at ($0.7*(0,1)$);
 \coordinate (L) at ($0.7*(-1,0)$);
@@ -244,19 +227,11 @@ opnf/.pic={
 }
 
 
-%Character-splitting helpers for the sign/direction string arguments of
-%\sixjdgen and \ninejdgen below: each takes a fixed-length string of
-%single characters (already fully expanded via \edef) delimited by \relax
-%and stores the characters in one macro each. Comparisons against these
-%use \if (character-code comparison), not \ifx, so the catcode-12
-%characters produced by \edef compare equal to normal input characters.
-\def\vmk@splitninesigns#1#2#3#4#5#6\relax{\def\vmk@nsA{#1}\def\vmk@nsB{#2}\def\vmk@nsC{#3}\def\vmk@nsD{#4}\def\vmk@nsE{#5}\def\vmk@nsF{#6}}
-\def\vmk@splitnine#1#2#3#4#5#6#7#8#9\relax{\def\vmk@nA{#1}\def\vmk@nB{#2}\def\vmk@nC{#3}\def\vmk@nD{#4}\def\vmk@nE{#5}\def\vmk@nF{#6}\def\vmk@nG{#7}\def\vmk@nH{#8}\def\vmk@nI{#9}}
-%\vmk@sign{<char macro>}: renders + as \plusmark, anything else as \minusmark
+%\vmk@sign{<char or char macro>}: renders + as \plusmark, anything else as
+%\minusmark. \vmksign is the same, under a name without @ so it can also be
+%used from the figure files.
 \def\vmk@sign#1{\if+#1\plusmark\else\minusmark\fi}
-% -- helpers (no @ so they work in this standalone document) --
-% sign glyph for a '+'/'-' character
-\def\vmksign#1{\if+#1\plusmark\else\minusmark\fi}
+\let\vmksign\vmk@sign
 % \esplit{<target cs>}{<expandable text>}: expand the text, then split it
 % into a comma list with \makeclist.  Needed because \makeclist tokenises
 % its argument literally, so \argx{n} has to be expanded first.
@@ -265,12 +240,13 @@ opnf/.pic={
   \expandafter\makeclist\expandafter[\expandafter#1\expandafter]\expandafter{\sl@e}}
 % \ifdir{<k>}{<forward>}{<reverse>}: run <forward> if direction char k is 'd'
 \newcommand{\ifdir}[3]{\if\csname dir#1\endcsname d#2\else#3\fi}
-%\sixjdgen{l,r,b,ll,lr,v,SIGNS,DIRS}: fully general form of the Table 11.6
-%"upward triangle with center node" 6j diagram. Items 1-6 are the edge
+%\sixjdgenu{l,r,b,ll,lr,v,SIGNS,DIRS}: fully general form of the Table 11.6
+%"upward triangle with center node" 6j diagram (draw-body only: the caller
+%supplies the tikzpicture). Items 1-6 are the edge
 %labels by slot: 1 = left side (T-L), 2 = right side (T-R), 3 = bottom
 %(L-R), 4 = lower-left spoke (L-M), 5 = lower-right spoke (M-R), 6 =
 %vertical spoke (M-T); the basis diagram of {a b c; A B C} is
-%\sixjdgen{B,A,C,a,b,c,++++,dddddd}, i.e. the outer edges (slots 1-3)
+%\sixjdgenu{B,A,C,a,b,c,++++,dddddd}, i.e. the outer edges (slots 1-3)
 %first, then the centre spokes (slots 4-6). Item 7 = four sign characters
 %for the T,L,R,M nodes.
 %Item 8 = six direction characters (slot order as items 1-6): "d" is the
@@ -283,7 +259,7 @@ opnf/.pic={
 {
    \foreach \i in {0,...,2}{\coordinate (n\i) at (90+120*\i:0.8);}%
 \coordinate (n3) at (0,0);
-  % split the sign string (arg 10) and direction string (arg 11)
+  % split the sign string (item 7) and direction string (item 8)
   \esplit{\signlst}{\argx{7}}%
   \esplit{\direcs}{\argx{8}}%
     \foreach \s [count=\i from 0] in \signlst {%
@@ -293,7 +269,7 @@ opnf/.pic={
     \node[dotnode,label={90+120*\i:\vmksign{\s}}] at (n\i) {};
     \fi
   }%
-   % stash each direction character in \dir0..\dir8 for per-slot testing.
+  % stash each direction character in \dir0..\dir5 for per-slot testing.
   % \global because \foreach runs its body in a group.
   \foreach \d [count=\k from 0] in \direcs {%
     \global\expandafter\let\csname dir\k\endcsname\d}%
@@ -323,8 +299,6 @@ opnf/.pic={
 % "d" = the book's standard direction as specified above
 % "r" = reversed in place. 
 % The basis is \ninejdgen{a_1,a_2,a_3,b_1,b_2,b_3,c_1,c_2,c_3,+-+-+-,ddddddddd}.
-%(\ninejd, kept unchanged, draws the differently-labelled Table 11.2
-% hexagon of {a1 b1 c1; a2 b2 c2; a3 b3 c3}.) Needs reconciling
 \newcommand{\ninejdgen}[1]
 {\wrapdiag[baseline=0pt, inner sep=0.1em,font=\scriptsize]{\ninejdgend{#1}}}
 
@@ -501,29 +475,16 @@ opnf/.pic={
   \fi
 \fi
 }
-%\jzotri{leftlab}{rightlab}{botsign}: a small "downward triangle" open
-%diagram -- two top nodes (both +) joined by an unlabelled top edge, each
-%running down to a bottom apex node (sign botsign) via edges leftlab
-%(left) and rightlab (right). The recurring reduced form paired with a
-%detached a-alpha--b-beta line in Table 11.7's jm rows.
-% \newcommand{\jzotri}[3]{%
-% \begin{tikzpicture}[baseline=0pt,inner sep=0.2em,font=\scriptsize]
-% \coordinate (L) at (-0.7,0.5);
-% \coordinate (R) at (0.7,0.5);
-% \coordinate (B) at (0,-0.6);
-% \node[dotnode,label={180:\plusmark}] at (L) {};
-% \node[dotnode,label={0:\plusmark}] at (R) {};
-% \node[dotnode,label={-90:\vmk@sign{#3}}] at (B) {};
-% \draw[jmlinem] (L) -- (R);
-% \draw[jmlinem] (L) -- (B) node[midway,left]{$#1$};
-% \draw[jmlinem] (R) -- (B) node[midway,right]{$#2$};
-% \end{tikzpicture}%
-% }
 %\jzld{extdir}{intdir}{leftlab}{rightlab}{botsign}: the reduced form used on the
 %right of Table 11.7's jm rows -- a detached horizontal a-alpha--b-beta
-%line (
-%extdir 'o' = arrows out to the labels, 'i' = arrows in drawn above
-%a closed \jzotri{leftlab}{rightlab}{botsign} normalization triangle.
+%line drawn above a closed normalization triangle (two top nodes, both +,
+%joined by an unlabelled edge, running down to a bottom node of sign
+%botsign via edges leftlab and rightlab).
+%extdir: 'o' = arrows out to the labels, 'i' = arrows in.
+%intdir: 'n' = two separate half-lines meeting at the centre (no metric
+%tensor); otherwise a metric-tensor line: 'l'/'r' add a centre segment
+%with a mid-arrow pointing left/right, anything else draws no centre
+%segment.
 \newcommand{\jzld}[5]{\wrapdiag[baseline=0pt,inner sep=0.15em,font=\scriptsize]{\jzldd{#1}{#2}{#3}{#4}{#5}}}
 \newcommand{\jzldd}[5]{%
 \pgfmathsetmacro{\Len}{0.8}
@@ -625,11 +586,11 @@ opnf/.pic={
 \draw[jmlinem](L)--(B)node[midway,left,inner sep=0.4em]{$#1$};
 \fi
 }
-%\njdiam{tl}{tr}{bl}{br}{cdiam}: closed diamond, edges tl,tr (upper) and
-%bl,br (lower); nodes T-,L+,R+,B-. If cdiam is nonempty a vertical
-%diameter labelled cdiam is added (the {a a' 0; b b' c} case).
-\newcommand{\njdiam}[6]{% nly used in fig11_3_110/114: 
-%\begin{tikzpicture}[baseline=0pt,inner sep=0.12em,font=\scriptsize]
+%\njdiam{tl}{tr}{bl}{br}{vdiam}{hdiam}: closed diamond, edges tl,tr (upper)
+%and bl,br (lower); nodes T-,L+,R+,B-. If vdiam is nonempty a vertical
+%diameter labelled vdiam is added (the {a a' 0; b b' c} case); likewise
+%hdiam adds a horizontal one. Draw-body only (used in fig11_3_110/114).
+\newcommand{\njdiam}[6]{%
 \coordinate(T)at(90:0.65);\coordinate(Le)at(180:0.65);\coordinate(Re)at(0:0.65);\coordinate(Bo)at(-90:0.65);
 \node[dotnode,label={90:\minusmark}]at(T){};\node[dotnode,label={180:\plusmark}]at(Le){};\node[dotnode,label={0:\plusmark}]at(Re){};\node[dotnode,label={-90:\minusmark}]at(Bo){};
 \draw[jmlinem](T)--(Le)node[midway,above left]{$#1$};
@@ -638,7 +599,7 @@ opnf/.pic={
 \draw[jmlinem](Bo)--(Re)node[midway,below right]{$#4$};
 \def\njdc{#5}\ifx\njdc\empty\else\draw[jmlinem](T)--(Bo)node[midway,right]{$#5$};\fi
 \def\njdd{#6}\ifx\njdd\empty\else\draw[jmlinem](Le)--(Re)node[midway,right]{$#6$};\fi
-}%\end{tikzpicture}}
+}
 %\njvtri{top}{bot} / \njvtrir{top}{bot}: small triangles (apex right / left)
 %used as the outer factors of the reduced products; all nodes +.
 % \njvtri@body{r|l}{top}{bot}: small vertex-triangle, apex right (r) or left (l);
@@ -674,12 +635,11 @@ opnf/.pic={
 \draw[jmlinem](bl)--(tl)node[pos=0.5,left]{$#2$};
 \draw[jmlinem](br)--(tr)node[pos=0.5,right]{$#4$};
 \draw[jmlinem](bl)--(br)node[pos=0.5,below]{$#3$};
-%\draw[jmlinem](tl)--(br)node[pos=0.32,above right]{$#5$};
 \normedge[jmlinem=0.65]{br}{tl}{0.65}{0.15}{$#5$}
 \normedge[jmlinem=0.35]{tr}{bl}{0.35}{0.15}{$#6$}
 }
 \newcommand{\njsqx}[6]{\wrapdiag[baseline=0pt,inner sep=0.12em,font=\scriptsize]{\njsqxd{#1}{#2}{#3}{#4}{#5}{#6}}}
-%\njhexx{a}{b}{c}{f}{e}{d}{bp}{ep}: hexagon with two crossing diagonals
+%\njhexxd{a}{b}{c}{f}{e}{d}{bp}{ep} (draw-body only): hexagon with two crossing diagonals
 %(c,f) -- the closed {a b c; e 0 e'; f b' d} diagram (the third, 0-valued
 %diameter omitted). Perimeter: T-UR a, UL-T b, UR-LR e, LR-B ep, B-LL d,
 %LL-UL bp; diagonals UL-LR c, LL-UR f.
@@ -697,9 +657,6 @@ opnf/.pic={
 \normedge[jmlinem=0.75]{h0}{h3}{0.25}{0.11}{$#4$} %f
 }
 
-
-\newcommand{\njhexx}[8]{\wrapdiag[baseline=0pt,inner sep=0.2em,font=\scriptsize]{\njhexxd{#1}{#2}{#3}{#4}{#5}{#6}{#7}{#8}}}
-
 %---- Table 11.8 helpers (Zero Rotation, R=1 / R^{-1}R=1 cases) ----
 %A "bra line": double arrowhead near the start + single at the end.
 \tikzset{vmkbra/.style={postaction={decorate,decoration={markings,
@@ -709,7 +666,7 @@ vmket/.style={postaction={decorate,decoration={markings,
 %\rstubline{type}{left}{right}{sign}: bra-line left--node(sign)--right with a
 %vertical double-dashed "$R=1$" stub down to a delta node. type 'o'=dashed
 %Omega-line, else solid j-line.
-\newcommand{\rstubline}[4]{% only used in fig_11_8_1/2 REVIEW FOR SIMPLIFICATION
+\newcommand{\rstubline}[4]{% only used in fig11_8_1/2
 \begin{tikzpicture}[baseline=0pt,inner sep=0.2em,font=\scriptsize]
 \if o#1
   \tikzset{vmkln/.style={thick,dashed}}
@@ -720,7 +677,6 @@ vmket/.style={postaction={decorate,decoration={markings,
 \draw[vmkln,vmket] (0.05,0)  -- (0.8,0) node[above left]{$#3$};
 \node[label={90:\vmk@sign{#4}}]at(0,0){};
 \draw[rline] (0,0) -- (0,-0.75);
-%\node[deltanode] at (0,-0.75){};
 \node[below,inner sep=1pt] at (0,-0.86){$R{=}1$};
 \end{tikzpicture}}
 %\rredline{type}{left}{right}: the reduced plain bra-line.
@@ -747,7 +703,7 @@ vmket/.style={postaction={decorate,decoration={markings,
 \draw[vmkln,vmket] (0.45,0) -- (1.2,0) node[above left]{$#4$};
 \node[label={90:\vmk@sign{#5}}]at(-0.4,0){};
 \node[label={90:\vmk@sign{#5}}]at(0.4,0){};
-\coordinate (D) at (0,-0.6);%\node[deltanode] at (D){};
+\coordinate (D) at (0,-0.6);
 \draw[rline] (-0.4,0) -- (D);\draw[rline] (D) -- (0.4,0);
 \draw[rline] (D) -- (0,-1);
 \node[inner sep=1pt] at (-0.52,-0.4){$R^{-1}$};
@@ -766,7 +722,6 @@ vmket/.style={postaction={decorate,decoration={markings,
 \draw[vmkln,vmket] (0.45,0) -- (1.2,0) node[above left]{$#4$};
 \node[label={90:\vmk@sign{#5}}]at(-0.4,0){};
 \node[label={90:\vmk@sign{#6}}]at(0.4,0){};
-\coordinate (D) at (0,-0.6);%\node[deltanode] at (D){};
 \draw[rline] (-0.4,0) arc(180:360:0.4cm) node[midway,below]{$R$};
 }
 \newcommand{\rarcloop}[6]{\wrapdiag[baseline=0pt,inner sep=0.13em,font=\scriptsize]{\rarcloopd{#1}{#2}{#3}{#4}{#5}{#6}}}
@@ -806,7 +761,6 @@ vmket/.style={postaction={decorate,decoration={markings,
 %tikzpicture; creates node (B) = the box.
 \newcommand{\loopbox}[3][jmlinem]{%
 \node[draw,minimum width=0.85cm,minimum height=0.85cm](B){\normalsize$#2$};
-%\draw[#1](B.east)to[in=150,out=30,looseness=4] node[midway,above]{$#3$} (B.west);
 \draw[rounded corners=4pt,#1](B.east) -| ($(B.north east)+(0.2,0)$) |- ($(B.north)+(0,0.3)$) -|  ($(B.north west)-(0.2,0)$) |- (B.west);
 \node[above] at ($(B.north)+(0,0.3)$) {$#3$} ;
 }
@@ -839,70 +793,12 @@ vmket/.style={postaction={decorate,decoration={markings,
   \node at(#1){$#3$};
   \node[dotnode,label={90:\plusmark}]at($(#1)+(0,#2)$){};}
 
-%\redlhs{box}{a}{b}{c}{d}: coupled-operator box with four legs a,b (->left
-%white triangle ->J) and c,d (->right white triangle ->J'), plus a straight
-%middle k, all meeting at a + apex. (Two-subsystem reduced-m.e. LHS.)
-% \newcommand{\redlhs}[5]{% not used anywhere
-% \begin{tikzpicture}[baseline=-6pt,inner sep=2pt,font=\scriptsize]
-%   \node[draw,minimum width=2.2cm,minimum height=0.85cm](B){\normalsize$#1$};
-%   \coordinate(TL)at([xshift=-8mm,yshift=8mm]B.north);
-%   \coordinate(TR)at([xshift=8mm,yshift=8mm]B.north);
-%   \node[dotnode,label={90:\plusmark}](ap)at([yshift=18mm]B.north){};
-%   \draw[jmlinem]([xshift=-13mm]B.north)--(TL)node[pos=0.4,left]{$#2$};
-%   \draw[jmlinem]([xshift=-5mm]B.north)--(TL)node[pos=0.4,right]{$#3$};
-%   \draw[jmlinem]([xshift=5mm]B.north)--(TR)node[pos=0.4,left]{$#4$};
-%   \draw[jmlinem]([xshift=13mm]B.north)--(TR)node[pos=0.4,right]{$#5$};
-%   \draw[jmlinem](TL)--(ap)node[midway,left]{$J$};
-%   \draw[jmlinem](B.north)--(ap)node[pos=0.45,right]{$k$};
-%   \draw[jmlinem](TR)--(ap)node[midway,right]{$J'$};
-%   \wtri at(TL){};\node at([xshift=2mm]TL){\plusmark};
-%   \wtri at(TR){};\node at([xshift=2mm]TR){\plusmark};
-% \end{tikzpicture}}
-
-%\redrhs{box}{ra}{rb}{ia}{ib}{sa}{sb}: RHS vertical stack of a reduced m.e.
-%- inverted 6j triangle (top edge k; inner spokes ia,ib; vertical sb) with
-%  the free ranks J,J' closed into flanking \ploop circles;
-%- a triangle-roof box (reduced m.e.) with roof ra,k,rb;
-%- a spectator j-loop sa(o)sb below the box.
-% \newcommand{\redrhs}[7]{%
-% \begin{tikzpicture}[baseline=-30pt,inner sep=2pt,font=\scriptsize]
-%   \node[draw,minimum width=1.5cm,minimum height=0.8cm](M){\normalsize$#1$};
-%   \coordinate(ap)at($(M.north)+(0,0.75)$);
-%   \node[dotnode,label={0:\plusmark}]at(ap){};
-%   \draw[jmlinem](M.north west)--(ap)node[midway,left]{$#2$};
-%   \draw[jmlinem](M.north)--(ap)node[pos=0.35,right]{$k$};
-%   \draw[jmlinem](M.north east)--(ap)node[midway,right]{$#3$};
-%   \coordinate(BA)at($(ap)+(0,0.4)$);
-%   \draw[jmlinem](ap)--(BA);
-%   \coordinate(TL)at($(BA)+(-0.85,1.2)$);\coordinate(TR)at($(BA)+(0.85,1.2)$);
-%   \coordinate(Cc)at($(BA)+(0,0.72)$);
-%   \draw[jmlinem](TL)--(TR)node[midway,above]{$k$};
-%   \draw[jmlinem](TL)--(BA)node[pos=0.5,left]{$#4$};
-%   \draw[jmlinem](TR)--(BA)node[pos=0.5,right]{$#5$};
-%   \draw[jmlinem](Cc)--(TL);\draw[jmlinem](Cc)--(TR);
-%   \draw[jmlinem](Cc)--(BA)node[pos=0.45,right]{$#6$};
-%   \node[dotnode,label={-90:\minusmark}]at(BA){};
-%   \node[dotnode,label={90:\minusmark}]at(TL){};\node[dotnode,label={90:\plusmark}]at(TR){};
-%   \draw[jmlinem](TL)--($(TL)+(-0.32,0)$);\draw[jmlinem](TR)--($(TR)+(0.32,0)$);
-%   \ploop{$(TL)+(-0.55,0)$}{0.22}{J}
-%   \ploop{$(TR)+(0.55,0)$}{0.22}{J'}
-%   \coordinate(sl)at($(M.south)+(0,-0.55)$);
-%   \draw[jmlinem](M.south)--($(sl)+(0,0.26)$);
-%   \draw[thick,decoration={markings,mark=at position 0.6 with {\arrow{Stealth[length=1.6mm]}}},postaction={decorate}](sl)circle(0.26);
-%   \node at($(sl)+(-0.42,0)$){$#6$};\node at($(sl)+(0.42,0)$){$#7$};
-%   \node[dotnode,label={90:\plusmark}]at($(sl)+(0,0.26)$){};
-%   \node[dotnode,label={-90:\plusmark}]at($(sl)+(0,-0.26)$){};
-% \end{tikzpicture}}
-
 %%%%% CHAPTER 12 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
-
-% ===== Chapter 12 recoupling-sum diagrams (lines only: thick / ultra-thick,
+% =====Chapter 12 recoupling-sum diagrams (lines only: thick / ultra-thick,
 % no arrows, no dots). See memory chap12-diagram-conventions. =====
 \tikzset{
   dl/.style={thick},              % j-line: thick, no arrow
   dlu/.style={ultra thick},       % j-summed line: ultra-thick
-  ddot/.style={inner sep=0pt},    % invisible named point
   wb/.style={fill=white,inner sep=1.5pt}
 }
 % \dtheta[midstyle]{top}{mid}{bot} -- closed 2-arc theta + middle line at the origin
@@ -918,10 +814,13 @@ vmket/.style={postaction={decorate,decoration={markings,
 \newcommand{\dlens}[4]{%
   \draw[dl](#1)to[bend left=90] node[midway,above,inner sep=1pt]{$#3$}(#2);
   \draw[dl](#1)to[bend right=90]node[midway,above,inner sep=1pt]{$#4$}(#2);}
-% \dsixjr[vdstyle]{l}{t}{b}{mt}{mb}{mr} -- 6j triangle, right. Style for horzontal
-% \dsixj@body{r|l}{style}{eTB}{eTV}{eBV}{sT}{sB}{sV} -- 6j triangle-with-centre,
-% apex to the right (r) or left (l); shared body of \dsixjr/\dsixjl.  Lines are
-% undirected (dl=thick), so drawing sense is irrelevant; the two are exact mirrors.
+% \dsixjr[spkstyle]{eTB}{eTV}{eBV}{sT}{sB}{sV} / \dsixjl[...]{...}: 6j
+% triangle-with-centre at the origin, apex to the right (r) or left (l).
+% eTB = the vertical side, eTV/eBV = the upper/lower sides to the apex,
+% sT/sB/sV = the spokes from the centre to the top, bottom and apex
+% vertices; [spkstyle] (default dl) styles the apex spoke sV.
+% Shared body \dsixj@body{r|l}{spkstyle}{...}. Lines are undirected
+% (dl=thick), so drawing sense is irrelevant; the two are exact mirrors.
 \newcommand{\dsixj@body}[8]{%
   \coordinate(c)at(0,0);
   \if r#1
@@ -940,10 +839,11 @@ vmket/.style={postaction={decorate,decoration={markings,
   \draw[#2](c)--(A)node[pos=0.4,fill=white,inner sep=1pt]{$#8$};}
 \newcommand{\dsixjr}[7][dl]{\dsixj@body{r}{#1}{#2}{#3}{#4}{#5}{#6}{#7}}
 \newcommand{\dsixjl}[7][dl]{\dsixj@body{l}{#1}{#2}{#3}{#4}{#5}{#6}{#7}}
-% \dsixjl[vdstyle]{r}{t}{b}{mt}{mb}{ml} -- 6j triangle, left. Style for horzontal
 
-% \dsixjsq[vdstyle]{tl}{tr}{bl}{br}{hd}{vd} -- 6j square/diamond at the origin, both
-% diagonals (position it with an enclosing \begin{scope}[shift=..])
+% \dsixjsq[code]{tl}{tr}{bl}{br}{hd}{vd} -- 6j square/diamond at the origin, both
+% diagonals (position it with an enclosing \begin{scope}[shift=..]).
+% [code] says which diagonals are summed (ultra-thick): 0 = neither (default),
+% 1 = vertical vd, 2 = horizontal hd, 3 = both.
 \newcommand{\dsixjsq}[7][0]{%
   \coordinate(qc)at(0,0);
   \coordinate(qt)at($(qc)+(90:0.9)$);\coordinate(qb)at($(qc)+(-90:0.9)$);
@@ -967,7 +867,7 @@ vmket/.style={postaction={decorate,decoration={markings,
   \fi
 }
 % \dsixjtri[spkstyle]{eL}{eR}{eB}{sT}{sBL}{sBR} -- 6j triangle-with-centre, apex-up,
-% at the origin (position it with an enclosing \begin{scope}[shift=..])[pos=0.5,fill=white,inner sep=1pt]
+% at the origin (position it with an enclosing \begin{scope}[shift=..])
 \newcommand{\dsixjtri}[7][dl]{%
   \coordinate(ct)at(0,0);
   \coordinate(vT)at($(ct)+(90:1)$);
