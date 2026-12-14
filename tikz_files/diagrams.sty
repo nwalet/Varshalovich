@@ -63,6 +63,15 @@
   %(default 0.5, centred), see midarrow.
   jmlinem/.style={midarrow=#1,thick},
   jmlinem/.default=0.5,
+  %rjmlinem[=<pos>]: jmlinem with the arrowhead reversed in place, i.e. the
+  %same picture as jmlinem=1-<pos> on the reversed path
+  rjmlinem/.style={postaction={decorate,decoration={markings,mark=at position #1 with {\pgftransformxshift{-1.1mm}\arrowreversed{jmtip}}}},thick},
+  rjmlinem/.default=0.5,
+  %slot={k}{pos}: jmlinem=pos if direction character \dir<k> (set by
+  %\vmk@setdirs) is 'd', otherwise rjmlinem=pos -- so a "reversed" edge is
+  %drawn along the same path, only its arrowhead flips
+  slot/.code 2 args={\if d\csname dir#1\endcsname\pgfkeysalso{jmlinem=#2}%
+    \else\pgfkeysalso{rjmlinem=#2}\fi},
   %summed-over-J "thick line": drawn ULTRA thick so it reads clearly (the
   %scans show it merely "thick", easily confused with an ordinary j-line).
   jmlinemu/.style={midarrow=#1,ultra thick},
@@ -126,17 +135,13 @@
 \newcommand{\threejsd}[6][ddd]{%
   \coordinate (T) at (0,0.5);
   \coordinate (B) at (0,-0.5);
-  \threejs@split#1\relax
-  \if d\threejs@da\draw[jmlinem] (T) arc[start angle=90,end angle=270,radius=0.5] node[midway,left=0.1] {$#2$}  (B);
-  \else\draw[jmlinem] (B) arc[start angle=270,end angle=90,radius=0.5] node[midway,left=0.1] {$#2$} (T);\fi
-  \if d\threejs@db\draw[jmlinem] (T) -- (B)  node[midway,right=0.06] {$#3$}  ;
-  \else\draw[jmlinem] (B) -- (T)  node[midway,right=0.06] {$#3$}  ;\fi
-  \if d\threejs@dc\draw[jmlinem] (T) arc[start angle=90, end angle=-90, radius=0.5]  node[midway,right=0.1] {$#4$};
-  \else\draw[jmlinem] (B) arc[start angle=-90, end angle=90, radius=0.5]  node[midway,right=0.1] {$#4$}  ;\fi
+  \vmk@setdirs{#1}%
+  \draw[slot={0}{0.5}] (T) arc[start angle=90,end angle=270,radius=0.5] node[midway,left=0.1] {$#2$};
+  \draw[slot={1}{0.5}] (T) -- (B) node[midway,right=0.06] {$#3$};
+  \draw[slot={2}{0.5}] (T) arc[start angle=90,end angle=-90,radius=0.5] node[midway,right=0.1] {$#4$};
   \node[dotnode,label={above:$#5$}] at (T) {};
   \node[dotnode,label={below:$#6$}] at (B) {};
 }
-\def\threejs@split#1#2#3\relax{\def\threejs@da{#1}\def\threejs@db{#2}\def\threejs@dc{#3}}
 
 %\threejdiag{a,ma,b,mb,c,mc,sign} (draw-body \threejdiagdraw): a single node
 %with three jm-lines radiating out (top-left a, top-right c, bottom b),
@@ -248,6 +253,13 @@ opnf/.pic={
   \expandafter\makeclist\expandafter[\expandafter#1\expandafter]\expandafter{\sl@e}}
 % \ifdir{<k>}{<forward>}{<reverse>}: run <forward> if direction char k is 'd'
 \newcommand{\ifdir}[3]{\if\csname dir#1\endcsname d#2\else#3\fi}
+% \vmk@setdirs{<expandable text>}: split a direction string (e.g. "ddrd") and
+% stash its characters in \dir0, \dir1, ... for \ifdir and the slot key.
+% \global because \foreach runs its body in a group.
+\newcommand{\vmk@setdirs}[1]{%
+  \esplit{\vmk@dirs}{#1}%
+  \foreach \d [count=\k from 0] in \vmk@dirs {%
+    \global\expandafter\let\csname dir\k\endcsname\d}}
 %\sixjdgenu{l,r,b,ll,lr,v,SIGNS,DIRS}: fully general form of the Table 11.6
 %"upward triangle with center node" 6j diagram (draw-body only: the caller
 %supplies the tikzpicture). Items 1-6 are the edge
@@ -265,28 +277,22 @@ opnf/.pic={
 %originals (orig pp. 438).
 \newlistcommand{\sixjdgenu}{%
 {
-   \foreach \i in {0,...,2}{\coordinate (n\i) at (90+120*\i:0.8);}%
-\coordinate (n3) at (0,0);
-  % split the sign string (item 7) and direction string (item 8)
+  \foreach \i in {0,...,2}{\coordinate (n\i) at (90+120*\i:0.8);}%
+  \coordinate (n3) at (0,0);
+  % signs (item 7): n0-n2 labelled outward, the centre n3 below
   \esplit{\signlst}{\argx{7}}%
-  \esplit{\direcs}{\argx{8}}%
-    \foreach \s [count=\i from 0] in \signlst {%
-    \if3\i
-    \node[sgn={270}{\s}] at (n\i) {};
-    \else
-    \node[sgn={90+120*\i}{\s}] at (n\i) {};
-    \fi
-  }%
-  % stash each direction character in \dir0..\dir5 for per-slot testing.
-  % \global because \foreach runs its body in a group.
-  \foreach \d [count=\k from 0] in \direcs {%
-    \global\expandafter\let\csname dir\k\endcsname\d}%
-\ifdir0{\normedge{n1}{n0}{0.5}{0.22}{$\argx{1}$}}{\normedge{n0}{n1}{0.5}{-0.22}{$\argx{1}$}}
-\ifdir1{\normedge{n0}{n2}{0.5}{0.22}{$\argx{2}$}}{\normedge{n2}{n0}{0.5}{-0.22}{$\argx{2}$}}
-\ifdir2{\normedge{n1}{n2}{0.5}{-0.22}{$\argx{3}$}}{\normedge{n2}{n1}{0.5}{0.22}{$\argx{3}$}}
-\ifdir3{\normedge{n1}{n3}{0.6}{0.14}{$\argx{4}$}}{\normedge{n3}{n1}{0.4}{-0.14}{$\argx{4}$}}
-\ifdir4{\normedge{n3}{n2}{0.3}{0.14}{$\argx{5}$}}{\normedge{n2}{n3}{0.7}{-0.14}{$\argx{5}$}}
-\ifdir5{\normedge{n3}{n0}{0.3}{0.13}{$\argx{6}$}}{\normedge{n0}{n3}{0.7}{-0.13}{$\argx{6}$}}
+  \foreach \s [count=\i from 0] in \signlst {%
+    \if3\i \node[sgn={270}{\s}] at (n\i) {};%
+    \else  \node[sgn={90+120*\i}{\s}] at (n\i) {};\fi}%
+  % directions (item 8): slot k is drawn along the fixed path below, its
+  % arrowhead flipped when \dir<k> is not 'd'
+  \vmk@setdirs{\argx{8}}%
+  \normedge[slot={0}{0.5}]{n1}{n0}{0.5}{0.22}{$\argx{1}$}
+  \normedge[slot={1}{0.5}]{n0}{n2}{0.5}{0.22}{$\argx{2}$}
+  \normedge[slot={2}{0.5}]{n1}{n2}{0.5}{-0.22}{$\argx{3}$}
+  \normedge[slot={3}{0.5}]{n1}{n3}{0.6}{0.14}{$\argx{4}$}
+  \normedge[slot={4}{0.5}]{n3}{n2}{0.3}{0.14}{$\argx{5}$}
+  \normedge[slot={5}{0.5}]{n3}{n0}{0.3}{0.13}{$\argx{6}$}
 }
 }
 %\ninejdgen{s1,...,s9,SIGNS,DIRS}: fully general form of the 
@@ -310,29 +316,24 @@ opnf/.pic={
 \newcommand{\ninejdgen}[1]{\wrapdiag[vmkdiag=0.1em]{\ninejdgend{#1}}}
 \newlistcommand{\ninejdgend}{%
 {
-  % split the sign string (arg 10) and direction string (arg 11)
-  \esplit{\signlst}{\argx{10}}%
-  \esplit{\direcs}{\argx{11}}%
-  % six hexagon vertices n0..n5 (n0 at the top, going counter-clockwise)
+  % six hexagon vertices n0..n5 (n0 at the top, going counter-clockwise),
+  % each a signed dot (item 10)
   \foreach \i in {0,...,5}{\coordinate (n\i) at (90+60*\i:0.8);}%
-  % a signed dot at each vertex -- count from 0 so the index matches n\i
+  \esplit{\signlst}{\argx{10}}%
   \foreach \s [count=\i from 0] in \signlst {%
-    \node[sgn={90+60*\i}{\s}] at (n\i) {};%
-  }%
-  % stash each direction character in \dir0..\dir8 for per-slot testing.
-  % \global because \foreach runs its body in a group.
-  \foreach \d [count=\k from 0] in \direcs {%
-    \global\expandafter\let\csname dir\k\endcsname\d}%
-  % edges: fixed geometry per slot; \ifdir chooses forward vs reverse
-  \ifdir{0}{\normedge{n0}{n1}{0.5}{-0.2}{$\argx{1}$}}{\normedge{n1}{n0}{0.5}{0.2}{$\argx{1}$}}%
-  \ifdir{1}{\normedge[jmlinem=0.25]{n0}{n3}{0.25}{0.2}{$\argx{2}$}}{\normedge[jmlinem=0.75]{n3}{n0}{0.75}{-0.2}{$\argx{2}$}}%
-  \ifdir{2}{\normedge{n0}{n5}{0.5}{0.2}{$\argx{3}$}}{\normedge{n5}{n0}{0.5}{-0.2}{$\argx{3}$}}%
-  \ifdir{3}{\normedge{n2}{n1}{0.5}{0.2}{$\argx{4}$}}{\normedge{n1}{n2}{0.5}{-0.2}{$\argx{4}$}}%
-  \ifdir{4}{\normedge{n2}{n3}{0.5}{-0.2}{$\argx{5}$}}{\normedge{n3}{n2}{0.5}{0.2}{$\argx{5}$}}%
-  \ifdir{5}{\normedge[jmlinem=0.25]{n2}{n5}{0.25}{0.2}{$\argx{6}$}}{\normedge[jmlinem=0.75]{n5}{n2}{0.75}{-0.2}{$\argx{6}$}}%
-  \ifdir{6}{\normedge[jmlinem=0.25]{n4}{n1}{0.25}{0.2}{$\argx{7}$}}{\normedge[jmlinem=0.75]{n1}{n4}{0.75}{-0.2}{$\argx{7}$}}%
-  \ifdir{7}{\normedge{n4}{n3}{0.5}{0.2}{$\argx{8}$}}{\normedge{n3}{n4}{0.5}{-0.2}{$\argx{8}$}}%
-  \ifdir{8}{\normedge{n4}{n5}{0.5}{-0.2}{$\argx{9}$}}{\normedge{n5}{n4}{0.5}{0.2}{$\argx{9}$}}%
+    \node[sgn={90+60*\i}{\s}] at (n\i) {};}%
+  % edges: fixed path per slot; slot k's arrowhead flips when \dir<k>
+  % (item 11) is not 'd'
+  \vmk@setdirs{\argx{11}}%
+  \normedge[slot={0}{0.5}]{n0}{n1}{0.5}{-0.2}{$\argx{1}$}%
+  \normedge[slot={1}{0.25}]{n0}{n3}{0.25}{0.2}{$\argx{2}$}%
+  \normedge[slot={2}{0.5}]{n0}{n5}{0.5}{0.2}{$\argx{3}$}%
+  \normedge[slot={3}{0.5}]{n2}{n1}{0.5}{0.2}{$\argx{4}$}%
+  \normedge[slot={4}{0.5}]{n2}{n3}{0.5}{-0.2}{$\argx{5}$}%
+  \normedge[slot={5}{0.25}]{n2}{n5}{0.25}{0.2}{$\argx{6}$}%
+  \normedge[slot={6}{0.25}]{n4}{n1}{0.25}{0.2}{$\argx{7}$}%
+  \normedge[slot={7}{0.5}]{n4}{n3}{0.5}{0.2}{$\argx{8}$}%
+  \normedge[slot={8}{0.5}]{n4}{n5}{0.5}{-0.2}{$\argx{9}$}%
 }%
 }
 
