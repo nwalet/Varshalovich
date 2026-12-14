@@ -295,11 +295,11 @@ opnf/.pic={
   \normedge[slot={5}{0.5}]{n3}{n0}{0.3}{0.13}{$\argx{6}$}
 }
 }
-%\ninejdgen{s1,...,s9,SIGNS,DIRS}: fully general form of the 
-%9j hexagon. Items 1-9 are the labels by structural slot (named after
-%where the standard basis diagram of {a1 a2 a3; c1 c2 c3; b1 b2 b3} puts
-%its own labels):
-% 1 = upper-left edge (n0-n1), "a1", 
+%\ninejdgen{s1,...,s9,SIGNS,DIRS[,ROT]}: fully general form of the
+%9j hexagon (\ninejdgend = draw-body only). Items 1-9 are the labels by
+%structural slot (named after where the standard basis diagram of
+%{a1 a2 a3; c1 c2 c3; b1 b2 b3} puts its own labels):
+% 1 = upper-left edge (n0-n1), "a1",
 % 2 = vertical diameter (n0-n3), "a2",
 % 3 = top right edge (n0-n5), "a3"
 % 4 = left side (n2-n1), "b1"
@@ -308,32 +308,45 @@ opnf/.pic={
 % 7 = oblique diameter (n4-n1), "c1"
 % 8 = lower right (n4-n3), "c2"
 % 9 = right (n4-n5), "c3"
-% 10 six sign characters for the nodes n0-n5 (standard pattern "+-+-+-"). 
-% Item 11 = nine direction characters for the (see 1-9)(slot order): 
-% "d" = the book's standard direction as specified above
-% "r" = reversed in place. 
+% Item 10 = six sign characters for the nodes n0-n5 (standard pattern
+%   "+-+-+-"); "." = no node at that vertex.
+% Item 11 = nine direction characters, slot order as items 1-9:
+%   "d" = the book's standard direction as specified above,
+%   "x" = omit that edge (for partial hexagons),
+%   anything else (e.g. "r") = reversed in place.
+% Item 12 (optional) = the angle of vertex n0, default 90 (n0 at the top);
+%   the hexagon and its sign labels rotate with it, edge labels stay
+%   upright. E.g. 180 puts n0 on the left.
 % The basis is \ninejdgen{a_1,a_2,a_3,b_1,b_2,b_3,c_1,c_2,c_3,+-+-+-,ddddddddd}.
+% The vertices n0..n5 remain available to the caller afterwards.
 \newcommand{\ninejdgen}[1]{\wrapdiag[vmkdiag=0.1em]{\ninejdgend{#1}}}
+%\vmk@nedge{k}{arrowpos}{A}{B}{labelpos}{offset}{label}: \normedge for slot
+%k, with the slot's arrow direction; nothing if \dir<k> is 'x'.
+\newcommand{\vmk@nedge}[7]{%
+  \if x\csname dir#1\endcsname\else
+    \normedge[slot={#1}{#2}]{#3}{#4}{#5}{#6}{#7}\fi}
 \newlistcommand{\ninejdgend}{%
 {
-  % six hexagon vertices n0..n5 (n0 at the top, going counter-clockwise),
-  % each a signed dot (item 10)
-  \foreach \i in {0,...,5}{\coordinate (n\i) at (90+60*\i:0.8);}%
+  % start angle (item 12, default 90)
+  \edef\vmk@rot{\argx{12}}\ifx\vmk@rot\empty\def\vmk@rot{90}\fi
+  % six hexagon vertices n0..n5 counter-clockwise from the start angle,
+  % each a signed dot (item 10) unless its sign is '.'
+  \foreach \i in {0,...,5}{\coordinate (n\i) at (\vmk@rot+60*\i:0.8);}%
   \esplit{\signlst}{\argx{10}}%
   \foreach \s [count=\i from 0] in \signlst {%
-    \node[sgn={90+60*\i}{\s}] at (n\i) {};}%
+    \if.\s\else\node[sgn={\vmk@rot+60*\i}{\s}] at (n\i) {};\fi}%
   % edges: fixed path per slot; slot k's arrowhead flips when \dir<k>
-  % (item 11) is not 'd'
+  % (item 11) is not 'd', and the edge is left out when it is 'x'
   \vmk@setdirs{\argx{11}}%
-  \normedge[slot={0}{0.5}]{n0}{n1}{0.5}{-0.2}{$\argx{1}$}%
-  \normedge[slot={1}{0.25}]{n0}{n3}{0.25}{0.2}{$\argx{2}$}%
-  \normedge[slot={2}{0.5}]{n0}{n5}{0.5}{0.2}{$\argx{3}$}%
-  \normedge[slot={3}{0.5}]{n2}{n1}{0.5}{0.2}{$\argx{4}$}%
-  \normedge[slot={4}{0.5}]{n2}{n3}{0.5}{-0.2}{$\argx{5}$}%
-  \normedge[slot={5}{0.25}]{n2}{n5}{0.25}{0.2}{$\argx{6}$}%
-  \normedge[slot={6}{0.25}]{n4}{n1}{0.25}{0.2}{$\argx{7}$}%
-  \normedge[slot={7}{0.5}]{n4}{n3}{0.5}{0.2}{$\argx{8}$}%
-  \normedge[slot={8}{0.5}]{n4}{n5}{0.5}{-0.2}{$\argx{9}$}%
+  \vmk@nedge{0}{0.5}{n0}{n1}{0.5}{-0.2}{$\argx{1}$}%
+  \vmk@nedge{1}{0.25}{n0}{n3}{0.25}{0.2}{$\argx{2}$}%
+  \vmk@nedge{2}{0.5}{n0}{n5}{0.5}{0.2}{$\argx{3}$}%
+  \vmk@nedge{3}{0.5}{n2}{n1}{0.5}{0.2}{$\argx{4}$}%
+  \vmk@nedge{4}{0.5}{n2}{n3}{0.5}{-0.2}{$\argx{5}$}%
+  \vmk@nedge{5}{0.25}{n2}{n5}{0.25}{0.2}{$\argx{6}$}%
+  \vmk@nedge{6}{0.25}{n4}{n1}{0.25}{0.2}{$\argx{7}$}%
+  \vmk@nedge{7}{0.5}{n4}{n3}{0.5}{0.2}{$\argx{8}$}%
+  \vmk@nedge{8}{0.5}{n4}{n5}{0.5}{-0.2}{$\argx{9}$}%
 }%
 }
 
