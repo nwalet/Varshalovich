@@ -139,8 +139,8 @@
   \draw[slot={0}{0.5}] (T) arc[start angle=90,end angle=270,radius=0.5] node[midway,left=0.1] {$#2$};
   \draw[slot={1}{0.5}] (T) -- (B) node[midway,right=0.06] {$#3$};
   \draw[slot={2}{0.5}] (T) arc[start angle=90,end angle=-90,radius=0.5] node[midway,right=0.1] {$#4$};
-  \node[dotnode,label={above:$#5$}] at (T) {};
-  \node[dotnode,label={below:$#6$}] at (B) {};
+  \node[sgn={above}{#5}] at (T) {};
+  \node[sgn={below}{#6}] at (B) {};
 }
 
 %\threejdiag{a,ma,b,mb,c,mc,sign} (draw-body \threejdiagdraw): a single node
