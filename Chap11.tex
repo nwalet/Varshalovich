@@ -1,5 +1,5 @@
 \chapter{The graphical method in angular momentum theory}\label{chap:11}\index{graphical method}\index{diagram technique|see{graphical method}}
-To solve many quantum mechanical problems involving angular and spin dependences one has to integrate a product of the spherical harmonics or the Wigner D-functions and to sum products of the Clebsch-Gordan coefficients and \(3 n j\) symbols. Expressions of this kind are, as a rule, rather complicated. They contain so many arguments and parameters that it is difficult to understand interrelations between them, to find out the symmetry of the expression, and to see its invariance with respect to a particular transformation.
+To solve many quantum mechanical problems involving angular and spin dependences one has to integrate a product of the spherical harmonics or the Wigner $D$-functions and to sum products of the Clebsch-Gordan coefficients and \(3 n j\) symbols. Expressions of this kind are, as a rule, rather complicated. They contain so many arguments and parameters that it is difficult to understand interrelations between them, to find out the symmetry of the expression, and to see its invariance with respect to a particular transformation.
 
 The representation of such expressions in diagrammatic form facilitates their general analysis. A graphical representation is more compact and clear. All arguments and parameter interrelations are obvious. The structure and symmetries of the expression as a whole and each part of the expression are evident. Moreover, the graphical technique substantially reduces the calculation job.
 
@@ -142,7 +142,7 @@ Analytical Expression & Graphical Representation \\
 \multicolumn{2}{c}{Clebsch-Gordan Coefficients}\\
 \( \clebsch{j_1}{m_1}{j_2}{m_2}{J}{M}=\braket{j_1 m_1 j_2 m_2}{j_1 j_2 J M}=\braket{j_1j_2JM}{j_1 m_1 j_2 m_2}\) &
 \includegraphics[valign=c]{fig11_1_22c}\\
-\multicolumn{2}{c}{Wigner \(3jm\) Symbols}\\
+\multicolumn{2}{c}{Wigner \(3jm\) Symbols}\\*
 \( \threej{j_1}{n_1}{j_2}{m_2}{j_3}{m_3}=\rbraket{j_1 m_1 j_2 m_2 j_3 m_3}{00}=\rbraket{00}{j_1 m_1 j_2 m_2 j_3 m_3}\) &
 \includegraphics[valign=c]{fig11_1_26c}\\
 \multicolumn{2}{c}{Metric tensor}\\
@@ -203,7 +203,7 @@ Analytical Expression & Graphical Representation \\
  \\
 \end{longtable}}
 
-
+\newpage
 {\renewcommand{\arraystretch}{1.3}
 \begin{longtable}{@{} m{0.7\textwidth} m{0.3\textwidth} @{}}
 \caption{Matrix Elements.\label{tab:11.3}}\\
@@ -238,7 +238,9 @@ Adjoint Matrix
  \[\braOket{\gamma j m}{\mathfrak{M}_{\lambda \mu}^{\dagger}}{\gamma^{\prime} j^{\prime} m^{\prime}}=(-1)^{\lambda-\mu}\braOket{\gamma'j'm'}{\mathfrak{M}_{\lambda-\mu}}{\gamma jm}^*\] & 
 \includegraphics[valign=t]{fig11_1_46}\\ 
 Reduced Matrix Element
-\textcolor{red}{Here there are some subtleties--the book uses both sharp and round bras and kets. The mathematical relation holds for both--it is equivalent to the one from Edmunds. However, the graphical method works most simply with round brackets--the vertical lines for the sharp brackets are hard to see, and the diagram shown is the one for that case. This has been corrected from the book. }
+\textcolor{red}{%Here there are some subtleties--the book uses both sharp and round bras and kets. The mathematical relation holds for both--it is equivalent to the one from Edmunds. However, the graphical method works most simply with round brackets--the vertical lines for the sharp brackets are hard to see, and the diagram shown is the one for that case. This has been corrected from the book. 
+Here we deviate from the book, and use the round bracket result.
+}
 \[
 \begin{aligned}
 % PROOFREAD: reduced m.e. bracket convention -- book prints round parens (a||O||b); \braOketred renders angle. Kept angle here per instruction; revisit vs the round \rbraOketred used in Tables 11.14/11.15.
@@ -525,8 +527,9 @@ Thus, any deformation of a diagram performed under the proper check for the node
 Two diagrams will be called topologically similar, if it is possible to make them coincident by means of rotations, deformations and/or reflections. Topologically similar diagrams have the same numbers of nodes and of lines, solid and dashed, but they may differ by directions of lines and by node signs.
 
 The expressions corresponding to two topologically similar diagrams are equal in absolute value, but may differ by a phase factor. One may find this factor by means of successive reductions of one diagram to the other, i.e., by reversals of node signs and line directions (where necessary) in accordance with the rules formulated in Secs.~\ref{sec:11.3.2} and \ref{sec:11.3.3}. In this way one may reduce any diagram to the topologically similar diagram of some basis function of the theory, and determine the additional phase factor. Several examples of such transformation for the \(3 j\), \(6 j\), and \(9 j\) symbols are displayed in Table~\ref{tab:11.6}.
-\renewcommand{\arraystretch}{1.5}
+\newpage
 {
+\renewcommand{\arraystretch}{1.5}
 \begin{longtable}{cccc}
 \caption{Symmetry of \(3nj\) Symbol Diagrams.}\label{tab:11.6}\\
 \hline
@@ -548,7 +551,7 @@ The expressions corresponding to two topologically similar diagrams are equal in
 \includegraphics[valign=c]{fig11_3_8} & \(=\) 
 & \includegraphics[valign=c]{fig11_3_9} & \(=(-1)^{2a}\) & \includegraphics[valign=c]{fig11_3_10}\end{tabular}}\\
 \multicolumn{4}{c}{\(6j\) Symbol \(\sixj{a}{b}{c}{A}{B}{C}\)}\\
-\multicolumn{4}{l}{Reversal of Node Sign}\\[4pt]
+\multicolumn{4}{l}{Reversal of Node Sign}\\*[4pt]
 \multicolumn{4}{c}{\includegraphics[valign=c]{fig11_3_11} \(=(-1)^{2(A+B+C)}\)
 \includegraphics[valign=c]{fig11_3_12} \(=(-1)^{a+b+c}\)
 \includegraphics[valign=c]{fig11_3_13}}\\[10pt]
@@ -578,7 +581,7 @@ The expressions corresponding to two topologically similar diagrams are equal in
 \includegraphics[valign=c]{fig11_3_31} &\(=(-1)^{2(a_2+b_3+c_1)}\)
 \includegraphics[valign=c]{fig11_3_32} &\(=(-1)^{2(a_2+b_3+c_1)}\)
 \includegraphics[valign=c]{fig11_3_33}\\
-  \multicolumn{4}{l}{Argument Permutation}\\[4pt]
+  \multicolumn{4}{l}{Argument Permutation}\\*[4pt]
 \includegraphics[valign=c]{fig11_3_34} &\(=\)
 \includegraphics[valign=c]{fig11_3_35} &\(=(-1)^{J_0}\)
 \includegraphics[valign=c]{fig11_3_36} &\(=(-1)^{J_0}\)
@@ -643,7 +646,7 @@ The reversal of the directions of three internal \(j\)-lines ( \(j_{1} j_{2} j_{
 
 For a closed diagram associated with a \(3 n j\) symbol the reversal of directions of all the \(j\)-lines and simultaneous reversal of signs of all the nodes do not change the meaning of the expression.
 
-\subsection{Linking Subdiagrams}\label{sec:11.3.5}\index{subdiagram!linking of}\index{diagrams!linking of}
+\subsection{Linking subdiagrams}\label{sec:11.3.5}\index{subdiagram!linking of}\index{diagrams!linking of}
 In this Section the graphical rules for the multiplication of subdiagrams are formulated. These are the rules for linking the subdiagrams (blocks) into one united diagram.
 \begin{enumerate}[label=(\alph*)]
   \item \label{schemea}
@@ -677,15 +680,17 @@ As in Scheme \ref{schemea}, at least one of these subdiagrams should have no ext
 \end{enumerate}
 Note that Scheme \ref{schemea} is a special case of Scheme \ref{schemeb} when one of the momenta \(j_{1}, j_{2}, j_{3}\) equals zero.
 
-\subsection{Cutting Diagram into Subdiagrams}\label{sec:11.3.6}\index{diagrams!cutting of}\index{subdiagram!cutting into}
+\subsection{Cutting a diagram into subdiagrams}\label{sec:11.3.6}\index{diagrams!cutting of}\index{subdiagram!cutting into}
 The scalar product of two \(n\)-fold irreducible tensors of rank \(j_{1}, j_{2}, \ldots, j_{n}\), i.e., the \(n\)-fold invariant sum over projections
 \begin{equation}
 \left(\mathfrak{M}_{j_{1} j_{2} \ldots j_{n}} \cdot \mathfrak{N}_{j_{1} j_{2} \ldots j_{n}}\right)=\sum_{m_{1} m_{2} \ldots m_{n}}\braOket{00}{\mathfrak{M}}{j_{1} m_{1} j_{2} m_{2} \ldots j_{n} m_{n}}\braOket{j_{1} m_{1} j_{2} m_{2} \ldots j_{n} m_{n}}{\mathfrak{N}}{}
 \end{equation}
 may be transformed into a \(k\)-fold complete sum (over momenta \(X_{1}, X_{2}, \ldots, X_{n}\) with \(k=n-3\) and \(n \geq 4\) ) of the product of factors:
+\begin{adaptspacing}
 \begin{equation}
 \left(\mathfrak{M}_{j_{1} j_{2} \ldots j_{n}} \cdot \mathfrak{N}_{j_{1} j_{2} \ldots j_{n}}\right)=\sum_{X_{1} X_{2} \ldots X_{k}}^{k=n-3}\left(2 X_{1}+1\right)\left(2 X_{2}+1\right) \ldots\left(2 X_{k}+1\right) \mathfrak{M}_{j_{1} j_{2} \ldots j_{n}}\left(X_{1} X_{2} \ldots X_{k}\right) \mathfrak{N}_{j_{1} j_{2} \ldots j_{n}}\left(X_{1} X_{2} \ldots X_{k}\right) .
 \end{equation}
+\end{adaptspacing}
 These factors represent contractions of the original tensors and \(3 j m\) symbols:
 \begin{equation}
 \begin{gathered}
@@ -714,7 +719,7 @@ In many cases, the successive use of these rules allows one to divide a diagram 
 
 The most important cases for the application of the cutting rules are in the separation of external lines of a diagram, i.e., in extracting the dependence on all the external variables in the form of the standard functions of the theory ( \(\clebsch{j_{1}}{m_{1}}{j_{2}}{m_{2}}{j}{m}, D_{m m^{\prime}}^{j}(R), C_{j m}(\Omega)\), etc.). Such a separation is the essence of the Wigner-Eckart theorem which will be discussed in Sec.~\ref{sec:11.4.2}.
 
-\subsection{Graphical Method of Summation}\label{sec:11.3.7}\index{summation!graphical method of}\index{summation rule}
+\subsection{Graphical method of summation}\label{sec:11.3.7}\index{summation!graphical method of}\index{summation rule}
 According to Sec.~\ref{sec:11.2.3}, a complete invariant sum over angular momentum \(j\) and projection \(m\) is graphically represented by a thick \(j\)-line. Such a summation may be easily performed by the diagram technique, if this thick \(j\)-line connects two identical nodes.
 
 Rule \(\sum\) : Any thick \(j\)-line which connects identical pairs of thin \(j\)-lines, may be removed provided the ends of the thin lines with equal momenta are linked together. This is displayed below:\\
@@ -760,7 +765,7 @@ In fact, all the rules for complete invariant summation formulated in this secti
 \begin{equation}
 \sum_{j m}\ket{j m}\bra{j m}=\sum_{j m}\ket{j m}(2 j+1)\rbra{j m}=1,
 \end{equation}
-\subsection{Replacing An Internal \texorpdfstring{$\Omega$}{Omega}-Line by a Thick \texorpdfstring{$j$}{j}-Line}\label{sec:11.3.8}\index{Omega-line@$\Omega$-line!replacement by a $j$-line}\index{integration!graphical}
+\subsection{Replacing an internal \texorpdfstring{$\Omega$}{Omega}-line by a thick \texorpdfstring{$j$}{j}-line}\label{sec:11.3.8}\index{Omega-line@$\Omega$-line!replacement by a $j$-line}\index{integration!graphical}
 Each internal \(\Omega\)-line which represents invariant integration over direction angles \(\Omega\{\vartheta, \varphi\}\) may be replaced by a thick \(j\)-line representing the complete invariant sum over \(j\) and \(m\), according to
 \begin{equation}
 \int \dd \Omega\braOket{\Omega}{\mathfrak{M}}{\Omega}=\sum_{j m}\braOket{jm}{\mathfrak{M}}{ j m},
@@ -771,7 +776,7 @@ where
 \end{equation}
 Thus, all the \(\Omega\)-lines in the inner part of a diagram may be converted into the \(j\)-lines. Hence, it is sufficient to formulate the rules of graphical operations only for diagrams in which all the internal lines are \(j\)-lines.
 
-\subsection{Elimination of a \texorpdfstring{$j=0$}{j=0} Line}\label{sec:11.3.9}\index{j-line@$j$-line!elimination of a $j=0$ line}\index{elimination!of a $j=0$ line}
+\subsection{Elimination of a \texorpdfstring{$j=0$}{j=0} line}\label{sec:11.3.9}\index{j-line@$j$-line!elimination of a $j=0$ line}\index{elimination!of a $j=0$ line}
 In the particular case of \(j=0\) the corresponding expression is independent of the angular variables \(\Omega\{\vartheta, \varphi\}\). Hence, the corresponding \(j\)-line may be removed from a diagram without changing its meaning. However, there remain the nodes which were initially connected with this \(j=0\) line. These nodes may also be extracted from the diagram in the form of a separated subdiagram corresponding to the factor\isym{K-factor@$K$, factor from eliminating a $j=0$ line}
 \begin{equation}
 K=( \pm 1)^{2 j_{1}} \frac{\delta_{j_{1} j_{2}}}{\sqrt{2 j_{1}+1}} .
@@ -787,7 +792,7 @@ Thus elimination of the \(j=0\) line may be illustrated by\\
 
 Some special cases of the \(3 j m\) and \(3 n j\) symbols with \(j=0\) are presented in Table~\ref{tab:11.7}.
 
-\subsection{Elimination of a \texorpdfstring{$R=1$}{R=1} Line}\label{sec:11.3.10}\index{R-line@$R$-line!elimination of an $R=1$ line}\index{elimination!of an $R=1$ line}
+\subsection{Elimination of a \texorpdfstring{$R=1$}{R=1} line}\label{sec:11.3.10}\index{R-line@$R$-line!elimination of an $R=1$ line}\index{elimination!of an $R=1$ line}
 In the particular case \(R=1\), a double dashed \(R\)-line corresponds to no rotation, i.e., it represents a fictitious dependence. Hence, an \(R=1\) line may be removed and the lines adjacent to the \(R\)-line have to be closed. This operation does not change the meaning of the diagram.\\
 \begin{center}
 \includegraphics[valign=t]{fig11_3_90c}\\
@@ -795,6 +800,7 @@ In the particular case \(R=1\), a double dashed \(R\)-line corresponds to no rot
 \end{center}
 Some examples of the expressions and diagrams containing \(R=1\) are given in Table~\ref{tab:11.8}.\\
 A summary of the rules of graphical operations is presented in Table~\ref{tab:11.9}.
+\newpage
 {\small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.4}
@@ -899,7 +905,6 @@ Completeness Condition
 \includegraphics[valign=c]{fig11_3_121}\;\(=\)\;%
 \includegraphics[valign=c]{fig11_3_122}
 \tabularnewline
-\hline
 Complete summation over \(J\) and \(M\)
 \[
 \begin{aligned}
@@ -998,7 +1003,7 @@ Here the reduced matrix elements are
 \] &
 \centerline{\raisebox{-2\height}{\includegraphics{fig11_3_141c}}}
 \\
-Transformation of \(n\)-fold invariant sum ( \(n>4\) ) over projections into a \(k\)-fold sum over momenta ( \(k=n-3\) ) (at least one of factors under summation must be perfect invariant)&Cutting of a diagram into two subdiagrams linked by \(n j\)-lines \((n>4)\) (at least one of subdiagrams should have no additional external lines)\\
+Transformation of \(n\)-fold invariant sum ( \(n>4\) ) over projections into a \(k\)-fold sum over momenta ( \(k=n-3\) ) (at least one of factors under summation must be perfect invariant)&Cutting of a diagram into two subdiagrams linked by \(n j\)-lines \((n>4)\) (at least one of subdiagrams should have no additional external lines)\\*
 \[
 \begin{aligned}
 & \sum_{\substack{m_{1} m_{2} \\
@@ -1050,11 +1055,12 @@ where
 and similarly for \(\braOketred{J_{12} J_{34} J_{56} q}{\mathfrak{N}}{p}\). &
 \centerline{\raisebox{-1.2\height}{\includegraphics{fig11_3_149c}}}\\
 \end{longtable}}
-{
+\newpage
+\begin{adaptspacing}
 \small
 \setlength{\tabcolsep}{4pt}
 \renewcommand{\arraystretch}{1.5}
-\begin{longtable}{@{}p{0.7\textwidth}p{0.3\textwidth}}
+\begin{longtable}{@{}p{0.6\textwidth}p{0.4\textwidth}}
 \caption{\(3jm \) symbols\label{tab:11.10}}\\
 \hline
 \multicolumn{1}{c}{Analytical Expression} & \multicolumn{1}{c}{Graphical Representation} \\
@@ -1074,7 +1080,7 @@ and similarly for \(\braOketred{J_{12} J_{34} J_{56} q}{\mathfrak{N}}{p}\). &
 \threej{j_{1}}{j_{2}}{j_{3}}{m_{1}}{m_{2}}{m_{3}}=(-1)^{j_{1}+j_{2}+j_{3}}\threej{j_{3}}{j_{2}}{j_{1}}{m_{3}}{m_{2}}{m_{1}}
 \]
 &
-\includegraphics[valign=t]{fig11_3_152c}\\
+\centerline{\raisebox{-1.0\height}{\includegraphics{fig11_3_152c}}}\\
 \multicolumn{2}{c}{Hermitian Conjugation}\\
 \[
 \begin{gathered}
@@ -1082,7 +1088,7 @@ and similarly for \(\braOketred{J_{12} J_{34} J_{56} q}{\mathfrak{N}}{p}\). &
 =\sum_{m_{2}^{\prime} m_{3}^{\prime}}\threej{j_{1}}{j_{2}}{j_{3}}{m_{1}}{m_{2}^{\prime}}{m_{3}^{\prime}}\binom{j_{2}}{m_{2} m_{2}^{\prime}}\binom{j_{3}}{m_{3} m_{3}^{\prime}}=(-1)^{j_{2}+m_{2}+j_{3}+m_{3}}\threej{j_{1}}{j_{2}}{j_{3}}{m_{1}}{-m_{2}}{-m_{3}}
 \end{gathered}
 \] &
-\includegraphics[valign=t]{fig11_3_154c}
+\centerline{\raisebox{-1.2\height}{\includegraphics{fig11_3_154c}}}
 \\
 \[
 \begin{gathered}
@@ -1090,7 +1096,8 @@ and similarly for \(\braOketred{J_{12} J_{34} J_{56} q}{\mathfrak{N}}{p}\). &
 =(-1)^{j_{1}-m_{1}+j_{2}-m_{2}+j_{3}-m_{3}}\threej{j_{1}}{j_{2}}{j_{3}}{-m_{1}}{-m_{2}}{-m_{3}}=\threej{j_{1}}{j_{2}}{j_{3}}{m_{1}}{m_{2}}{m_{3}}
 \end{gathered}
 \] &
-\includegraphics[valign=t]{fig11_3_156c}\\
+\centerline{\raisebox{-1.2\height}{\includegraphics{fig11_3_156c}}}
+\\
 \multicolumn{2}{c}{Orthonormality}\\
 \[\begin{gathered}
 \sum_{m_{1} m_{2}}\threej{j_{1}}{j_{2}}{j_{3}}{m_{1}}{m_{2}}{m_{3}}\threej{j_{1}}{j_{2}}{j_{3}^{\prime}}{m_{1}}{m_{2}}{m_{3}^{\prime}} \\
@@ -1099,7 +1106,7 @@ and similarly for \(\braOketred{J_{12} J_{34} J_{56} q}{\mathfrak{N}}{p}\). &
 \end{gathered}
 \]
 &
-\includegraphics[valign=t]{fig11_3_158c}
+\centerline{\raisebox{-1.5\height}{\includegraphics{fig11_3_158c}}}
 \\
 \multicolumn{2}{c}{Completeness}\\
 \[
@@ -1110,8 +1117,9 @@ and similarly for \(\braOketred{J_{12} J_{34} J_{56} q}{\mathfrak{N}}{p}\). &
 \end{gathered}
 \]
 &
-\includegraphics[valign=t]{fig11_3_161c}
-\end{longtable}}
+\centerline{\raisebox{-1.5\height}{\includegraphics{fig11_3_161c}}}
+\end{longtable}
+\end{adaptspacing}
 
 {\small
 \setlength{\tabcolsep}{5pt}
@@ -1182,7 +1190,7 @@ and similarly for \(\braOketred{J_{12} J_{34} J_{56} q}{\mathfrak{N}}{p}\). &
 & \centerline{\includegraphics[valign=t]{fig11_t11_5}} \\
 \[\displaystyle\sum_{m^{\prime}}\braOket{}{\mathfrak{M}}{jm^{\prime}}\bra{ jm^{\prime}\,jm}=\braOket{jm}{\mathfrak{M}}{}\]
 & \centerline{\includegraphics[valign=t]{fig11_t11_6}} \\
-\multicolumn{2}{c}{Scalar Product of Irreducible Tensors}\\
+\multicolumn{2}{c}{Scalar Product of Irreducible Tensors}\\*
 \[\begin{aligned}
 &\sum_{m}\braOket{}{\mathfrak{M}}{jm}\braOket{jm}{\mathfrak{N}}{}\\
 &=\sum_{mm^{\prime}}\braOket{}{\mathfrak{M}}{jm}\braOket{}{\mathfrak{N}}{jm^{\prime}}\bra{ jm^{\prime}\,jm}\\
@@ -1281,24 +1289,24 @@ n\endlastfoot
 &\centerline{\includegraphics[valign=t]{fig11_3_210c}}\\
 \[\displaystyle\sum_{m'}D^{j}_{mm'}(R)\left(D^{j}_{\widebar m m'}(R)\right)^{*}=\sum_{m'}D^{j}_{mm'}(R)D^{j}_{m'\widebar m}(R^{-1})=\delta_{m\widebar m}\]
 &\centerline{\includegraphics[valign=t]{fig11_3_212c}}\\
-\multicolumn{2}{c}{Orthonormality}\\
+\multicolumn{2}{c}{Orthonormality}\\*
 \[\displaystyle\int D^{j_1}_{m_1m'_1}(R)\,D^{j_2\,*}_{m_2m'_2}(R)\,\frac{dR}{16\pi^2}=\frac{\delta_{j_1j_2}\delta_{m_1m_2}\delta_{m'_1m'_2}}{(2j_1+1)}\]
 &\centerline{\includegraphics[valign=t]{fig11_3_214c}}\\
 \multicolumn{2}{c}{Completeness}\\
 \[\displaystyle\sum_{j=0,1/2,1}^{\infty}(2j+1)\sum_{mm'}D^{j}_{mm'}(R_1)\,D^{j\,*}_{mm'}(R_2)=16\pi^2\,\delta(R_1-R_2)\]
 &\centerline{\includegraphics[valign=t]{fig11_3_216c}}\\
 \multicolumn{2}{c}{Rotation Matrix in \(\Omega\)-Representation}\\
-{}[[These two look like they are swapped]]\\
+{}\corrected{These two looked like they were swapped}\\
 \[\begin{aligned}
 \delta_{ll'}D^{l}_{mm'}(R)&=\frac{2l+1}{4\pi}\iint \dd\Omega\,\dd\Omega'\,C^{*}_{lm}(\Omega)\,\delta(\Omega-R^{-1}\Omega')\,C_{l'm'}(\Omega'),\\
 \braOket{ lm}{R}{l'm'}&=\braket{ lm}{\Omega}\braOket{\Omega}{R^{-1}}{\Omega'}
 \braket{\Omega'}{l'm'}.
-\end{aligned}\]&\centerline{\includegraphics[valign=t]{fig11_3_218c}}\\
+\end{aligned}\]&\centerline{\includegraphics[valign=t]{fig11_3_220c}}\\
 \[\begin{aligned}
 \delta(\Omega'-R\Omega)&=\sum_{lmm'}\frac{2l+1}{4\pi}\,C_{lm'}(\Omega')\,D^{l}_{m'm}(R^{-1})\,C^{*}_{lm}(\Omega),\\
 \braOket{\Omega'}{R}{\Omega}&=\braket{\Omega'}{l'm'}\braOket{ l'm'}{R^{-1}}{lm}\braket{ lm}{\Omega}.
 \end{aligned}\]
-&\centerline{\includegraphics[valign=t]{fig11_3_220c}}\\
+&\centerline{\includegraphics[valign=t]{fig11_3_218c}}\\
 \multicolumn{2}{c}{Clebsch-Gordan Expansion and Associated Relations}\\
 % ---- CG row 1 ----
 \begin{gather}
@@ -1370,7 +1378,7 @@ D^{J_{31}}_{M_{31}M'_{31}}(R_3R_1^{-1})
 {\small
 \setlength{\tabcolsep}{5pt}
 \renewcommand{\arraystretch}{1.3}
-\begin{longtable}{@{}m{0.4\textwidth}|m{0.6\textwidth}@{}}
+\begin{longtable}{@{}m{0.4\textwidth}m{0.6\textwidth}@{}}
   \caption{Matrix Elements of Irreducible Tensor Operators.\label{tab:11.14}}\\
 \hline
 \multicolumn{1}{c}{Analytical Expression} & \multicolumn{1}{c}{Graphical Representation} \\
@@ -1378,7 +1386,7 @@ D^{J_{31}}_{M_{31}M'_{31}}(R_3R_1^{-1})
 \endfirsthead
 \multicolumn{2}{r}{\textit{Tab \ref{tab:11.14}. Continued from previous page}} \\ \hline
 \multicolumn{1}{c}{Analytical Expression} & \multicolumn{1}{c}{Graphical Representation} \\
-\hline
+\hline\vspace*{1em}
 \endhead
 \hline
 \multicolumn{2}{r}{\textit{Continued on next page}} \\
@@ -1400,7 +1408,7 @@ where \(\rbraOketred{\gamma J}{\mathfrak{M}_{k}}{\gamma^{\prime} J^{\prime}}\) i
 \times\rbraOketred{\gamma J}{\mathfrak{M}_{k_{1}}}{\gamma^{\prime \prime} J^{\prime \prime}}\rbraOketred{\gamma^{\prime\prime} J^{\prime \prime}}{\mathfrak{N}_{k_{2}}}{\gamma^{\prime} J^{\prime}} .
 \end{multline*}
  &\centerline{\includegraphics[valign=t]{fig11_3_249c}}\\
-\multicolumn{2}{c}{\parbox{0.93\textwidth}{\centering Two coupled subsystems in the \(j_{1} j_{2};JM\)-representation. Reduced matrix element of the irreducible tensor product of two irreducible tensor operators, one of which depends only on variables of the first subsystem and the other depends only on variables of the second subsystem.}}\\
+\multicolumn{2}{c}{\parbox{0.93\textwidth}{\centering Two coupled subsystems in the \(j_{1} j_{2};JM\)-representation. Reduced matrix element of the irreducible tensor product of two irreducible tensor operators, one of which depends only on variables of the first subsystem and the other depends only on variables of the second subsystem.}}\\*
 \[
 \begin{aligned}
 & \rbraOketred{\gamma j_{1} j_{2} J}{\left\{\mathfrak{M}_{k_{1}}(1) \otimes \mathfrak{N}_{k_{2}}(2)\right\}_{k}}{\gamma^{\prime} j_{1}^{\prime} j_{2}^{\prime} J^{\prime}} \\
@@ -1454,7 +1462,7 @@ Hence, for a diagram with one external \(j\)-line \(j\) has to be zero; for a di
 \item Any diagram may be cut into two subdiagrams in many different ways. The total angular momenta of both these subdiagrams are identical. Moreover, the angular momenta will be the same for all the diagram cross-sections with fixed sets of external lines for each subdiagram.
 \end{enumerate}
 
-\subsection{Generalized Wigner-Eckart Theorem in Diagrammatic Form}\label{sec:11.4.2}\index{Wigner-Eckart theorem}\index{Wigner-Eckart theorem!in diagrammatic form}
+\subsection{Generalized Wigner-Eckart theorem in diagrammatic form}\label{sec:11.4.2}\index{Wigner-Eckart theorem}\index{Wigner-Eckart theorem!in diagrammatic form}
 Standard functions of angular momentum theory may be used as a basis for the expansion of any expression. However, sometimes all the dependence of the expression on external variables may be factorized in the form of some standard function. Graphically such a function may be separated according to the rules of Sec.~\ref{sec:11.3.6}. The most important special cases are the following.
 \begin{enumerate}[label=(\alph*)]
 \item A diagram without external lines (i.e. a closed diagram) is invariant with respect to coordinate-system rotations.
@@ -1594,7 +1602,7 @@ where
 
 
 
-\subsection{Scheme for the Application of the Graphical Technique}\label{sec:11.4.3}\index{graphical method!scheme of application}\index{Clebsch-Gordan coefficient}\isym{C-clebsch@$\clebsch{a}{\alpha}{b}{\beta}{c}{\gamma}$, Clebsch-Gordan coefficient}
+\subsection{Scheme for the application of the graphical technique}\label{sec:11.4.3}\index{graphical method!scheme of application}\index{Clebsch-Gordan coefficient}\isym{C-clebsch@$\clebsch{a}{\alpha}{b}{\beta}{c}{\gamma}$, Clebsch-Gordan coefficient}
 The aim of calculations inherent in the angular momentum theory is to transform an original formula in such a way as to express all the dependence on the orientation of the coordinate system in the form of a simple standard function (\(\clebsch{j_{1}}{m_{1}}{j_{2}}{m_{2}}{j}{m}\), \(Y_{l m}(\Omega)\), \(D_{M M^{\prime}}^{J}(R)\), or some related combination). The remaining factor (or the expansion coefficient) is invariant and can be represented as a product (or sum of products) of the standard \(3 j\), \(6 j\), \(9 j\) symbols.
 
 To carry out these calculations by the graphical method one has to perform the following operations:
